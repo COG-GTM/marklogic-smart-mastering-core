@@ -133,6 +133,7 @@ public final class ContentDocument {
       if (!normalizeSpace(text).isEmpty()) keep(new Leaf(name, text, 'x', inInstance, path + "/text()"));
       return;
     }
+    charge(path.length());
     boolean childInInstance = inInstance || (ES_NS.equals(ns) && "instance".equals(e.getLocalName()));
     Map<String, Integer> totals = new HashMap<>();
     for (Element c : children) totals.merge(clark(c.getNamespaceURI(), c.getLocalName()), 1, Integer::sum);
@@ -170,6 +171,7 @@ public final class ContentDocument {
     if (v.isNull()) return;
     if (v.isContainerNode()) {
       retain(new Named(name, jsonText(v)));
+      charge(objectPath.length());
       walkJson(v, objectPath, inInstance);
     } else if (v.isNumber()) {
       retain(new Named(name, Json.numberText(v)));
