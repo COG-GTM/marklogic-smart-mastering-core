@@ -728,7 +728,8 @@ def analyze():
   uris = {module_uri(p): p for p in graph if module_uri(p)}
   external = []
   for path in walk(EXAMPLES, (".xqy", ".sjs")) if os.path.isdir(EXAMPLES) else []:
-    hits = sorted({uris[a or b] for a, b in RE_STRING.findall(read(path)) if (a or b) in uris})
+    strip = strip_js_comments if path.endswith(".sjs") else strip_xqy_comments
+    hits = sorted({uris[a or b] for a, b in RE_STRING.findall(strip(read(path))) if (a or b) in uris})
     if hits:
       external.append({"file": path, "modules": hits})
   return {"modules": modules, "config": config, "suites": suites, "graph": graph, "external_importers": external,
