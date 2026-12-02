@@ -5,8 +5,9 @@ services:
     image: ${MARKLOGIC_IMAGE:-progressofficial/marklogic-db:12.1.0-ubi-rootless-2.3.1}
     environment:
       MARKLOGIC_INIT: "true"
-      # Must match mlUsername/mlPassword in gradle.properties. Development-only credentials,
-      # which is why the ports below are published on the loopback interface only.
+      # Fixed on purpose: must match mlUsername/mlPassword in gradle.properties, and two existing tests
+      # (merging-xml/sm-merge.xqy, notifications/get-notifications-rest.xqy) authenticate as admin/admin.
+      # Throwaway test instance only, which is why the ports below are published on loopback only.
       MARKLOGIC_ADMIN_USERNAME: admin
       MARKLOGIC_ADMIN_PASSWORD: admin
     ports:
