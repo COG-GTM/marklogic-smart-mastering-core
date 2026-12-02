@@ -10,6 +10,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HexFormat;
@@ -31,7 +32,10 @@ public class SearchIndex {
   /** Keyword terms longer than this are not indexed (Lucene rejects terms above 32766 bytes). */
   private static final int MAX_TERM_CHARS = 8000;
 
-  private final HttpClient http = HttpClient.newHttpClient();
+  private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
+  private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(30);
+
+  private final HttpClient http = HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
   private final String baseUrl;
   private final String index;
   private volatile boolean ready;
@@ -48,11 +52,10 @@ public class SearchIndex {
       if (ready) return;
       if (send("HEAD", "/" + index, null, true).statusCode() == 404) {
         ObjectNode leafProps = JSON.createObjectNode();
-        for (String f : List.of("n", "t", "raw", "lc", "lower", "s1")) {
+        for (String f : List.of("n", "t", "raw", "lc", "lower", "s1", "num")) {
           leafProps.putObject(f).put("type", "keyword").put("ignore_above", MAX_TERM_CHARS);
         }
         leafProps.putObject("i").put("type", "boolean");
-        leafProps.putObject("num").put("type", "double");
         ObjectNode props = JSON.createObjectNode();
         props.putObject("uri").put("type", "keyword");
         props.putObject("collections").put("type", "keyword");
@@ -89,8 +92,8 @@ public class SearchIndex {
       o.put("lc", Terms.valueKey(l.text()));
       o.put("lower", Terms.lowerKey(l.text()));
       o.put("s1", Terms.s1Key(l.text()));
-      Double n = l.type() == 'b' ? null : Terms.number(l.text());
-      if (n != null && !n.isInfinite()) o.put("num", n);
+      String n = l.type() == 'b' ? null : Terms.numberKey(l.text());
+      if (n != null) o.put("num", n);
     }
     // refresh=true makes the document searchable before the call returns, as a MarkLogic commit does.
     send("PUT", "/" + index + "/_doc/" + id(doc.uri()) + "?refresh=true", body, false);
@@ -176,7 +179,7 @@ public class SearchIndex {
 
   private HttpResponse<String> send(String method, String path, JsonNode body, boolean allowErrors) {
     try {
-      HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(baseUrl + path));
+      HttpRequest.Builder b = HttpRequest.newBuilder(URI.create(baseUrl + path)).timeout(REQUEST_TIMEOUT);
       if (body == null) {
         b.method(method, HttpRequest.BodyPublishers.noBody());
       } else {

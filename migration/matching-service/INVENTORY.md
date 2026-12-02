@@ -153,7 +153,7 @@ everywhere.
 
 | Built-in | Used for | Replacement |
 |---|---|---|
-| Value query with text `12345-*` | Wildcard match of ZIP+4 values | OpenSearch `wildcard` query on the value key; `*` and `?` are always wildcards |
+| Value query with text `12345-*` | Wildcard match of ZIP+4 values | OpenSearch `wildcard` query on the value key, only for the pattern this algorithm builds |
 | `cts:and-query` with weights `-abs(weight)`, `0`, ... | Reduction | `Query.And`; the negative weight is applied when scoring in Java, and as a positive function on the complement in OpenSearch |
 
 ### `SM/telemetry.xqy`, `SM/constants.xqy`, `SM/impl/collections.xqy`

@@ -29,6 +29,7 @@ public class DocumentStore {
   @Transactional
   public void insert(String uri, String content, Collection<String> collections) {
     ContentDocument doc = ContentDocument.parse(uri, content);
+    lock(uri);
     jdbc.update("INSERT INTO documents(uri, format, content) VALUES (?, ?, ?) "
         + "ON CONFLICT (uri) DO UPDATE SET format = EXCLUDED.format, content = EXCLUDED.content",
         uri, doc.isJson() ? "json" : "xml", content);
@@ -57,8 +58,14 @@ public class DocumentStore {
   /** xdmp:document-delete($uri); deleting a missing document is not an error here. */
   @Transactional
   public void delete(String uri) {
+    lock(uri);
     jdbc.update("DELETE FROM documents WHERE uri = ?", uri);
     searchIndex.delete(uri);
+  }
+
+  /** Orders concurrent writes to one URI, so the index always ends up reflecting the last committed write. */
+  private void lock(String uri) {
+    jdbc.query("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", rs -> { }, uri);
   }
 
   /** cts:values over an element or JSON property reference: the distinct values of every node with that name. */

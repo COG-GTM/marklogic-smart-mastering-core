@@ -41,7 +41,9 @@ flowchart TD
 ```
 
 Writes go to PostgreSQL first and are mirrored to OpenSearch in the same call (`refresh=true`), so a document is
-searchable as soon as the write returns.
+searchable as soon as the write returns. The two stores are not updated atomically: the index change becomes
+visible just before the PostgreSQL commit, and there is no job that rebuilds the index from PostgreSQL if the
+index is lost.
 
 ## Layout
 
@@ -102,9 +104,10 @@ mvn spring-boot:run           # service on 8080
 ```
 
 Configuration (environment variables, defaults in `application.properties`): `MATCHING_DB_URL`,
-`MATCHING_DB_USER`, `MATCHING_DB_PASSWORD`, `MATCHING_OPENSEARCH_URL`. The compose file and the defaults are for
-local development only: OpenSearch runs with its security plugin disabled and the service has no authentication
-of its own.
+`MATCHING_DB_USER`, `MATCHING_DB_PASSWORD`, `MATCHING_OPENSEARCH_URL`, `MATCHING_BIND_ADDRESS`. The compose file
+and the defaults are for local development only: OpenSearch runs with its security plugin disabled and the
+service has no authentication of its own. For that reason the service and both compose ports listen on
+`127.0.0.1` only; set `MATCHING_BIND_ADDRESS` to expose the service once it sits behind access control.
 
 ```sh
 D=../../src/test/ml-modules/root/test/suites/matching/test-data
@@ -192,15 +195,20 @@ against a running MarkLogic server.
    Weights are used as given here. *Unverified* whether the clamp is visible in the `score` attribute.
 3. **`total` is exact.** `xdmp:estimate` is an unfiltered index estimate; `_count` on the same query is exact.
    For value queries the two agree.
-4. **Paging depth.** OpenSearch rejects `start + pageLength - 1 > 10000` (`index.max_result_window`).
+4. **Query size limits.** OpenSearch rejects `start + pageLength - 1 > 10000` (`index.max_result_window`).
+   The match query is an OR over every combination of rules that reaches the lowest threshold, as in the
+   XQuery; options with many low-weight rules can produce more clauses than OpenSearch allows
+   (`indices.query.bool.max_clause_count`, 1024 by default), and the request then fails. Raise that setting or
+   simplify the options.
 5. **Value query text matching.** `cts:element-value-query` / `cts:json-property-value-query` with
    `"case-insensitive"` are reproduced as: equal after lower-casing and collapsing whitespace. MarkLogic
    additionally tokenizes the value and, depending on the text and database settings, can ignore diacritics and
    punctuation and apply stemming or language rules; none of that is reproduced.
-6. **Wildcards.** `*` and `?` in a value are always wildcards. In MarkLogic that depends on the database's
-   wildcard index settings. This only matters to the `zip-match` algorithm, which relies on it.
-7. **Range queries.** A property with an index reference is compared without a range index: numerically for
-   numeric scalar types; for strings, case- and diacritic-insensitively when the collation URI has strength
+6. **Wildcards.** `*` and `?` are wildcards only in the pattern the `zip-match` algorithm builds
+   (`12345-*`); in every other value they are literal characters. In MarkLogic, whether such characters act as
+   wildcards in any value query depends on the database's wildcard index settings.
+7. **Range queries.** A property with an index reference is compared without a range index: by exact numeric
+   value for numeric scalar types (no float rounding); for strings, case- and diacritic-insensitively when the collation URI has strength
    `/S1`, case-insensitively for `/S2`, exactly otherwise; other scalar types (dates, ...) by exact text. Full
    collation rules are not implemented. Only element and JSON property references are supported; options with
    path or field references are rejected with 400.
@@ -235,14 +243,15 @@ against a running MarkLogic server.
 ### Options and response
 
 14. **Entity Services (`target-entity`).** Property resolution through an entity model is not migrated.
-    Properties must be declared in `property-defs`.
+    Properties must be declared in `property-defs`; options that set `target-entity` and score a property
+    that is not declared there are rejected with 400.
 15. **`match-query` in the response.** It is this service's JSON rendering of the query, not MarkLogic's
     serialized `cts:query`. Clients that parse it need to change.
 16. **Empty `matches`.** A result with `includeMatches=true` and no matched node is rendered as
     `"matches": null`. *Unverified* how MarkLogic's custom JSON transform renders the empty element.
 17. **Matched node paths.** Paths follow the `xdmp:path` form seen in the suite comments
     (`fn:doc("uri")/es:envelope/es:instance/*:MDM/.../text()`); the JSON form
-    (`.../text("PersonGivenName")`) is *unverified*.
+    (`.../text("PersonGivenName")`, with `[n]` appended for the n-th item of an array) is *unverified*.
 18. **Index references in options JSON.** Element references are written as
     `{"elementReference": {"namespaceURI", "localname", "scalarType", "collation", "nullable"}}`; only the JSON
     property form is confirmed by the suites.

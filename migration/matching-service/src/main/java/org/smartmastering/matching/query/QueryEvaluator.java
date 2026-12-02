@@ -45,24 +45,25 @@ public final class QueryEvaluator {
     if (scoped && !l.inInstance()) return false;
     if (!l.name().equals(q.name())) return false;
     if (!q.json()) {
-      return l.type() == 'x' && textMatches(q.texts(), l.text());
+      return l.type() == 'x' && textMatches(q, l.text());
     }
     return switch (l.type()) {
-      case 's' -> textMatches(q.texts(), l.text());
+      case 's' -> textMatches(q, l.text());
       case 'n' -> {
-        Double n = Terms.number(l.text());
-        yield n != null && Terms.numbers(q.texts()).contains(n);
+        String n = Terms.numberKey(l.text());
+        yield n != null && Terms.numberKeys(q.texts()).contains(n);
       }
       case 'b' -> Terms.booleans(q.texts()).contains(Boolean.valueOf(l.text()));
       default -> false;
     };
   }
 
-  private static boolean textMatches(List<String> texts, String value) {
+  private static boolean textMatches(Query.Value q, String value) {
     String key = Terms.valueKey(value);
-    for (String t : texts) {
+    for (String t : q.texts()) {
       String pattern = Terms.valueKey(t);
-      if (Terms.hasWildcard(pattern) ? Terms.wildcardMatch(pattern, key) : pattern.equals(key)) return true;
+      boolean wildcard = q.wildcarded() && Terms.hasWildcard(pattern);
+      if (wildcard ? Terms.wildcardMatch(pattern, key) : pattern.equals(key)) return true;
     }
     return false;
   }
@@ -74,8 +75,8 @@ public final class QueryEvaluator {
       if ((ref.kind() == IndexReference.Kind.ELEMENT) != (l.type() == 'x')) continue;
       IndexReference.Comparison cmp = ref.comparison();
       if (cmp == IndexReference.Comparison.NUMERIC) {
-        Double n = Terms.number(l.text());
-        if (n != null && Terms.numbers(q.values()).contains(n)) return true;
+        String n = Terms.numberKey(l.text());
+        if (n != null && Terms.numberKeys(q.values()).contains(n)) return true;
       } else {
         String key = Terms.rangeKey(cmp, l.text());
         for (String v : q.values()) {

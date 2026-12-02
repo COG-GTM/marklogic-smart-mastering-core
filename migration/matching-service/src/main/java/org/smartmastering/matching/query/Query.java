@@ -9,8 +9,12 @@ import java.util.List;
  */
 public sealed interface Query {
 
-  /** cts:element-value-query (json=false) or cts:json-property-value-query (json=true), "case-insensitive". */
-  record Value(String name, boolean json, List<String> texts, double weight) implements Query {}
+  /**
+   * cts:element-value-query (json=false) or cts:json-property-value-query (json=true), "case-insensitive".
+   *
+   * @param wildcarded treat * and ? in the texts as wildcards; only set by algorithms that build patterns
+   */
+  record Value(String name, boolean json, List<String> texts, double weight, boolean wildcarded) implements Query {}
 
   /** cts:range-query($references, "=", $values, (), $weight). */
   record Range(List<IndexReference> references, List<String> values, double weight) implements Query {}
@@ -53,7 +57,7 @@ public sealed interface Query {
   /** match-impl:strip-query-weights: every weight becomes 0. */
   static Query stripWeights(Query q) {
     return switch (q) {
-      case Value v -> new Value(v.name(), v.json(), v.texts(), 0);
+      case Value v -> new Value(v.name(), v.json(), v.texts(), 0, v.wildcarded());
       case Range r -> new Range(r.references(), r.values(), 0);
       case And a -> new And(a.queries().stream().map(Query::stripWeights).toList());
       case Or o -> new Or(o.queries().stream().map(Query::stripWeights).toList());

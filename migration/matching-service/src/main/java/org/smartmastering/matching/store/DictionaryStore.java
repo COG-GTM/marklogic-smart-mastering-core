@@ -23,8 +23,8 @@ public class DictionaryStore {
 
   @Transactional
   public void save(String uri, Collection<String> words) {
-    jdbc.update("DELETE FROM dictionaries WHERE uri = ?", uri);
-    jdbc.update("INSERT INTO dictionaries(uri) VALUES (?)", uri);
+    // A concurrent save of the same dictionary wins; the loser keeps the winner's words.
+    if (jdbc.update("INSERT INTO dictionaries(uri) VALUES (?) ON CONFLICT DO NOTHING", uri) == 0) return;
     jdbc.batchUpdate("INSERT INTO dictionary_words(uri, word) VALUES (?, ?)",
         words.stream().map(w -> new Object[] {uri, w}).toList());
   }

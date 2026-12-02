@@ -154,7 +154,13 @@ public class Matcher {
       String type = score.getLocalName();
       if (!type.equals("add") && !type.equals("expand")) continue;
       String propertyName = score.getAttribute("property-name");
-      if (!helper.hasQuery(propertyName)) continue;
+      if (!helper.hasQuery(propertyName)) {
+        if (Xml.child(options, "target-entity") != null) {
+          throw new IllegalArgumentException("Property " + propertyName + " is not declared in property-defs."
+              + " Resolving properties through target-entity (Entity Services) is not supported by this service");
+        }
+        continue;
+      }
       MatchAlgorithm algorithm = null;
       if (type.equals("expand")) {
         algorithm = algorithmMap.get(score.getAttribute("algorithm-ref"));

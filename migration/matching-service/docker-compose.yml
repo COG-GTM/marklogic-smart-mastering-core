@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: matching
       POSTGRES_PASSWORD: matching
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
   opensearch:
     image: opensearchproject/opensearch:2.19.1
     environment:
@@ -16,4 +16,4 @@ services:
       DISABLE_INSTALL_DEMO_CONFIG: "true"
       OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
     ports:
-      - "9200:9200"
+      - "127.0.0.1:9200:9200"

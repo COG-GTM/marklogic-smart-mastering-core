@@ -36,7 +36,7 @@ public class MatchOptionsService {
     if (root == null) throw new IllegalArgumentException("Match options must have an options root element");
     algorithms.setupAlgorithms(root);
     jdbc.update("INSERT INTO match_options(name, content) VALUES (?, ?) "
-        + "ON CONFLICT (name) DO UPDATE SET content = EXCLUDED.content", name, Xml.serialize(options));
+        + "ON CONFLICT (name) DO UPDATE SET content = EXCLUDED.content", name, Xml.serialize(root));
   }
 
   /** opt-impl:save-options with JSON options ({"options": {...}}). */

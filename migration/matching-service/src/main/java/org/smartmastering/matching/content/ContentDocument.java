@@ -20,6 +20,7 @@ import org.xml.sax.InputSource;
  */
 public final class ContentDocument {
   public static final String ES_NS = "http://marklogic.com/entity-services";
+  private static final int MAX_XML_DEPTH = 256;
   private static final ObjectMapper JSON = new ObjectMapper();
 
   /** type: 'x' XML element text; JSON scalars are 's' string, 'n' number, 'b' boolean. */
@@ -53,6 +54,8 @@ public final class ContentDocument {
     DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
     f.setNamespaceAware(true);
     f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+    // The document is walked recursively; bound the nesting so a request cannot exhaust the stack.
+    f.setAttribute("jdk.xml.maxElementDepth", MAX_XML_DEPTH);
     return f.newDocumentBuilder().parse(new InputSource(new StringReader(content))).getDocumentElement();
   }
 
@@ -125,10 +128,10 @@ public final class ContentDocument {
           int i = 0;
           for (JsonNode item : v) {
             i++;
-            walkJsonValue(key, item, path, path + "/" + key + "[" + i + "]", childInInstance);
+            walkJsonValue(key, item, path, path + "/" + key + "[" + i + "]", "[" + i + "]", childInInstance);
           }
         } else {
-          walkJsonValue(key, v, path, path + "/" + key, childInInstance);
+          walkJsonValue(key, v, path, path + "/" + key, "", childInInstance);
         }
       });
     } else if (node.isArray()) {
@@ -136,7 +139,8 @@ public final class ContentDocument {
     }
   }
 
-  private void walkJsonValue(String key, JsonNode v, String parentPath, String objectPath, boolean inInstance) {
+  private void walkJsonValue(String key, JsonNode v, String parentPath, String objectPath, String position,
+                             boolean inInstance) {
     String name = clark("", key);
     if (v.isNull()) return;
     if (v.isContainerNode()) {
@@ -144,14 +148,14 @@ public final class ContentDocument {
       walkJson(v, objectPath, inInstance);
     } else if (v.isNumber()) {
       named.add(new Named(name, v.asText()));
-      leaves.add(new Leaf(name, v.asText(), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")"));
+      leaves.add(new Leaf(name, v.asText(), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
     } else if (v.isBoolean()) {
       named.add(new Named(name, v.asText()));
-      leaves.add(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")"));
+      leaves.add(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")" + position));
     } else {
       named.add(new Named(name, v.asText()));
       if (!normalizeSpace(v.asText()).isEmpty()) {
-        leaves.add(new Leaf(name, v.asText(), 's', inInstance, parentPath + "/text(\"" + key + "\")"));
+        leaves.add(new Leaf(name, v.asText(), 's', inInstance, parentPath + "/text(\"" + key + "\")" + position));
       }
     }
   }

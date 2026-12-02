@@ -1,5 +1,6 @@
 package org.smartmastering.matching.query;
 
+import java.math.BigDecimal;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,13 +28,25 @@ public final class Terms {
     return text.toLowerCase(Locale.ROOT);
   }
 
-  /** fn:number: null when the text is not a number. */
-  public static Double number(String text) {
+  /**
+   * Canonical key of a numeric value, null when the text is not a number. Two texts have the same key exactly
+   * when they denote the same number ("1.0" and "1"), without the rounding a double would apply to large
+   * integers.
+   */
+  public static String numberKey(String text) {
     String t = text == null ? "" : text.strip();
-    if (t.equals("INF")) return Double.POSITIVE_INFINITY;
-    if (t.equals("-INF")) return Double.NEGATIVE_INFINITY;
+    if (t.equals("INF") || t.equals("-INF")) return t;
     if (!t.matches("[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?")) return null;
-    return Double.parseDouble(t);
+    BigDecimal d;
+    try {
+      d = new BigDecimal(t);
+    } catch (NumberFormatException e) {
+      return null;
+    }
+    if (d.signum() == 0) return "0";
+    d = d.stripTrailingZeros();
+    // Plain notation for ordinary numbers; huge exponents stay in scientific notation to keep the key short.
+    return Math.abs(d.scale()) <= 400 ? d.toPlainString() : d.toString();
   }
 
   /** "castable as xs:boolean" followed by xs:boolean(): null when not castable. */
@@ -49,15 +62,28 @@ public final class Terms {
     return key.indexOf('*') >= 0 || key.indexOf('?') >= 0;
   }
 
-  /** Wildcard match where * is any run of characters and ? is exactly one. */
+  /** Wildcard match where * is any run of characters and ? is exactly one. Linear, no backtracking blow-up. */
   public static boolean wildcardMatch(String pattern, String value) {
-    StringBuilder re = new StringBuilder();
-    for (char c : pattern.toCharArray()) {
-      if (c == '*') re.append(".*");
-      else if (c == '?') re.append('.');
-      else re.append(java.util.regex.Pattern.quote(String.valueOf(c)));
+    int p = 0;
+    int v = 0;
+    int star = -1;
+    int resume = 0;
+    while (v < value.length()) {
+      if (p < pattern.length() && (pattern.charAt(p) == '?' || pattern.charAt(p) == value.charAt(v))) {
+        p++;
+        v++;
+      } else if (p < pattern.length() && pattern.charAt(p) == '*') {
+        star = p++;
+        resume = v;
+      } else if (star >= 0) {
+        p = star + 1;
+        v = ++resume;
+      } else {
+        return false;
+      }
     }
-    return value.matches(re.toString());
+    while (p < pattern.length() && pattern.charAt(p) == '*') p++;
+    return p == pattern.length();
   }
 
   public static String rangeKey(IndexReference.Comparison comparison, String value) {
@@ -68,11 +94,11 @@ public final class Terms {
     };
   }
 
-  public static List<Double> numbers(List<String> texts) {
-    List<Double> out = new ArrayList<>();
+  public static List<String> numberKeys(List<String> texts) {
+    List<String> out = new ArrayList<>();
     for (String t : texts) {
-      Double d = number(t);
-      if (d != null) out.add(d);
+      String k = numberKey(t);
+      if (k != null) out.add(k);
     }
     return out;
   }

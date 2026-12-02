@@ -59,9 +59,9 @@ public final class OpenSearchQueryBuilder {
 
   private static ObjectNode value(Query.Value v, boolean scoped) {
     ArrayNode alternatives = JSON.createArrayNode();
-    alternatives.add(stringAlternative(v.texts(), v.json() ? "s" : "x"));
+    alternatives.add(stringAlternative(v, v.json() ? "s" : "x"));
     if (v.json()) {
-      List<Double> numbers = Terms.numbers(v.texts());
+      List<String> numbers = Terms.numberKeys(v.texts());
       if (!numbers.isEmpty()) {
         ArrayNode f = JSON.createArrayNode();
         f.add(term("leaves.t", "n"));
@@ -85,15 +85,15 @@ public final class OpenSearchQueryBuilder {
     return nested(v.name(), scoped, alternatives);
   }
 
-  private static ObjectNode stringAlternative(List<String> texts, String type) {
+  private static ObjectNode stringAlternative(Query.Value v, String type) {
     ArrayNode f = JSON.createArrayNode();
     f.add(term("leaves.t", type));
     ObjectNode exact = JSON.createObjectNode();
     ArrayNode keys = exact.putArray("leaves.lc");
     ArrayNode anyOf = JSON.createArrayNode();
-    for (String text : texts) {
+    for (String text : v.texts()) {
       String key = Terms.valueKey(text);
-      if (Terms.hasWildcard(key)) {
+      if (v.wildcarded() && Terms.hasWildcard(key)) {
         ObjectNode w = JSON.createObjectNode();
         w.putObject("leaves.lc").put("value", key);
         anyOf.add(obj("wildcard", w));
@@ -125,7 +125,7 @@ public final class OpenSearchQueryBuilder {
       ObjectNode t = JSON.createObjectNode();
       if (cmp == IndexReference.Comparison.NUMERIC) {
         ArrayNode nums = t.putArray("leaves.num");
-        Terms.numbers(r.values()).forEach(nums::add);
+        Terms.numberKeys(r.values()).forEach(nums::add);
       } else {
         String field = switch (cmp) {
           case CASE_AND_DIACRITIC_INSENSITIVE -> "leaves.s1";

@@ -56,10 +56,15 @@ public final class PropertyHelper {
    * reference, otherwise a case-insensitive value query. Null when the property is unknown.
    */
   public Query toQuery(String propertyName, List<String> values, double weight) {
+    return toQuery(propertyName, values, weight, false);
+  }
+
+  /** As above; wildcarded value queries treat * and ? in the values as wildcards. */
+  public Query toQuery(String propertyName, List<String> values, double weight, boolean wildcarded) {
     Element def = propertyDef(propertyName);
     if (def == null) return null;
     List<IndexReference> references = references(propertyName);
     if (!references.isEmpty()) return new Query.Range(references, List.copyOf(values), weight);
-    return new Query.Value(name(propertyName), json, List.copyOf(values), weight);
+    return new Query.Value(name(propertyName), json, List.copyOf(values), weight, wildcarded);
   }
 }

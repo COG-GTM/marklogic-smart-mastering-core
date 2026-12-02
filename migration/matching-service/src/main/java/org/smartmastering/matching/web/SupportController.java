@@ -46,6 +46,10 @@ public class SupportController {
   public ResponseEntity<String> getDocument(@RequestParam String uri) {
     return documents.content(uri)
         .map(c -> ResponseEntity.ok()
+            // Stored content is untrusted: never let a browser render or script it on this origin.
+            .header("X-Content-Type-Options", "nosniff")
+            .header("Content-Security-Policy", "sandbox; default-src 'none'")
+            .header("Content-Disposition", "attachment")
             .contentType(c.stripLeading().startsWith("<") ? MediaType.APPLICATION_XML : MediaType.APPLICATION_JSON)
             .body(c))
         .orElse(ResponseEntity.notFound().build());

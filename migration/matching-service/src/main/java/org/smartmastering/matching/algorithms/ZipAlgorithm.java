@@ -29,7 +29,7 @@ public class ZipAlgorithm implements MatchAlgorithm {
     List<Query> out = new ArrayList<>();
     for (String value : values) {
       Query q = value.length() == 5
-          ? helper.toQuery(propertyName, List.of(value + "-*"), origin5)
+          ? helper.toQuery(propertyName, List.of(value + "-*"), origin5, true)
           : helper.toQuery(propertyName, List.of(value.substring(0, Math.min(5, value.length()))), origin9);
       if (q != null) out.add(q);
     }
