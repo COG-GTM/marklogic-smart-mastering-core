@@ -61,6 +61,11 @@ public class RecordService {
             if (parent != null) {
                 assertNoCycle(id, parent);
             }
+            if (existing.isEmpty()) {
+                // A parent that arrives late: a writer below it cannot see this row yet and stops
+                // its walk at the child. Wait for that writer, then read what it left.
+                jdbc.query("SELECT id FROM record WHERE parent_id = ? ORDER BY id FOR UPDATE", rs -> { }, id);
+            }
             recomputeUpward(id);
             if (oldParent != null && !oldParent.equals(parent)) {
                 recomputeUpward(oldParent);

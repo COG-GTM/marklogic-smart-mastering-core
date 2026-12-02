@@ -100,7 +100,7 @@ Both sides were run on the same scenario files:
 | Side | Runtime | Result |
 |---|---|---|
 | MarkLogic | MarkLogic 12.1 in Docker (`progressofficial/marklogic-db:latest`) | 11 test modules, 0 failures |
-| Java | PostgreSQL 16 through Testcontainers | 20 tests, 0 failures |
+| Java | PostgreSQL 16 through Testcontainers | 21 tests, 0 failures |
 
 ## Limits of the example
 

@@ -52,6 +52,22 @@ class ConcurrentCreateTest extends PostgresTestBase {
     }
 
     @Test
+    void lateGrandparentCreatedWhileGrandchildIsRaised() throws Exception {
+        for (int i = 0; i < ROUNDS; i++) {
+            String grandparent = "G-" + i;
+            String parent = "P-" + i;
+            String child = "C-" + i;
+            // the parent names a grandparent that does not exist yet
+            service.put(parent, grandparent, "Synthetic parent", "LEVEL-1");
+            service.put(child, parent, "Synthetic child", "LEVEL-1");
+            race(() -> service.put(grandparent, null, "Synthetic grandparent", "LEVEL-1"),
+                    () -> service.put(child, parent, "Synthetic child", "LEVEL-4"));
+            assertThat(service.find(grandparent).orElseThrow().rollupMarking()).as(grandparent).isEqualTo("LEVEL-4");
+        }
+        assertThat(service.violations()).isEmpty();
+    }
+
+    @Test
     void sameChildCreatedUnderTwoParents() throws Exception {
         for (int i = 0; i < ROUNDS; i++) {
             String left = "L-" + i;
