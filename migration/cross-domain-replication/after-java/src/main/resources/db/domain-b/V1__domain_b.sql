@@ -6,7 +6,8 @@ CREATE TABLE record (
     source_seq bigint NOT NULL
 );
 
--- Makes delivery idempotent: a change that is delivered twice is applied once.
+-- The newest change applied per source sequence number; lets domain B ignore a change that
+-- arrives after a newer one, also when the newer one deleted the copy.
 CREATE TABLE applied_change (
     source_seq bigint PRIMARY KEY,
     record_id  text        NOT NULL,

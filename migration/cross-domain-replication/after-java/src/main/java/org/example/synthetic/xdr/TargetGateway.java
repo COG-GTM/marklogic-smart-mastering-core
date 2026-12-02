@@ -21,43 +21,54 @@ public class TargetGateway {
         this.domainBTx = domainBTx;
     }
 
+    /*
+     * Ordering rule, per record: a change older than the newest one applied is ignored, and a
+     * change with the same or a newer sequence number is applied. The same number can arrive
+     * twice with a different outcome: a delivery reached domain B, domain A did not record it,
+     * and the record or the policy changed before the retry. The retry is the current decision.
+     * The receipts outlive a deleted copy, so a change older than that delete is recognised too.
+     */
+
     /** Only the fields that may cross are parameters; internal notes cannot be passed in. */
     public void upsert(long sourceSeq, String id, String title, String marking) {
         domainBTx.executeWithoutResult(status -> {
-            if (receipt(sourceSeq, id, "UPSERT")) {
-                // The receipts outlive a deleted copy, so a change older than that delete is recognised too.
+            lock(id);
+            if (!olderThanApplied(sourceSeq, id)) {
+                receipt(sourceSeq, id, "UPSERT");
                 domainB.update("""
-                        INSERT INTO record (id, title, marking, source_seq)
-                        SELECT ?, ?, ?, ?
-                         WHERE NOT EXISTS (SELECT 1 FROM applied_change WHERE record_id = ? AND source_seq > ?)
+                        INSERT INTO record (id, title, marking, source_seq) VALUES (?, ?, ?, ?)
                         ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, marking = EXCLUDED.marking,
                             source_seq = EXCLUDED.source_seq
-                        WHERE record.source_seq < EXCLUDED.source_seq
-                        """, id, title, marking, sourceSeq, id, sourceSeq);
+                        """, id, title, marking, sourceSeq);
             }
         });
     }
 
-    /**
-     * Not gated on the receipt: a recall can carry the same sequence number as the release it
-     * undoes (the release reached domain B, domain A did not record it, and the record stopped
-     * qualifying before the retry). Deleting twice is harmless; the receipt then reads DELETE,
-     * so a redelivered release with that number does not bring the copy back.
-     */
     public void delete(long sourceSeq, String id) {
         domainBTx.executeWithoutResult(status -> {
-            domainB.update("""
-                    INSERT INTO applied_change (source_seq, record_id, op) VALUES (?, ?, 'DELETE')
-                    ON CONFLICT (source_seq) DO UPDATE SET op = 'DELETE', applied_at = now()
-                    """, sourceSeq, id);
-            domainB.update("DELETE FROM record WHERE id = ? AND source_seq <= ?", id, sourceSeq);
+            lock(id);
+            if (!olderThanApplied(sourceSeq, id)) {
+                receipt(sourceSeq, id, "DELETE");
+                domainB.update("DELETE FROM record WHERE id = ?", id);
+            }
         });
     }
 
-    private boolean receipt(long sourceSeq, String id, String op) {
-        return domainB.update("""
+    /** Two relay instances can deliver different changes of one record at the same moment. */
+    private void lock(String id) {
+        domainB.query("SELECT pg_advisory_xact_lock(hashtext(?))", rs -> { }, id);
+    }
+
+    private boolean olderThanApplied(long sourceSeq, String id) {
+        return Boolean.TRUE.equals(domainB.queryForObject(
+                "SELECT EXISTS (SELECT 1 FROM applied_change WHERE record_id = ? AND source_seq > ?)",
+                Boolean.class, id, sourceSeq));
+    }
+
+    private void receipt(long sourceSeq, String id, String op) {
+        domainB.update("""
                 INSERT INTO applied_change (source_seq, record_id, op) VALUES (?, ?, ?)
-                ON CONFLICT (source_seq) DO NOTHING
-                """, sourceSeq, id, op) == 1;
+                ON CONFLICT (source_seq) DO UPDATE SET op = EXCLUDED.op, applied_at = now()
+                """, sourceSeq, id, op);
     }
 }
