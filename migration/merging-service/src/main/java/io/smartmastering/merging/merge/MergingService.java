@@ -26,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -78,6 +79,9 @@ public class MergingService {
     if (options == null) {
       throw new MissingConfigException("no options doc found at URI '" + OptionsStore.uriFor(name) + "'");
     }
+    if (!Ns.MERGING.equals(options.root().getNamespaceURI()) || !"options".equals(options.root().getLocalName())) {
+      throw new MissingConfigException("no merging:options node found at root of doc(" + OptionsStore.uriFor(name) + ")");
+    }
     return options;
   }
 
@@ -104,13 +108,13 @@ public class MergingService {
   // ---- merging ----
 
   /** merging:build-merge-models-by-uri: build the merged document without saving anything (preview). */
-  @Transactional(readOnly = true)
+  @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
   public Element buildMergeModelsByUri(List<String> uris, MergeOptions options) {
     return engine.buildMergeModelsByUri(contexts.current(), uris, options, engine.previewId(uris)).value();
   }
 
   /** merging:save-merge-models-by-uri with a generated id. */
-  @Transactional
+  @Transactional(isolation = Isolation.REPEATABLE_READ)
   public Element saveMergeModelsByUri(List<String> uris, MergeOptions options) {
     return saveMergeModelsByUri(uris, options, UUID.randomUUID().toString());
   }
@@ -121,7 +125,7 @@ public class MergingService {
    *
    * @return the merged envelope, or null when every URI was already written in this transaction
    */
-  @Transactional
+  @Transactional(isolation = Isolation.REPEATABLE_READ)
   public Element saveMergeModelsByUri(List<String> uris, MergeOptions options, String id) {
     RequestContext ctx = contexts.current();
     if (!ctx.telemetryIncremented()) {
@@ -133,7 +137,8 @@ public class MergingService {
       log.debug("Skipping merge because all uris to be merged ({}) were already write-locked", String.join(", ", uris));
       return null;
     }
-    // MarkLogic reads the sources under read locks; lock them here so XML and triples are one revision.
+    // MarkLogic reads the sources under read locks. Here the transaction reads one snapshot
+    // (REPEATABLE READ) and locks the sources; a concurrent source update fails the merge instead of mixing revisions.
     for (String uri : new java.util.TreeSet<>(uris)) {
       documents.lockForUpdate(uri);
     }
