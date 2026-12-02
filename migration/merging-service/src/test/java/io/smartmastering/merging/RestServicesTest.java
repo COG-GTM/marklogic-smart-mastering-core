@@ -77,6 +77,13 @@ class RestServicesTest extends AbstractSuiteTest {
     assertEquals(200, receipt.getStatusCode().value());
     assertTrue(receipt.getBody().contains("http://www.w3.org/ns/prov#"));
     assertEquals("sandbox; default-src 'none'", receipt.getHeaders().getFirst("Content-Security-Policy"));
+    org.springframework.http.HttpHeaders xml = new org.springframework.http.HttpHeaders();
+    xml.setContentType(org.springframework.http.MediaType.APPLICATION_XML);
+    ResponseEntity<String> shadow = rest.exchange(
+        URI.create(rest.getRootUri() + "/v1/documents?uri="
+            + docHistory.get("activities").get(0).get("auditUri").asText()),
+        HttpMethod.PUT, new org.springframework.http.HttpEntity<>("<x/>", xml), String.class);
+    assertEquals(400, shadow.getStatusCode().value());
 
     JsonNode propHistory = json.readTree(
         call(HttpMethod.GET, "/v1/resources/sm-history-properties?rs:uri=" + mergedUri + "&rs:property=PersonSex").getBody());

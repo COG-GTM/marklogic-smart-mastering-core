@@ -36,6 +36,10 @@ public class DataController {
   @PutMapping(value = "/v1/documents", consumes = {MediaType.APPLICATION_XML_VALUE, MediaType.TEXT_XML_VALUE})
   public ResponseEntity<Void> putDocument(@RequestParam("uri") String uri,
       @RequestParam(value = "collection", required = false) List<String> collections, @RequestBody String body) {
+    if (audits.get(uri) != null) {
+      // one URI space as in MarkLogic: a document must not shadow the audit record the history points to
+      throw new RestApiException(400, "URI is used by an audit record: " + uri);
+    }
     merging.insertDocument(uri, Xml.parse(body), collections == null ? List.of(Ns.CONTENT_COLL) : collections);
     return ResponseEntity.status(HttpStatus.CREATED).build();
   }
