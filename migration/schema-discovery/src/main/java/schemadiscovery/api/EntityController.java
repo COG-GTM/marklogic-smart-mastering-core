@@ -59,9 +59,9 @@ public class EntityController {
 
   public record DictionaryResponse(DataDictionary.Dictionary dictionary, LoadStatus load) {}
 
-  public record Hit(Double score, Map<String, List<String>> highlights, Map<String, Object> record) {}
+  public record Hit(@Schema(nullable = true) Double score, Map<String, List<String>> highlights, Map<String, Object> record) {}
 
-  public record SearchResponse(String entity, String q, List<String> filters, long total, int offset, int limit,
+  public record SearchResponse(String entity, @Schema(nullable = true) String q, List<String> filters, long total, int offset, int limit,
                                boolean fullTextHitsCapped, List<Hit> items) {}
 
   public record RejectRow(String docId, String docUri, String entity, String reasonCode,

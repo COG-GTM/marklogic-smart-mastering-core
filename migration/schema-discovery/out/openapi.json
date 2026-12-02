@@ -427,7 +427,10 @@
                         "additionalProperties": {}
                     },
                     "score": {
-                        "type": "number",
+                        "type": [
+                            "number",
+                            "null"
+                        ],
                         "format": "double"
                     }
                 }
@@ -598,7 +601,10 @@
                         "format": "int32"
                     },
                     "q": {
-                        "type": "string"
+                        "type": [
+                            "string",
+                            "null"
+                        ]
                     },
                     "total": {
                         "type": "integer",

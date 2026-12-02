@@ -631,7 +631,10 @@ state element twice:
 
 ## 4. Consumer contract: what you get and how far to trust it
 
-`java -jar target/schema-discovery-0.1.0.jar serve` starts the API.
+`java -jar target/schema-discovery-0.1.0.jar serve` starts the API. It must point at the database
+and OpenSearch the load wrote to: pass `--spring.datasource.url=...`, `--spring.datasource.username=...`
+and `--sd.opensearch-url=...`, and set the password in the environment variable
+`SPRING_DATASOURCE_PASSWORD` (the built-in defaults are placeholders).
 
 | Endpoint | Purpose |
 |---|---|
@@ -855,16 +858,16 @@ Maven's summary from the run ([`out/test-output.txt`](out/test-output.txt) is th
 <!-- BEGIN:maven-summary -->
 ```text
 [INFO] Running schemadiscovery.ExtractorTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.345 s -- in schemadiscovery.ExtractorTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.411 s -- in schemadiscovery.ExtractorTest
 [INFO] Running schemadiscovery.ProfilerTest
-[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in schemadiscovery.ProfilerTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in schemadiscovery.ProfilerTest
 [INFO] Running schemadiscovery.ApiTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.50 s -- in schemadiscovery.ApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.46 s -- in schemadiscovery.ApiTest
 [INFO] Running schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.360 s -- in schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.367 s -- in schemadiscovery.ExtractionLoadTest
+[INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-[INFO] Total time:  18.332 s
+[INFO] Total time:  19.091 s
 ```
 <!-- END:maven-summary -->
 
@@ -872,61 +875,63 @@ Every test case, from the Surefire XML reports ([`out/test-cases.txt`](out/test-
 
 <!-- BEGIN:test-cases -->
 ```text
-schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=13.499s
-  PASS  combinesStructuredFilterWithFullTextQuery  (0.576s)
-  PASS  singleRecordAndErrors  (0.031s)
-  PASS  combinedSearchWorksOnTheRepositoryCorpus  (0.03s)
-  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.083s)
-  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.026s)
-  PASS  listsEntitiesAndLabelsTheSyntheticOne  (0.006s)
-  PASS  typedFiltersCompareAsTypes  (0.012s)
-  PASS  openApiDocumentDescribesTheEndpoints  (0.155s)
-  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.02s)
-  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.031s)
-schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.36s
-  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.033s)
-  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.063s)
-  PASS  loadSummaryIsWrittenForTheReadme  (0.0s)
-  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.012s)
-  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.009s)
-  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.05s)
-  PASS  loadIsRepeatableWithoutDuplicates  (0.161s)
-  PASS  unstructuredTextIsSearchableInOpenSearch  (0.026s)
-schemadiscovery.ExtractorTest: tests=15 failures=0 errors=0 skipped=0 time=0.345s
-  PASS  nulCharacterIsRejectedInsteadOfFailingTheWholeLoad  (0.148s)
-  PASS  structuralMisfitsAreRejectedWithTheReason  (0.036s)
-  PASS  documentLevelMisfits  (0.012s)
+schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=14.458s
+  PASS  combinesStructuredFilterWithFullTextQuery  (0.573s)
+  PASS  singleRecordAndErrors  (0.036s)
+  PASS  combinedSearchWorksOnTheRepositoryCorpus  (0.032s)
+  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.09s)
+  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.029s)
+  PASS  listsEntitiesAndLabelsTheSyntheticOne  (0.005s)
+  PASS  typedFiltersCompareAsTypes  (0.013s)
+  PASS  openApiDocumentDescribesTheEndpoints  (0.165s)
+  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.021s)
+  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.032s)
+schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.367s
+  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.04s)
+  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.073s)
+  PASS  loadSummaryIsWrittenForTheReadme  (0.001s)
+  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.011s)
+  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.011s)
+  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.052s)
+  PASS  loadIsRepeatableWithoutDuplicates  (0.153s)
+  PASS  unstructuredTextIsSearchableInOpenSearch  (0.025s)
+schemadiscovery.ExtractorTest: tests=16 failures=0 errors=0 skipped=0 time=0.411s
+  PASS  nulCharacterIsRejectedInsteadOfFailingTheWholeLoad  (0.165s)
+  PASS  structuralMisfitsAreRejectedWithTheReason  (0.035s)
+  PASS  documentLevelMisfits  (0.014s)
   PASS  reservedFieldNamesAreRefused  (0.002s)
-  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.01s)
+  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.009s)
   PASS  typedColumnsJsonbFullTextAndUnmappedFromJson  (0.005s)
-  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.008s)
-  PASS  optionalFieldsBecomeNullNotDefaults  (0.001s)
-  PASS  syntheticDocumentsThatFit  (0.055s)
+  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.009s)
+  PASS  optionalFieldsBecomeNullNotDefaults  (0.0s)
+  PASS  syntheticDocumentsThatFit  (0.056s)
+  PASS  veryDeepXmlIsRejectedInsteadOfExhaustingTheStack  (0.049s)
   PASS  ddlHasTypedColumnsJsonbAndPreservedOriginal  (0.004s)
-  PASS  syntheticDocumentsThatDoNotFit  (0.037s)
-  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.001s)
+  PASS  syntheticDocumentsThatDoNotFit  (0.033s)
+  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.002s)
   PASS  everyReasonIsReportedNotJustTheFirst  (0.001s)
   PASS  digitsInAStringAreAcceptedOnlyWhenLossless  (0.002s)
-  PASS  fieldsInsideNestedArraysAreResolved  (0.001s)
-schemadiscovery.ProfilerTest: tests=17 failures=0 errors=0 skipped=0 time=0.309s
-  PASS  withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText  (0.02s)
-  PASS  rootShapesNamespacesAndRootSpecificFieldsAreReported  (0.008s)
-  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.004s)
-  PASS  pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence  (0.005s)
-  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.002s)
-  PASS  proposedDecisionsAreConservative  (0.062s)
-  PASS  repositoryCorpusProfile  (0.138s)
-  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.035s)
+  PASS  fieldsInsideNestedArraysAreResolved  (0.002s)
+schemadiscovery.ProfilerTest: tests=18 failures=0 errors=0 skipped=0 time=0.366s
+  PASS  withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText  (0.026s)
+  PASS  rootShapesNamespacesAndRootSpecificFieldsAreReported  (0.01s)
+  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.005s)
+  PASS  pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence  (0.006s)
+  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.003s)
+  PASS  proposedDecisionsAreConservative  (0.07s)
+  PASS  repositoryCorpusProfile  (0.173s)
+  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.031s)
+  PASS  draftNeverUsesAReservedFieldName  (0.002s)
   PASS  cleanSingleTypedFieldIsStructured  (0.001s)
-  PASS  fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(Path)  (0.009s)
+  PASS  fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(Path)  (0.008s)
   PASS  caseVariantsAndNeverValuedFields  (0.001s)
   PASS  valuesRepeatedInOnlySomeRecordsAreFlagged  (0.003s)
-  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.009s)
+  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.008s)
   PASS  unparseableDocumentsAreReportedNotDropped  (0.002s)
   PASS  xmlAndJsonDifferencesAreExplicit  (0.002s)
-  PASS  freeTextAndMixedContentAreUnstructured  (0.001s)
+  PASS  freeTextAndMixedContentAreUnstructured  (0.002s)
   PASS  reportsTypesPresenceCardinalityAndTypeConflictWithEvidence  (0.002s)
-TOTAL tests=50 failed=0 skipped=0
+TOTAL tests=52 failed=0 skipped=0
 ```
 <!-- END:test-cases -->
 
@@ -953,6 +958,9 @@ TOTAL tests=50 failed=0 skipped=0
 - **Alternative source paths** in the data dictionary add up the presence of each path. When two
   alternatives occur in the same record (such records are rejected as `AMBIGUOUS_SOURCE`), the stated
   presence is too high. Neither corpus has such a record.
+- **PostgreSQL and OpenSearch are not updated atomically.** The search index is rebuilt after the
+  database commits. Until that finishes, or if it fails, search can return stale or no highlights
+  for the new rows; loading again repairs it.
 - **Changing decisions after a load** is not migrated: tables are created only if absent, so adding a
   typed column needs the tables dropped first.
 - **Duplicates.** Byte-identical documents (the profile reports how many) are loaded as separate
