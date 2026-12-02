@@ -43,6 +43,8 @@ public class SmMatchController {
   @RequestMapping(method = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT},
       produces = MediaType.APPLICATION_JSON_VALUE)
   public JsonNode post(HttpServletRequest request, @RequestBody(required = false) String body) {
+    // The XQuery get() passes an empty $input to post(), so a body sent with GET is ignored.
+    if ("GET".equals(request.getMethod())) body = null;
     JsonNode jsonBody = null;
     Element xmlBody = null;
     if (body != null && !body.isBlank()) {
