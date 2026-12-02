@@ -4,7 +4,7 @@ spring:
   datasource:
     url: ${MERGING_DB_URL:jdbc:postgresql://localhost:5432/merging}
     username: ${MERGING_DB_USER:merging}
-    password: ${MERGING_DB_PASSWORD}
+    password: ${MERGING_DB_PASSWORD:}
   flyway:
     enabled: true
 

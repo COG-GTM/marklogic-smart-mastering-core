@@ -88,7 +88,7 @@ mvn spring-boot:run           # needs a database, see below
 |---|---|
 | `MERGING_DB_URL` | `jdbc:postgresql://localhost:5432/merging` |
 | `MERGING_DB_USER` | `merging` |
-| `MERGING_DB_PASSWORD` | none, required |
+| `MERGING_DB_PASSWORD` | empty; set it to the password of the database user |
 | `merging.default-user` | `admin` (user recorded in audit records when the request has none) |
 | `merging.auditing.prov-o-enabled` | `false` |
 
