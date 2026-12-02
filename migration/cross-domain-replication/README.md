@@ -140,6 +140,9 @@ Both sides were run on the same scenario files:
 
 ## Limits of the example
 
+- Changing a release policy does not re-evaluate records that already crossed, on either side:
+  a copy is recalled only when its source record next changes. A real system has to re-queue
+  the affected records when a policy is tightened.
 - `deploy.sh` does not install the scheduled task that runs the Flexible Replication push
   unattended. The tests call the push task themselves, so unattended retry on MarkLogic is not
   covered here.
