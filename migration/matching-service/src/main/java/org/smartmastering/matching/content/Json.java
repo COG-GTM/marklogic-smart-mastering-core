@@ -22,6 +22,6 @@ public final class Json {
   public static String numberText(JsonNode n) {
     if (!n.isBigDecimal()) return n.asText();
     BigDecimal d = n.decimalValue();
-    return Math.abs(d.scale()) <= 400 ? d.toPlainString() : d.toString();
+    return Math.abs(d.scale()) <= 30 ? d.toPlainString() : d.toString();
   }
 }

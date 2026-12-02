@@ -46,7 +46,7 @@ public final class Terms {
     if (d.signum() == 0) return "0";
     d = d.stripTrailingZeros();
     // Plain notation for ordinary numbers; huge exponents stay in scientific notation to keep the key short.
-    return Math.abs(d.scale()) <= 400 ? d.toPlainString() : d.toString();
+    return Math.abs(d.scale()) <= 30 ? d.toPlainString() : d.toString();
   }
 
   /** "castable as xs:boolean" followed by xs:boolean(): null when not castable. */
