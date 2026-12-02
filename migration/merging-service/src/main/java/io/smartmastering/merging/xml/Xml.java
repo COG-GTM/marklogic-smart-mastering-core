@@ -58,6 +58,7 @@ public final class Xml {
       f.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
       f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
       f.setExpandEntityReferences(false);
+      f.setCoalescing(true);
       return f.newDocumentBuilder();
     } catch (Exception e) {
       throw new IllegalStateException(e);
@@ -536,18 +537,17 @@ public final class Xml {
 
   /** Comparison with the implicit timezone taken as UTC. */
   public static int compareDateTime(XMLGregorianCalendar a, XMLGregorianCalendar b) {
-    return Long.compare(epochMicros(a), epochMicros(b));
+    return epochSeconds(a).compareTo(epochSeconds(b));
   }
 
-  private static long epochMicros(XMLGregorianCalendar c) {
+  private static java.math.BigDecimal epochSeconds(XMLGregorianCalendar c) {
     XMLGregorianCalendar n = (XMLGregorianCalendar) c.clone();
     if (n.getTimezone() == DatatypeConstants.FIELD_UNDEFINED) {
       n.setTimezone(0);
     }
     java.math.BigDecimal frac = n.getFractionalSecond() == null ? java.math.BigDecimal.ZERO : n.getFractionalSecond();
     n.setFractionalSecond(null);
-    long seconds = n.toGregorianCalendar().getTimeInMillis() / 1000L;
-    return seconds * 1_000_000L + frac.movePointRight(6).longValue();
+    return java.math.BigDecimal.valueOf(n.toGregorianCalendar().getTimeInMillis() / 1000L).add(frac);
   }
 
   public static XMLGregorianCalendar maxDateTime(List<XMLGregorianCalendar> values) {
