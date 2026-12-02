@@ -11,9 +11,9 @@
         "cts:score"
       ],
       "tier": "OpenSearch + Java",
-      "replacement": "Matcher search: an OpenSearch `bool` query whose clauses are `constant_score` with `boost` set to the configured weight, so a hit's score is the sum of matched weights; Java applies thresholds. The other `cts:search` calls are unscored lookups and become SQL or filter queries. Reductions carry negative weights, which OpenSearch boosts cannot express; Java subtracts them after the search, using named queries to see which reduction clauses matched, before ranking and thresholding.",
+      "replacement": "Matcher search: an OpenSearch `bool` query whose clauses are `constant_score` with `boost` set to the configured weight, so a hit's score is the sum of matched weights; Java applies thresholds. The other `cts:search` calls are unscored lookups and become SQL or filter queries. Reductions carry negative weights, which OpenSearch boosts cannot express; Java subtracts them after the search, using named queries to see which reduction clauses matched, before thresholding. Order of operations in the XQuery: the page of hits is cut from MarkLogic's own `score-simple` ordering first, then each hit on the page gets a second score, the sum of the weights of the clauses it matches, and only that sum is compared with the thresholds. The Java tier has to keep that order (page by engine order, then threshold) or change it on purpose.",
       "verdict": "risk",
-      "note": "Thresholds in match options are calibrated to MarkLogic `score-simple` arithmetic (the matcher divides `cts:score` by a fixed constant). OpenSearch relevance scoring is different by default; additive weights must be rebuilt explicitly and every threshold re-validated against recorded results."
+      "note": "Thresholds in match options are calibrated to MarkLogic `score-simple` arithmetic (the matcher divides `cts:score` by a fixed constant). OpenSearch relevance scoring is different by default; additive weights must be rebuilt explicitly and every threshold re-validated against recorded results. Because paging happens before thresholding and uses a different score, which hits land on a given page can also change; compare pages, not only scores."
     },
     {
       "id": "query-exotic",
@@ -46,7 +46,7 @@
         "cts:text"
       ],
       "tier": "Java",
-      "replacement": "A Java query model (sealed interface tree) with a JSON form; translators to OpenSearch Query DSL and to SQL predicates. Weight stripping becomes a tree visitor. The generated XSLT that places merged values into nested JSON (`survivorship/merging/base.xqy`) becomes a Jackson tree edit that sets each path-based property and copies everything else unchanged.",
+      "replacement": "A Java query model (sealed interface tree) with a JSON form; translators to OpenSearch Query DSL and to SQL predicates. Weight stripping becomes a tree visitor. The generated XSLT that places merged values into nested JSON (`survivorship/merging/base.xqy`) becomes a Jackson tree edit that replaces the value at each path-based property and copies everything else unchanged. The generated templates only match nodes that already exist, so a path missing from the instance stays absent; the Java edit must not create it.",
       "verdict": "risk",
       "note": "The REST contract changes: callers that send serialized `cts:query` XML/JSON need a translator or a new filter syntax. In this checkout the `runPersonMastering` and `runOrgMastering` tasks in `examples/dhf-flow/build.gradle` send a serialized `cts:collection-query` in the `query` parameter of `sm-match-and-merge`; callers outside the checkout cannot be seen."
     },
@@ -323,7 +323,7 @@
       "tier": "Java + PostgreSQL",
       "replacement": "An outbox row written in the same transaction as the document insert, consumed by a worker that calls match-and-merge after commit.",
       "verdict": "risk",
-      "note": "No trigger definition exists under src/main; the only ones in the checkout are under examples/. Which triggers a real deployment has, and on which collections, has to come from that deployment's triggers database."
+      "note": "No trigger definition exists under src/main; the only ones in the checkout are under examples/. Which triggers a real deployment has, and on which collections, has to come from that deployment's triggers database. The example definition is scoped to one collection (`mdm-content`), so the outbox writer needs the same scope filter, not every insert."
     },
     {
       "id": "dynamic-dispatch",
