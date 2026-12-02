@@ -895,6 +895,8 @@ def main():
     if not text.endswith("\n"):
       text += "\n"
     path = os.path.join(OUT, name)
+    if os.path.islink(path):
+      sys.exit("refusing to read or write through a symbolic link: " + path)
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
     if old != text:
       stale.append(name)
