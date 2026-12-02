@@ -897,7 +897,7 @@ def main():
                     mm[a["module"]].append("%s:%d%s" % (a["op"], a["line"], {"args": "", "function": "*", "label": "+"}[a["basis"]]))
             if mm:
                 A("%s:\n" % title)
-                A(md_table(["module", "calls (op:line)"], [(m, ", ".join(sorted(set(v), key=lambda s: int(re.search(r":(\d+)", s).group(1))))) for m, v in sorted(mm.items())]))
+                A(md_table(["module", "calls (op:line)"], [(m, ", ".join(sorted(set(v), key=lambda s: (int(re.search(r":(\d+)", s).group(1)), s)))) for m, v in sorted(mm.items())]))
                 A("")
         if not acc:
             A("No direct database call in src/main was attributed to this type.\n")

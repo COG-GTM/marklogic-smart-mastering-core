@@ -409,12 +409,12 @@ Read by:
 | module | calls (op:line) |
 |---|---|
 | root/com.marklogic.smart-mastering/collector.xqy | cts:uris:29 |
-| root/com.marklogic.smart-mastering/impl/process.xqy | fn:doc:176+, cts:search:176+, xdmp:node-collections:534+, xdmp:node-permissions:536+, fn:doc:550+ |
-| root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy | xdmp:estimate:283+, fn:collection:283+, cts:search:283+, cts:search:463+, fn:collection:464+ |
+| root/com.marklogic.smart-mastering/impl/process.xqy | cts:search:176+, fn:doc:176+, xdmp:node-collections:534+, xdmp:node-permissions:536+, fn:doc:550+ |
+| root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy | cts:search:283+, fn:collection:283+, xdmp:estimate:283+, cts:search:463+, fn:collection:464+ |
 | root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy | cts:uris:142 |
 | root/com.marklogic.smart-mastering/survivorship/merging/base.xqy | fn:doc-available:207+, xdmp:document-get-collections:219+, xdmp:document-get-collections:372+, fn:doc:1315+ |
 | root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy | sem:sparql:377+ |
-| services/mastering-stats.xqy | cts:search:35+, xdmp:estimate:35+, fn:doc:35+ |
+| services/mastering-stats.xqy | cts:search:35+, fn:doc:35+, xdmp:estimate:35+ |
 | services/sm-match.xqy | fn:doc:45+ |
 | transforms/get-instance.xqy | es:instance-from-document:32 |
 | transforms/mdmResults.sjs | fn.doc:8*, es.instanceFromDocument:10, xdmp.documentGetCollections:11* |
@@ -445,8 +445,8 @@ Read by:
 
 | module | calls (op:line) |
 |---|---|
-| root/com.marklogic.smart-mastering/survivorship/merging/base.xqy | xdmp:document-get-collections:372+, xdmp:exists:408+, fn:collection:408+, cts:search:408+, xdmp:document-get-collections:2193* |
-| services/mastering-stats.xqy | xdmp:estimate:36+, cts:search:36+, fn:doc:36+ |
+| root/com.marklogic.smart-mastering/survivorship/merging/base.xqy | xdmp:document-get-collections:372+, cts:search:408+, fn:collection:408+, xdmp:exists:408+, xdmp:document-get-collections:2193* |
+| services/mastering-stats.xqy | cts:search:36+, fn:doc:36+, xdmp:estimate:36+ |
 
 Locked by:
 
@@ -488,13 +488,13 @@ Read by:
 
 | module | calls (op:line) |
 |---|---|
-| root/com.marklogic.smart-mastering/impl/process.xqy | fn:doc:176+, cts:search:176+, xdmp:node-collections:534+, xdmp:node-permissions:536+, fn:doc:550+ |
+| root/com.marklogic.smart-mastering/impl/process.xqy | cts:search:176+, fn:doc:176+, xdmp:node-collections:534+, xdmp:node-permissions:536+, fn:doc:550+ |
 | root/com.marklogic.smart-mastering/match-and-merge-trigger.xqy | xdmp:document-get-collections:14* |
-| root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy | xdmp:estimate:283+, fn:collection:283+, cts:search:283+, cts:search:463+, fn:collection:464+ |
+| root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy | cts:search:283+, fn:collection:283+, xdmp:estimate:283+, cts:search:463+, fn:collection:464+ |
 | root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy | cts:uris:142 |
-| root/com.marklogic.smart-mastering/survivorship/merging/base.xqy | fn:doc-available:207+, xdmp:document-get-permissions:215, xdmp:document-get-collections:219+, fn:doc:348+, xdmp:exists:408+, fn:collection:408+, cts:search:408+, fn:doc:462+, fn:doc:640*, fn:doc:1315+ |
+| root/com.marklogic.smart-mastering/survivorship/merging/base.xqy | fn:doc-available:207+, xdmp:document-get-permissions:215, xdmp:document-get-collections:219+, fn:doc:348+, cts:search:408+, fn:collection:408+, xdmp:exists:408+, fn:doc:462+, fn:doc:640*, fn:doc:1315+ |
 | root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy | sem:sparql:377+ |
-| services/mastering-stats.xqy | xdmp:estimate:36+, cts:search:36+, fn:doc:36+ |
+| services/mastering-stats.xqy | cts:search:36+, fn:doc:36+, xdmp:estimate:36+ |
 | services/sm-match.xqy | fn:doc:45+ |
 
 Locked by:
