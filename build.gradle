@@ -86,8 +86,8 @@ publishing {
 
 task createHttpCredentials(type: com.marklogic.gradle.task.MarkLogicTask) {
   doLast {
-  def client = getAppConfig().newAppServicesDatabaseClient("Security")
-  String xquery = """
+    def client = getAppConfig().newAppServicesDatabaseClient("Security")
+    String xquery = """
 xquery version "1.0-ml";
 
 import module namespace sec = "http://marklogic.com/xdmp/security"
@@ -118,15 +118,15 @@ sec:create-credential(
    xdmp:default-permissions()
 )
 """;
-  try {
-    String result
-    result = client.newServerEval().xquery(xquery).evalAs(String.class);
-    if (result != null) {
-      println result
+    try {
+      String result
+      result = client.newServerEval().xquery(xquery).evalAs(String.class);
+      if (result != null) {
+        println result
+      }
+    } finally {
+      client.release()
     }
-  } finally {
-    client.release()
-  }
   }
 }
 
