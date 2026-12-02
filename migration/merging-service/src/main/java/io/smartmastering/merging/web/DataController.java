@@ -54,12 +54,8 @@ public class DataController {
     return xml(doc.content());
   }
 
-  /** Stored XML is caller-supplied: the headers keep a browser from running scripts in it (SVG, XHTML). */
   private static ResponseEntity<String> xml(org.w3c.dom.Node content) {
-    return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML)
-        .header("Content-Security-Policy", "sandbox; default-src 'none'")
-        .header("X-Content-Type-Options", "nosniff")
-        .body(Xml.serialize(content));
+    return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(Xml.serialize(content));
   }
 
   @PutMapping(value = "/v1/merge-options", consumes = {MediaType.APPLICATION_XML_VALUE, MediaType.TEXT_XML_VALUE})

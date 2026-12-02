@@ -59,6 +59,7 @@ class RestServicesTest extends AbstractSuiteTest {
     ResponseEntity<String> merged = call(HttpMethod.POST,
         "/v1/resources/sm-merge?rs:uri=" + URI1 + "&rs:uri=" + URI2 + "&rs:options=test-options");
     assertEquals(200, merged.getStatusCode().value());
+    assertEquals("sandbox; default-src 'none'", merged.getHeaders().getFirst("Content-Security-Policy"));
     String mergedUri = firstMergedUri();
     assertEquals(List.of(Ns.ARCHIVED_COLL), documents.collections(URI1));
     // build-semantic-info is not on the merge path in the XQuery; the service keeps it off by default
