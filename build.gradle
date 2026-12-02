@@ -131,3 +131,5 @@ sec:create-credential(
 }
 
 mlPostDeploy.dependsOn createHttpCredentials
+// Tests authenticate with the stored credential, so keep it in sync with mlUsername/mlPassword on every test run
+mlUnitTest.dependsOn createHttpCredentials
