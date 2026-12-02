@@ -191,12 +191,19 @@ class ExtractorTest {
   void xmlAtTheDepthLimitIsStillRead() throws Throwable {
     int inner = schemadiscovery.model.DocParser.MAX_XML_DEPTH - 1;
     schemadiscovery.model.SourceFormat xml = schemadiscovery.model.SourceFormat.XML;
+    java.util.function.Function<String, byte[]> root = inside ->
+        ("<r>" + "<a>".repeat(inner - 1) + inside + "</a>".repeat(inner - 1) + "</r>")
+            .getBytes(java.nio.charset.StandardCharsets.UTF_8);
     withoutJdkDepthLimit(() -> {
-      String atLimit = "<r>" + "<a>".repeat(inner) + "x" + "</a>".repeat(inner) + "</r>";
-      schemadiscovery.model.DocParser.parse(atLimit.getBytes(java.nio.charset.StandardCharsets.UTF_8), xml);
-      String over = "<r>" + "<a>".repeat(inner + 1) + "x" + "</a>".repeat(inner + 1) + "</r>";
-      org.assertj.core.api.Assertions.assertThatThrownBy(() -> schemadiscovery.model.DocParser.parse(
-          over.getBytes(java.nio.charset.StandardCharsets.UTF_8), xml)).hasMessageContaining("nested deeper than");
+      // <r> is level 1, so the innermost <a> is at the limit and anything inside it is one too deep
+      for (String allowed : List.of("<a/>", "<a>x</a>")) {
+        schemadiscovery.model.DocParser.parse(root.apply(allowed), xml);
+      }
+      for (String tooDeep : List.of("<a><b/></a>", "<a>x<b>y</b></a>", "<a><b>y</b></a>")) {
+        org.assertj.core.api.Assertions.assertThatThrownBy(
+            () -> schemadiscovery.model.DocParser.parse(root.apply(tooDeep), xml))
+            .hasMessageContaining("nested deeper than");
+      }
     });
   }
 

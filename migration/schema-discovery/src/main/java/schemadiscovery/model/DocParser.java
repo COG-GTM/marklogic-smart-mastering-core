@@ -123,11 +123,12 @@ public final class DocParser {
     int depth = 1;
     Node n = root;
     while (n != null) {
+      if (n.getNodeType() == Node.ELEMENT_NODE && depth > MAX_XML_DEPTH) {
+        throw new DocParseException("XML: elements nested deeper than " + MAX_XML_DEPTH);
+      }
       if (n.getFirstChild() != null) {
         n = n.getFirstChild();
-        if (++depth > MAX_XML_DEPTH + 1) {
-          throw new DocParseException("XML: elements nested deeper than " + MAX_XML_DEPTH);
-        }
+        depth++;
         continue;
       }
       while (n != root && n.getNextSibling() == null) {
