@@ -23,7 +23,7 @@ public final class DecisionProposer {
     List<Decisions.Entity> entities = new ArrayList<>();
     for (CollectionProfile c : report.collections()) {
       List<Decisions.Field> fields = new ArrayList<>();
-      Set<String> names = new LinkedHashSet<>();
+      Set<String> names = new LinkedHashSet<>(Decisions.RESERVED);
       Set<String> covered = new LinkedHashSet<>();
       for (FieldProfile f : c.fields()) {
         boolean outsideRecord = f.path().startsWith("/") && !c.recordRoots().isEmpty();

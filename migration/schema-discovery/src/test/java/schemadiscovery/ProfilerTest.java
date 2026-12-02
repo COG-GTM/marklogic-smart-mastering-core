@@ -213,6 +213,15 @@ class ProfilerTest {
   }
 
   @Test
+  void draftNeverUsesAReservedFieldName() {
+    CollectionProfile p = profile(List.of("/r"),
+        json("1.json", "{\"r\":{\"doc_id\":\"A-1\"}}"), json("2.json", "{\"r\":{\"doc_id\":\"B-2\"}}"));
+    Decisions draft = DecisionProposer.propose(new ProfileReport("c", false, null, List.of(p)));
+    draft.validate();
+    assertThat(draft.entity("t").fields()).extracting(Decisions.Field::paths).containsExactly(List.of("doc_id"));
+  }
+
+  @Test
   void fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(@org.junit.jupiter.api.io.TempDir Path tmp)
       throws Exception {
     org.junit.jupiter.api.Assumptions.assumeTrue(java.io.File.separatorChar == '/');
@@ -223,6 +232,7 @@ class ProfilerTest {
         CorpusReader.read(base, new CorpusConfig.Collection("c", List.of("*.json"), null, null));
     assertThat(docs).hasSize(1);
     assertThat(new String(docs.get(0).bytes())).isEqualTo("{\"inside\":true}");
+    assertThat(docs.get(0).uri()).isEqualTo("..\\outside.json");
   }
 
   @Test

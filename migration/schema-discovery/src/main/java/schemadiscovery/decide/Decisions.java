@@ -16,6 +16,10 @@ import java.util.Set;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Decisions(String corpus, List<Entity> entities) {
 
+  /** Names every entity table already uses; a decision may not reuse them. */
+  public static final Set<String> RESERVED =
+      Set.of("doc_id", "doc_uri", "source_format", "record_root", "variable", "fulltext");
+
   public static final String COLUMN = "column";
   public static final String JSONB = "jsonb";
   public static final String FULLTEXT = "fulltext";
@@ -85,7 +89,7 @@ public record Decisions(String corpus, List<Entity> entities) {
   public void validate() {
     for (Entity e : entities) {
       requireIdentifier(e.entity());
-      Set<String> names = new java.util.HashSet<>(Set.of("doc_id", "doc_uri", "source_format", "record_root", "variable", "fulltext"));
+      Set<String> names = new java.util.HashSet<>(RESERVED);
       for (Field f : e.fields()) {
         requireIdentifier(f.name());
         if (!names.add(f.name())) {
