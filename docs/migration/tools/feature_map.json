@@ -34,7 +34,7 @@
     {
       "id": "query-serialized",
       "group": "Search and query",
-      "feature": "Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML)",
+      "feature": "Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML). `xdmp:xslt-eval` is also used by the merge code to build nested JSON instances from path-based merge rules",
       "match": [
         "cts:query",
         "cts:or-query-queries",
@@ -46,9 +46,9 @@
         "cts:text"
       ],
       "tier": "Java",
-      "replacement": "A Java query model (sealed interface tree) with a JSON form; translators to OpenSearch Query DSL and to SQL predicates. Weight stripping becomes a tree visitor.",
+      "replacement": "A Java query model (sealed interface tree) with a JSON form; translators to OpenSearch Query DSL and to SQL predicates. Weight stripping becomes a tree visitor. The generated XSLT that places merged values into nested JSON (`survivorship/merging/base.xqy`) becomes a Jackson tree edit that sets each path-based property and copies everything else unchanged.",
       "verdict": "risk",
-      "note": "The REST contract changes: callers that send serialized `cts:query` XML/JSON need a translator or a new filter syntax. Which callers do this cannot be seen from this repo."
+      "note": "The REST contract changes: callers that send serialized `cts:query` XML/JSON need a translator or a new filter syntax. In this checkout the `runPersonMastering` and `runOrgMastering` tasks in `examples/dhf-flow/build.gradle` send a serialized `cts:collection-query` in the `query` parameter of `sm-match-and-merge`; callers outside the checkout cannot be seen."
     },
     {
       "id": "query-types",
