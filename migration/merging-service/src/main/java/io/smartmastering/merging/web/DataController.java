@@ -2,11 +2,13 @@ package io.smartmastering.merging.web;
 
 import io.smartmastering.merging.merge.MergingService;
 import io.smartmastering.merging.model.StoredDocument;
+import io.smartmastering.merging.store.AuditStore;
 import io.smartmastering.merging.store.DocumentStore;
 import io.smartmastering.merging.xml.Ns;
 import io.smartmastering.merging.xml.Xml;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.w3c.dom.Element;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,10 +25,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class DataController {
   private final MergingService merging;
   private final DocumentStore documents;
+  private final AuditStore audits;
 
-  public DataController(MergingService merging, DocumentStore documents) {
+  public DataController(MergingService merging, DocumentStore documents, AuditStore audits) {
     this.merging = merging;
     this.documents = documents;
+    this.audits = audits;
   }
 
   @PutMapping(value = "/v1/documents", consumes = {MediaType.APPLICATION_XML_VALUE, MediaType.TEXT_XML_VALUE})
@@ -40,6 +44,11 @@ public class DataController {
   public ResponseEntity<String> getDocument(@RequestParam("uri") String uri) {
     StoredDocument doc = documents.get(uri);
     if (doc == null) {
+      // audit records are documents in MarkLogic; the auditUri of the history responses resolves here
+      Element prov = audits.get(uri);
+      if (prov != null) {
+        return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(Xml.serialize(prov));
+      }
       throw new RestApiException(404, "Document not found: " + uri);
     }
     return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(Xml.serialize(doc.content()));

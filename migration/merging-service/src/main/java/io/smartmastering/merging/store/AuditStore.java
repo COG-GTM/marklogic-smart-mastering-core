@@ -40,6 +40,13 @@ public class AuditStore {
     }
   }
 
+  /** fn:doc($audit-uri): the PROV-XML of one audit record, or null. */
+  public Element get(String uri) {
+    List<Element> found = jdbc.query("SELECT content::text FROM audit_records WHERE uri = ?",
+        (rs, i) -> Xml.parse(rs.getString(1)).getDocumentElement(), uri);
+    return found.isEmpty() ? null : found.get(0);
+  }
+
   /** auditing:auditing-receipts-for-doc-uri: records whose auditing:new-uri is the URI. */
   public List<AuditRecord> receiptsForDocUri(String docUri) {
     return jdbc.query(
