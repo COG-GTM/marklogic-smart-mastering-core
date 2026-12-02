@@ -102,8 +102,9 @@ public final class DocParser {
         @Override public void fatalError(SAXParseException e) throws SAXParseException { throw e; }
       });
       Element rootEl = b.parse(new ByteArrayInputStream(bytes)).getDocumentElement();
+      checkDepth(rootEl);
       DocNode root = new DocNode("", DocNode.Kind.OBJECT, null, null);
-      root.children.add(fromXml(rootEl, 1));
+      root.children.add(fromXml(rootEl));
       return root;
     } catch (DocParseException e) {
       throw e;
@@ -115,12 +116,29 @@ public final class DocParser {
   }
 
   /** Deeper nesting is refused so that one document cannot exhaust the stack of the whole run. */
-  static final int MAX_XML_DEPTH = 500;
+  public static final int MAX_XML_DEPTH = 500;
 
-  private static DocNode fromXml(Element el, int depth) throws DocParseException {
-    if (depth > MAX_XML_DEPTH) {
-      throw new DocParseException("XML: elements nested deeper than " + MAX_XML_DEPTH);
+  /** Checked without recursion and before conversion, which recurses (as does DOM getTextContent). */
+  private static void checkDepth(Element root) throws DocParseException {
+    int depth = 1;
+    Node n = root;
+    while (n != null) {
+      if (n.getFirstChild() != null) {
+        n = n.getFirstChild();
+        if (++depth > MAX_XML_DEPTH + 1) {
+          throw new DocParseException("XML: elements nested deeper than " + MAX_XML_DEPTH);
+        }
+        continue;
+      }
+      while (n != root && n.getNextSibling() == null) {
+        n = n.getParentNode();
+        depth--;
+      }
+      n = n == root ? null : n.getNextSibling();
     }
+  }
+
+  private static DocNode fromXml(Element el) throws DocParseException {
     String name = el.getLocalName();
     String ns = el.getNamespaceURI() == null ? "" : el.getNamespaceURI();
     boolean hasChildElements = false;
@@ -159,7 +177,7 @@ public final class DocParser {
     }
     for (Node c = el.getFirstChild(); c != null; c = c.getNextSibling()) {
       if (c.getNodeType() == Node.ELEMENT_NODE) {
-        node.children.add(fromXml((Element) c, depth + 1));
+        node.children.add(fromXml((Element) c));
       }
     }
     if (!hasChildElements && hasText) {

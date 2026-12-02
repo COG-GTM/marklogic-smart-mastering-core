@@ -158,11 +158,46 @@ class ExtractorTest {
     assertThat(r.record().variable().get("vals").toString()).isEqualTo("[1,2]");
   }
 
+  /** Newer JDKs refuse deep XML in the parser itself; switched off so that our own limit is what is tested. */
+  private static void withoutJdkDepthLimit(org.junit.jupiter.api.function.Executable body) throws Throwable {
+    String key = "jdk.xml.maxElementDepth";
+    String before = System.getProperty(key);
+    System.setProperty(key, "0");
+    try {
+      body.execute();
+    } finally {
+      if (before == null) {
+        System.clearProperty(key);
+      } else {
+        System.setProperty(key, before);
+      }
+    }
+  }
+
   @Test
-  void veryDeepXmlIsRejectedInsteadOfExhaustingTheStack() {
+  void veryDeepXmlIsRejectedInsteadOfExhaustingTheStack() throws Throwable {
     int depth = 100_000;
-    Result r = run(xml("deep.xml", "<r>" + "<a>".repeat(depth) + "</a>".repeat(depth) + "</r>"));
-    assertThat(r.rejects()).extracting(Reject::reasonCode).containsExactly("PARSE_ERROR");
+    String nested = "<a>".repeat(depth) + "</a>".repeat(depth);
+    withoutJdkDepthLimit(() -> {
+      for (String doc : List.of("<r>" + nested + "</r>", "<r>mixed content" + nested + "</r>")) {
+        Result r = run(xml("deep.xml", doc));
+        assertThat(r.rejects()).extracting(Reject::reasonCode).containsExactly("PARSE_ERROR");
+        assertThat(r.rejects().get(0).detail()).contains("nested deeper than");
+      }
+    });
+  }
+
+  @Test
+  void xmlAtTheDepthLimitIsStillRead() throws Throwable {
+    int inner = schemadiscovery.model.DocParser.MAX_XML_DEPTH - 1;
+    schemadiscovery.model.SourceFormat xml = schemadiscovery.model.SourceFormat.XML;
+    withoutJdkDepthLimit(() -> {
+      String atLimit = "<r>" + "<a>".repeat(inner) + "x" + "</a>".repeat(inner) + "</r>";
+      schemadiscovery.model.DocParser.parse(atLimit.getBytes(java.nio.charset.StandardCharsets.UTF_8), xml);
+      String over = "<r>" + "<a>".repeat(inner + 1) + "x" + "</a>".repeat(inner + 1) + "</r>";
+      org.assertj.core.api.Assertions.assertThatThrownBy(() -> schemadiscovery.model.DocParser.parse(
+          over.getBytes(java.nio.charset.StandardCharsets.UTF_8), xml)).hasMessageContaining("nested deeper than");
+    });
   }
 
   @Test
