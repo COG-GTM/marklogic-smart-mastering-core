@@ -324,15 +324,21 @@ public final class Xml {
     return map;
   }
 
+  /** xdmp:with-namespaces($ns-map, ...): the map on top of the prefixes the XQuery module declares. */
+  public static Map<String, String> withModuleNamespaces(Map<String, String> nsMap) {
+    Map<String, String> ns = new LinkedHashMap<>(MODULE_NAMESPACES);
+    if (nsMap != null) {
+      ns.putAll(nsMap);
+    }
+    return ns;
+  }
+
   /** xdmp:unpath($path, $ns-map, $context). */
   public static List<Node> unpath(String path, Map<String, String> nsMap, Node context) {
     try {
       XPath xp = XPathFactory.newInstance().newXPath();
       // Prefixes declared by the XQuery module that called xdmp:unpath stay available.
-      Map<String, String> ns = new LinkedHashMap<>(MODULE_NAMESPACES);
-      if (nsMap != null) {
-        ns.putAll(nsMap);
-      }
+      Map<String, String> ns = withModuleNamespaces(nsMap);
       xp.setNamespaceContext(new NamespaceContext() {
         @Override
         public String getNamespaceURI(String prefix) {

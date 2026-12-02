@@ -178,9 +178,10 @@ public final class AuditTrace {
       return Xml.lexical(name);
     }
     List<String> steps = new ArrayList<>();
+    Map<String, String> ns = Xml.withModuleNamespaces(nsMap);
     for (String step : path.split("/")) {
       if (!step.isEmpty()) {
-        steps.add(Xml.clark(Xml.resolve(step, nsMap)));
+        steps.add(Xml.clark(Xml.resolve(step, ns)));
       }
     }
     return String.join("/", steps);
