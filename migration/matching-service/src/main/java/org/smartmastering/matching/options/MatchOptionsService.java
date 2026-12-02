@@ -38,8 +38,11 @@ public class MatchOptionsService {
           "Match options must have an options element in the " + OptionsCodec.MATCHER_NS + " namespace");
     }
     algorithms.setupAlgorithms(root);
+    String content = Xml.serialize(root);
+    // Options converted from JSON can nest deeper than the XML parser accepts; refuse what could not be read back.
+    OptionsCodec.parseXml(content);
     jdbc.update("INSERT INTO match_options(name, content) VALUES (?, ?) "
-        + "ON CONFLICT (name) DO UPDATE SET content = EXCLUDED.content", name, Xml.serialize(root));
+        + "ON CONFLICT (name) DO UPDATE SET content = EXCLUDED.content", name, content);
   }
 
   /** opt-impl:save-options with JSON options ({"options": {...}}). */
