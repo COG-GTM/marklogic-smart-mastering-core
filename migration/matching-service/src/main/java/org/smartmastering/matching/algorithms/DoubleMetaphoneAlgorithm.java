@@ -67,7 +67,13 @@ public class DoubleMetaphoneAlgorithm implements MatchAlgorithm {
         words.addAll(documents.values(ref.name(), ref.kind() != IndexReference.Kind.ELEMENT));
       }
       if (references.isEmpty() && helper.name(propertyName) != null) {
-        words.addAll(documents.values(helper.name(propertyName), helper.json()));
+        // Without data-format the format is only known per request, from the source document.
+        if (helper.formatStated()) {
+          words.addAll(documents.values(helper.name(propertyName), helper.json()));
+        } else {
+          words.addAll(documents.values(helper.name(propertyName), false));
+          words.addAll(documents.values(helper.name(propertyName), true));
+        }
       }
       dictionaries.save(uri, words);
     }

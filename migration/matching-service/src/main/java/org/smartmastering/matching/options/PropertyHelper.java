@@ -31,6 +31,11 @@ public final class PropertyHelper {
     return json;
   }
 
+  /** False when the options have no data-format, in which case the format follows each source document. */
+  public boolean formatStated() {
+    return Xml.child(options, "data-format") != null;
+  }
+
   public Element propertyDef(String propertyName) {
     for (Element p : Xml.children(Xml.child(options, "property-defs"), "property")) {
       if (propertyName.equals(p.getAttribute("name"))) return p;
