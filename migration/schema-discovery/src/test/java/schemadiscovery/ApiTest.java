@@ -106,6 +106,11 @@ class ApiTest {
 
   @Test
   void typedFiltersCompareAsTypes() throws Exception {
+    JsonNode comma = get("/api/entities/incident/records?filter=" + enc("status:open,closed"));
+    assertThat(comma.path("filters")).hasSize(1);
+    assertThat(comma.path("filters").get(0).asText()).isEqualTo("status:open,closed");
+    assertThat(comma.path("total").asLong()).isZero();
+
     JsonNode severe = get("/api/entities/incident/records?limit=200&filter=" + enc("severity>=4"));
     assertThat(severe.path("items")).isNotEmpty().allSatisfy(i ->
         assertThat(i.path("record").path("severity").asInt()).isGreaterThanOrEqualTo(4));

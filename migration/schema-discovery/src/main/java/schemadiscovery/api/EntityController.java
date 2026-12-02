@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -119,12 +120,15 @@ public class EntityController {
           + "column>=value or column<=value, e.g. status:open or reported_date>=2024-03-01")
       @RequestParam(required = false) List<String> filter,
       @RequestParam(defaultValue = "20") int limit,
-      @RequestParam(defaultValue = "0") int offset) {
+      @RequestParam(defaultValue = "0") int offset,
+      HttpServletRequest request) {
     Decisions.Entity e = catalog.get(entity).entity();
     if (limit < 1 || limit > 200 || offset < 0) {
       throw bad("limit must be 1..200 and offset >= 0");
     }
-    List<String> filters = filter == null ? List.of() : filter;
+    // read raw: binding one value to the List above would split it at commas
+    String[] raw = request.getParameterValues("filter");
+    List<String> filters = raw == null ? List.of() : List.of(raw);
     StringBuilder where = new StringBuilder(" WHERE TRUE");
     List<Object> args = new ArrayList<>();
     for (String f : filters) {
