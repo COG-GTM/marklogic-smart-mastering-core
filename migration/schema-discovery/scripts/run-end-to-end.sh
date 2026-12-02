@@ -11,7 +11,8 @@ OS_PORT=${OS_PORT:-59200}
 API_PORT=${API_PORT:-58080}
 PG_PASSWORD=local-demo-only
 
-[ -f "$JAR" ] || mvn -q -B -DskipTests package
+# always rebuilt: an existing jar may predate the sources
+mvn -q -B -DskipTests package
 
 cleanup() {
   [ -n "${API_PID:-}" ] && kill "$API_PID" 2>/dev/null || true

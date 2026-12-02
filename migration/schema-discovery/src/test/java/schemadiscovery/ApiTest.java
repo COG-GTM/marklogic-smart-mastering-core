@@ -289,6 +289,12 @@ class ApiTest {
     api.path("paths").path("/api/entities/{entity}/records").path("get").path("parameters")
         .forEach(p -> params.add(p.path("name").asText()));
     assertThat(params).contains("entity", "q", "filter", "limit", "offset");
+    JsonNode original = api.path("paths").path("/api/documents/{docId}/original").path("get")
+        .path("responses").path("200").path("content");
+    List<String> mediaTypes = new ArrayList<>();
+    original.fieldNames().forEachRemaining(mediaTypes::add);
+    assertThat(mediaTypes).containsExactlyInAnyOrder("application/xml", "application/json");
+    original.forEach(c -> assertThat(c.path("schema").path("format").asText()).isEqualTo("binary"));
     Files.writeString(LoadedStack.OUT.resolve("openapi.json"), Main.PRETTY.writeValueAsString(api));
   }
 }

@@ -28,14 +28,20 @@
                 "responses": {
                     "200": {
                         "content": {
-                            "*/*": {
+                            "application/json": {
                                 "schema": {
                                     "type": "string",
-                                    "format": "byte"
+                                    "format": "binary"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
                                 }
                             }
                         },
-                        "description": "OK"
+                        "description": "the raw bytes, not Base64"
                     }
                 },
                 "summary": "The source document exactly as it was read, byte for byte, loaded or rejected",

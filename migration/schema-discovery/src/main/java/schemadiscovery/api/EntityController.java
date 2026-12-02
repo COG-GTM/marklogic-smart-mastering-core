@@ -5,7 +5,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
@@ -183,6 +185,9 @@ public class EntityController {
 
   @GetMapping("/documents/{docId}/original")
   @Operation(summary = "The source document exactly as it was read, byte for byte, loaded or rejected")
+  @ApiResponse(responseCode = "200", description = "the raw bytes, not Base64", content = {
+      @Content(mediaType = "application/xml", schema = @Schema(type = "string", format = "binary")),
+      @Content(mediaType = "application/json", schema = @Schema(type = "string", format = "binary"))})
   public ResponseEntity<byte[]> original(@PathVariable String docId) {
     List<ResponseEntity<byte[]>> found = jdbc.query(
         "SELECT content, source_format, sha256 FROM sd_source_document WHERE doc_id = ?",
