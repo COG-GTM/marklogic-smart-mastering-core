@@ -88,7 +88,7 @@ mvn spring-boot:run           # needs a database, see below
 |---|---|
 | `MERGING_DB_URL` | `jdbc:postgresql://localhost:5432/merging` |
 | `MERGING_DB_USER` | `merging` |
-| `MERGING_DB_PASSWORD` | `merging` |
+| `MERGING_DB_PASSWORD` | none, required |
 | `merging.default-user` | `admin` (user recorded in audit records when the request has none) |
 | `merging.auditing.prov-o-enabled` | `false` |
 
@@ -117,7 +117,7 @@ and assert the same expected results. The two large expected documents (`rollbac
 | `merging-xml` | `MergingXmlSuiteTest` | 18 | 16 pass, 2 disabled |
 | (new) | `RestServicesTest` | | 3 pass: history and rollback over HTTP, required parameters, oversized inline options |
 | (new) | `ProvOEnabledTest` | | 1 pass: PROV-O triples with the flag on |
-| (new) | `InlineOptionsLimitTest` | | 2 pass: size limit of options embedded in a merged document |
+| (new) | `InlineOptionsLimitTest` | | 4 pass: size limits of the options archive embedded in a merged document |
 | `merging-json` | not ported | | |
 
 Raw output of the last run: [test-output.txt](test-output.txt).
