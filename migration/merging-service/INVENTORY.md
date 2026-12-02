@@ -120,7 +120,7 @@ resources: `matcher.xqy` and the rest of `matcher-impl/` (only the two block fun
 | Built-in | Used in | Replacement |
 |---|---|---|
 | `xdmp:trace`, `xdmp:trace-enabled`, `xdmp:log`, `xdmp:describe`, `xdmp:elapsed-time` | 5, 6 | SLF4J debug logging |
-| `xdmp:feature-metric-register/increment/status`, `xdmp:set` | 15 | `usage_metrics` table (`UsageMetrics.increment/usageCount`) |
+| `xdmp:feature-metric-register/increment/status`, `xdmp:set` | 15 | `usage_count_seq` sequence (`UsageMetrics.increment/usageCount`) |
 
 ### REST extension framework
 
@@ -139,4 +139,4 @@ resources: `matcher.xqy` and the rest of `matcher-impl/` (only the two block fun
 | Triple index (embedded triples, match blocks, PROV-O graph) | `triples` |
 | Options documents `/com.marklogic.smart-mastering/options/merging/{name}.xml` | `merge_options(name, uri, content xml)` |
 | PROV-XML documents in `mdm-auditing` | `audit_records(uri, action, new_uri, time, content xml)`, `audit_previous_uris` |
-| Feature metrics | `usage_metrics` |
+| Feature metrics | `usage_count_seq` (sequence) |

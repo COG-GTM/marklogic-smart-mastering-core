@@ -61,7 +61,4 @@ CREATE TABLE audit_previous_uris (              -- auditing:previous-uri
 CREATE INDEX audit_previous_uris_idx ON audit_previous_uris (previous_uri);
 
 -- xdmp:feature-metric-increment("smartmastering.usage.count")
-CREATE TABLE usage_metrics (
-  name   text PRIMARY KEY,
-  count  bigint NOT NULL DEFAULT 0
-);
+CREATE SEQUENCE usage_count_seq;
