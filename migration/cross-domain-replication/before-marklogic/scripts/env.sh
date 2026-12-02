@@ -8,9 +8,9 @@ export ML_REST="http://${ML_HOST}:8000"
 export SOURCE_DB=xdr-domain-a
 export TARGET_DB=xdr-domain-b
 export APPLY_SERVER=xdr-domain-b-apply
-# Domain B receives pushes on this port; nothing listens on OUTAGE_PORT.
+# Domain B receives pushes on this port. The tests simulate an outage by pointing
+# the push at port 8019, where nothing listens.
 export APPLY_PORT="${APPLY_PORT:-8012}"
-export OUTAGE_PORT="${OUTAGE_PORT:-8019}"
 export TRIGGERS_DB=xdr-triggers
 export MODULES_DB=xdr-modules
 export TEST_SERVER=xdr-test

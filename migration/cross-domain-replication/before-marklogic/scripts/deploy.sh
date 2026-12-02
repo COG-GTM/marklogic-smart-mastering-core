@@ -48,8 +48,11 @@ echo "== content processing domain and pipelines (triggers database)"
 eval_xquery "$TRIGGERS_DB" scripts/install-cpf.xqy
 echo "== flexible replication configuration (domain A)"
 # The push credentials are stored in the replication configuration, never in a file.
-mlcurl -f -X POST --data-urlencode "xquery@scripts/install-flexrep.xqy" \
-  --data-urlencode "vars={\"apply-url\":\"http://localhost:${APPLY_PORT}/\",\"push-user\":\"${ML_USER}\",\"push-password\":\"${ML_PASSWORD}\"}" \
-  "${ML_REST}/v1/eval?database=${SOURCE_DB}"
+# They are sent on stdin so that they do not show up in the process list.
+json_string() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
+printf '{"apply-url":"http://localhost:%s/","push-user":"%s","push-password":"%s"}' \
+    "$APPLY_PORT" "$(json_string "$ML_USER")" "$(json_string "$ML_PASSWORD")" |
+  mlcurl -f -X POST --data-urlencode "xquery@scripts/install-flexrep.xqy" --data-urlencode "vars@-" \
+    "${ML_REST}/v1/eval?database=${SOURCE_DB}"
 wait_for_server
 echo "deployed"
