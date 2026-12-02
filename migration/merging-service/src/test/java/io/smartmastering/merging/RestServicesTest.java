@@ -71,6 +71,11 @@ class RestServicesTest extends AbstractSuiteTest {
     assertEquals(mergedUri, docHistory.get("activities").get(0).get("resultUri").asText());
     assertEquals(2, docHistory.get("activities").get(0).get("wasDerivedFromUris").size());
 
+    ResponseEntity<String> receipt = call(HttpMethod.GET,
+        "/v1/documents?uri=" + docHistory.get("activities").get(0).get("auditUri").asText());
+    assertEquals(200, receipt.getStatusCode().value());
+    assertTrue(receipt.getBody().contains("http://www.w3.org/ns/prov#"));
+
     JsonNode propHistory = json.readTree(
         call(HttpMethod.GET, "/v1/resources/sm-history-properties?rs:uri=" + mergedUri + "&rs:property=PersonSex").getBody());
     assertEquals(1, propHistory.size());
@@ -89,6 +94,23 @@ class RestServicesTest extends AbstractSuiteTest {
     docHistory = json.readTree(call(HttpMethod.GET, "/v1/resources/sm-history-document?rs:uri=" + URI1).getBody());
     assertEquals("rollback", docHistory.get("activities").get(0).get("type").asText());
     assertEquals("merge", docHistory.get("activities").get(1).get("type").asText());
+  }
+
+  @Test
+  void oversizedInlineOptionsAreRejected() {
+    String open = "<options xmlns=\"" + Ns.MERGING + "\"><x>";
+    String body = open + "a".repeat(io.smartmastering.merging.merge.MergeEngine.MAX_OPTIONS_BYTES) + "</x></options>";
+    org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
+    headers.setContentType(org.springframework.http.MediaType.APPLICATION_XML);
+    for (String preview : List.of("&rs:preview=true", "")) {
+      ResponseEntity<String> r = rest.exchange(
+          URI.create(rest.getRootUri() + "/v1/resources/sm-merge?rs:uri=" + URI1 + "&rs:uri=" + URI2 + preview),
+          HttpMethod.POST, new org.springframework.http.HttpEntity<>(body, headers), String.class);
+      assertEquals(400, r.getStatusCode().value());
+    }
+    assertEquals(List.of(Ns.CONTENT_COLL), documents.collections(URI1));
+    assertEquals(List.of(Ns.CONTENT_COLL), documents.collections(URI2));
+    assertEquals(0, audits.count());
   }
 
   @Test
