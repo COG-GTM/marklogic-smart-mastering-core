@@ -140,7 +140,8 @@ Body (optional):
 - JSON: `{"document": {...}, "options": {...}}`, either property optional.
 - XML: a `<document>` root element, optionally containing a `matcher:options` child.
 
-A document in the body wins over `uri`; the `options` parameter wins over options in the body.
+A document in the body wins over `uri`; the `options` parameter wins over options in the body. A body sent
+with `GET` is ignored, as in the XQuery, so `GET` needs both `uri` and `options`.
 
 Response:
 
