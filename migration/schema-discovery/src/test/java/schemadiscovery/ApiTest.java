@@ -294,7 +294,8 @@ class ApiTest {
     List<String> mediaTypes = new ArrayList<>();
     original.fieldNames().forEachRemaining(mediaTypes::add);
     assertThat(mediaTypes).containsExactlyInAnyOrder("application/xml", "application/json");
-    original.forEach(c -> assertThat(c.path("schema").path("format").asText()).isEqualTo("binary"));
+    // no schema: the body is the document itself, of unknown shape, neither a JSON string nor Base64
+    original.forEach(c -> assertThat(c.has("schema")).isFalse());
     Files.writeString(LoadedStack.OUT.resolve("openapi.json"), Main.PRETTY.writeValueAsString(api));
   }
 }

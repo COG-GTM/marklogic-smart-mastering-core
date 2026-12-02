@@ -858,16 +858,16 @@ Maven's summary from the run ([`out/test-output.txt`](out/test-output.txt) is th
 <!-- BEGIN:maven-summary -->
 ```text
 [INFO] Running schemadiscovery.ExtractorTest
-[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.483 s -- in schemadiscovery.ExtractorTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.434 s -- in schemadiscovery.ExtractorTest
 [INFO] Running schemadiscovery.ProfilerTest
-[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.357 s -- in schemadiscovery.ProfilerTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.327 s -- in schemadiscovery.ProfilerTest
 [INFO] Running schemadiscovery.ApiTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.57 s -- in schemadiscovery.ApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.33 s -- in schemadiscovery.ApiTest
 [INFO] Running schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.388 s -- in schemadiscovery.ExtractionLoadTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in schemadiscovery.ExtractionLoadTest
 [INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-[INFO] Total time:  17.925 s
+[INFO] Total time:  17.616 s
 ```
 <!-- END:maven-summary -->
 
@@ -875,64 +875,64 @@ Every test case, from the Surefire XML reports ([`out/test-cases.txt`](out/test-
 
 <!-- BEGIN:test-cases -->
 ```text
-schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=13.57s
-  PASS  combinesStructuredFilterWithFullTextQuery  (0.598s)
-  PASS  singleRecordAndErrors  (0.035s)
+schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=13.328s
+  PASS  combinesStructuredFilterWithFullTextQuery  (0.613s)
+  PASS  singleRecordAndErrors  (0.032s)
   PASS  combinedSearchWorksOnTheRepositoryCorpus  (0.028s)
-  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.122s)
-  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.031s)
-  PASS  listsEntitiesAndLabelsTheSyntheticOne  (0.005s)
+  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.083s)
+  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.027s)
+  PASS  listsEntitiesAndLabelsTheSyntheticOne  (0.004s)
   PASS  typedFiltersCompareAsTypes  (0.015s)
-  PASS  openApiDocumentDescribesTheEndpoints  (0.15s)
-  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.023s)
-  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.034s)
-schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.388s
-  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.035s)
-  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.084s)
+  PASS  openApiDocumentDescribesTheEndpoints  (0.146s)
+  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.018s)
+  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.036s)
+schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.39s
+  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.037s)
+  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.068s)
   PASS  loadSummaryIsWrittenForTheReadme  (0.001s)
-  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.013s)
-  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.01s)
-  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.047s)
-  PASS  loadIsRepeatableWithoutDuplicates  (0.163s)
-  PASS  unstructuredTextIsSearchableInOpenSearch  (0.033s)
-schemadiscovery.ExtractorTest: tests=18 failures=0 errors=0 skipped=0 time=0.483s
-  PASS  nulCharacterIsRejectedInsteadOfFailingTheWholeLoad  (0.153s)
-  PASS  structuralMisfitsAreRejectedWithTheReason  (0.052s)
-  PASS  documentLevelMisfits  (0.021s)
-  PASS  reservedFieldNamesAreRefused  (0.003s)
-  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.021s)
-  PASS  requiredIsRefusedOnFieldsThatAreNotColumns  (0.001s)
-  PASS  typedColumnsJsonbFullTextAndUnmappedFromJson  (0.005s)
-  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.008s)
+  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.011s)
+  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.013s)
+  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.072s)
+  PASS  loadIsRepeatableWithoutDuplicates  (0.158s)
+  PASS  unstructuredTextIsSearchableInOpenSearch  (0.024s)
+schemadiscovery.ExtractorTest: tests=18 failures=0 errors=0 skipped=0 time=0.434s
+  PASS  nulCharacterIsRejectedInsteadOfFailingTheWholeLoad  (0.171s)
+  PASS  structuralMisfitsAreRejectedWithTheReason  (0.03s)
+  PASS  documentLevelMisfits  (0.012s)
+  PASS  reservedFieldNamesAreRefused  (0.002s)
+  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.011s)
+  PASS  requiredIsRefusedOnFieldsThatAreNotColumns  (0.002s)
+  PASS  typedColumnsJsonbFullTextAndUnmappedFromJson  (0.006s)
+  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.007s)
   PASS  optionalFieldsBecomeNullNotDefaults  (0.001s)
   PASS  syntheticDocumentsThatFit  (0.053s)
-  PASS  xmlAtTheDepthLimitIsStillRead  (0.013s)
-  PASS  veryDeepXmlIsRejectedInsteadOfExhaustingTheStack  (0.066s)
+  PASS  xmlAtTheDepthLimitIsStillRead  (0.016s)
+  PASS  veryDeepXmlIsRejectedInsteadOfExhaustingTheStack  (0.047s)
   PASS  ddlHasTypedColumnsJsonbAndPreservedOriginal  (0.005s)
-  PASS  syntheticDocumentsThatDoNotFit  (0.042s)
-  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.003s)
+  PASS  syntheticDocumentsThatDoNotFit  (0.036s)
+  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.001s)
   PASS  everyReasonIsReportedNotJustTheFirst  (0.001s)
-  PASS  digitsInAStringAreAcceptedOnlyWhenLossless  (0.003s)
+  PASS  digitsInAStringAreAcceptedOnlyWhenLossless  (0.002s)
   PASS  fieldsInsideNestedArraysAreResolved  (0.001s)
-schemadiscovery.ProfilerTest: tests=18 failures=0 errors=0 skipped=0 time=0.357s
-  PASS  withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText  (0.027s)
+schemadiscovery.ProfilerTest: tests=18 failures=0 errors=0 skipped=0 time=0.327s
+  PASS  withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText  (0.02s)
   PASS  rootShapesNamespacesAndRootSpecificFieldsAreReported  (0.011s)
-  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.007s)
-  PASS  pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence  (0.006s)
-  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.004s)
-  PASS  proposedDecisionsAreConservative  (0.087s)
-  PASS  repositoryCorpusProfile  (0.138s)
-  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.037s)
+  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.005s)
+  PASS  pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence  (0.004s)
+  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.002s)
+  PASS  proposedDecisionsAreConservative  (0.066s)
+  PASS  repositoryCorpusProfile  (0.147s)
+  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.033s)
   PASS  draftNeverUsesAReservedFieldName  (0.002s)
   PASS  cleanSingleTypedFieldIsStructured  (0.001s)
-  PASS  fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(Path)  (0.008s)
+  PASS  fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(Path)  (0.009s)
   PASS  caseVariantsAndNeverValuedFields  (0.001s)
   PASS  valuesRepeatedInOnlySomeRecordsAreFlagged  (0.002s)
-  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.008s)
+  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.009s)
   PASS  unparseableDocumentsAreReportedNotDropped  (0.002s)
   PASS  xmlAndJsonDifferencesAreExplicit  (0.001s)
   PASS  freeTextAndMixedContentAreUnstructured  (0.001s)
-  PASS  reportsTypesPresenceCardinalityAndTypeConflictWithEvidence  (0.002s)
+  PASS  reportsTypesPresenceCardinalityAndTypeConflictWithEvidence  (0.001s)
 TOTAL tests=54 failed=0 skipped=0
 ```
 <!-- END:test-cases -->

@@ -185,9 +185,8 @@ public class EntityController {
 
   @GetMapping("/documents/{docId}/original")
   @Operation(summary = "The source document exactly as it was read, byte for byte, loaded or rejected")
-  @ApiResponse(responseCode = "200", description = "the raw bytes, not Base64", content = {
-      @Content(mediaType = "application/xml", schema = @Schema(type = "string", format = "binary")),
-      @Content(mediaType = "application/json", schema = @Schema(type = "string", format = "binary"))})
+  @ApiResponse(responseCode = "200", description = "the raw bytes of the XML or JSON document, in any shape",
+      content = {@Content(mediaType = "application/xml"), @Content(mediaType = "application/json")})
   public ResponseEntity<byte[]> original(@PathVariable String docId) {
     List<ResponseEntity<byte[]>> found = jdbc.query(
         "SELECT content, source_format, sha256 FROM sd_source_document WHERE doc_id = ?",

@@ -9,24 +9,24 @@ NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDi
 
  :: Spring Boot ::               (v3.5.16)
 
-2026-12-02T19:31:15.102Z  INFO 49215 --- [schema-discovery] [           main] schemadiscovery.Main                     : Starting Main v0.1.0 using Java 25.0.5.1 with PID 49215 (/home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target/schema-discovery-0.1.0.jar started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery)
-2026-12-02T19:31:15.104Z  INFO 49215 --- [schema-discovery] [           main] schemadiscovery.Main                     : No active profile set, falling back to 1 default profile: "default"
-2026-12-02T19:31:15.921Z  INFO 49215 --- [schema-discovery] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 58080 (http)
-2026-12-02T19:31:15.930Z  INFO 49215 --- [schema-discovery] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-02T19:31:15.930Z  INFO 49215 --- [schema-discovery] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
-2026-12-02T19:31:15.944Z  INFO 49215 --- [schema-discovery] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-12-02T19:31:15.945Z  INFO 49215 --- [schema-discovery] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 795 ms
-2026-12-02T19:31:16.461Z  INFO 49215 --- [schema-discovery] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 58080 (http) with context path '/'
-2026-12-02T19:31:16.469Z  INFO 49215 --- [schema-discovery] [           main] schemadiscovery.Main                     : Started Main in 1.644 seconds (process running for 2.06)
-2026-12-02T19:31:16.471Z  WARN 49215 --- [schema-discovery] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-02T19:31:17.461Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-02T19:31:17.461Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-12-02T19:31:17.462Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
-2026-12-02T19:31:17.759Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-2] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 245 ms
-2026-12-02T19:31:17.959Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-02T19:31:18.066Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@26f1242
-2026-12-02T19:31:18.067Z  INFO 49215 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-12-02T19:31:18.228Z  INFO 49215 --- [schema-discovery] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
-2026-12-02T19:31:18.230Z  INFO 49215 --- [schema-discovery] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
-2026-12-02T19:31:18.235Z  INFO 49215 --- [schema-discovery] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2026-12-02T19:31:18.268Z  INFO 49215 --- [schema-discovery] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-02T19:35:50.192Z  INFO 52468 --- [schema-discovery] [           main] schemadiscovery.Main                     : Starting Main v0.1.0 using Java 25.0.5.1 with PID 52468 (/home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target/schema-discovery-0.1.0.jar started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery)
+2026-12-02T19:35:50.194Z  INFO 52468 --- [schema-discovery] [           main] schemadiscovery.Main                     : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T19:35:50.990Z  INFO 52468 --- [schema-discovery] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 58080 (http)
+2026-12-02T19:35:50.999Z  INFO 52468 --- [schema-discovery] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T19:35:50.999Z  INFO 52468 --- [schema-discovery] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-02T19:35:51.014Z  INFO 52468 --- [schema-discovery] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T19:35:51.015Z  INFO 52468 --- [schema-discovery] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 789 ms
+2026-12-02T19:35:51.571Z  INFO 52468 --- [schema-discovery] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 58080 (http) with context path '/'
+2026-12-02T19:35:51.578Z  INFO 52468 --- [schema-discovery] [           main] schemadiscovery.Main                     : Started Main in 1.654 seconds (process running for 2.056)
+2026-12-02T19:35:51.580Z  WARN 52468 --- [schema-discovery] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-02T19:35:52.572Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T19:35:52.572Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T19:35:52.572Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-02T19:35:52.791Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-2] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 171 ms
+2026-12-02T19:35:52.942Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T19:35:53.052Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@19ff49b0
+2026-12-02T19:35:53.053Z  INFO 52468 --- [schema-discovery] [.1-58080-exec-5] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-02T19:35:53.216Z  INFO 52468 --- [schema-discovery] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-02T19:35:53.218Z  INFO 52468 --- [schema-discovery] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-12-02T19:35:53.221Z  INFO 52468 --- [schema-discovery] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-02T19:35:53.263Z  INFO 52468 --- [schema-discovery] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
