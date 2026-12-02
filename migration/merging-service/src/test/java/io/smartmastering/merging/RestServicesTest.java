@@ -75,6 +75,7 @@ class RestServicesTest extends AbstractSuiteTest {
         "/v1/documents?uri=" + docHistory.get("activities").get(0).get("auditUri").asText());
     assertEquals(200, receipt.getStatusCode().value());
     assertTrue(receipt.getBody().contains("http://www.w3.org/ns/prov#"));
+    assertEquals("sandbox; default-src 'none'", receipt.getHeaders().getFirst("Content-Security-Policy"));
 
     JsonNode propHistory = json.readTree(
         call(HttpMethod.GET, "/v1/resources/sm-history-properties?rs:uri=" + mergedUri + "&rs:property=PersonSex").getBody());

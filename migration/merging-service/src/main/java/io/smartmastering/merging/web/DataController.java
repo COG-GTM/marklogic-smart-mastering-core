@@ -47,11 +47,19 @@ public class DataController {
       // audit records are documents in MarkLogic; the auditUri of the history responses resolves here
       Element prov = audits.get(uri);
       if (prov != null) {
-        return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(Xml.serialize(prov));
+        return xml(prov);
       }
       throw new RestApiException(404, "Document not found: " + uri);
     }
-    return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML).body(Xml.serialize(doc.content()));
+    return xml(doc.content());
+  }
+
+  /** Stored XML is caller-supplied: the headers keep a browser from running scripts in it (SVG, XHTML). */
+  private static ResponseEntity<String> xml(org.w3c.dom.Node content) {
+    return ResponseEntity.ok().contentType(MediaType.APPLICATION_XML)
+        .header("Content-Security-Policy", "sandbox; default-src 'none'")
+        .header("X-Content-Type-Options", "nosniff")
+        .body(Xml.serialize(content));
   }
 
   @PutMapping(value = "/v1/merge-options", consumes = {MediaType.APPLICATION_XML_VALUE, MediaType.TEXT_XML_VALUE})
