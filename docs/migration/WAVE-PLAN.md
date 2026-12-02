@@ -25,28 +25,28 @@ flowchart TD
 |---|---|---|---|---|---|---|
 | W0 Foundation | 0 | 0 of 0 | 0 | 0 | 0 | 0 |
 | W1 Reference lookups | 4 | 0 of 4 | 7 | 337 | 7 | 7 |
-| W2 Options | 4 | 0 of 4 | 18 | 4165 | 95 | 21 |
+| W2 Options | 4 | 0 of 4 | 18 | 4165 | 96 | 21 |
 | W3 Blocks, notifications, history | 4 | 1 of 4 | 8 | 1336 | 32 | 87 |
-| W4 Match | 1 | 1 of 1 | 4 | 892 | 27 | 8 |
-| W5 Merge | 1 | 1 of 1 | 5 | 2938 | 81 | 29 |
-| W6 Match-and-merge, trigger, transforms | 4 | 0 of 4 | 7 | 833 | 20 | 25 |
+| W4 Match | 1 | 1 of 1 | 4 | 892 | 26 | 8 |
+| W5 Merge | 1 | 1 of 1 | 5 | 2938 | 91 | 29 |
+| W6 Match-and-merge, trigger, transforms | 4 | 0 of 4 | 7 | 833 | 18 | 25 |
 
 A module's lines are counted once, in the wave that first needs it, even when only some of its functions are needed then. The per-wave function lists below show the split.
 
 ## W0: Foundation
 
-**Why here:** No endpoint moves. Stand up the PostgreSQL document store, the OpenSearch index and the sync between them, load a copy of the data, and port the existing suites into a contract-test harness that can run against both stacks. Everything later depends on this.
+**Why here:** No endpoint moves. Stand up the PostgreSQL document store, the OpenSearch index and the sync between them, and rewrite the existing suites as a REST-level contract-test harness that can run against both stacks. Also decide how the two systems share state while both are live: until the last wave, the XQuery still running in MarkLogic reads options, blocks, notifications and audit records from MarkLogic, so every endpoint that moves early must either keep writing to MarkLogic as well or be fed back by a sync. Everything later depends on this.
 
 ## W1: Reference lookups
 
 **Why here:** Read-only, smallest code reach, no relevance scoring. They prove the service skeleton, security and the store, and they have no suite today, so they are where contract tests get written first.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-dictionaries` | rest-resource | GET | 20 | 0 | **none** |
-| `sm-thesauri` | rest-resource | GET | 20 | 0 | **none** |
-| `sm-entity-services` | rest-resource | GET | 19 | 2 | **none** |
-| `mastering-stats` | rest-resource | GET, POST | 52 | 1 | **none** |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-dictionaries` | rest-resource | GET | 20 | 0 | **none** | - |
+| `sm-thesauri` | rest-resource | GET | 20 | 0 | **none** | - |
+| `sm-entity-services` | rest-resource | GET | 19 | 2 | **none** | - |
+| `mastering-stats` | rest-resource | GET, POST | 52 | 1 | **none** | - |
 
 Modules first needed in this wave:
 
@@ -64,20 +64,20 @@ RISK features used by the modules first needed here: Search execution and scorin
 
 ## W2: Options
 
-**Why here:** Match and merge options drive every later wave, and their JSON/XML conversion fixes the options contract. Each write is a single document. The code reach is wider than the endpoints suggest: saving match options runs the algorithm setup functions, so the algorithm registry, run-time function loading and the dictionary build come with this wave, and the conversion code pulls in the vendored XML update library.
+**Why here:** Match and merge options drive every later wave, and their JSON/XML conversion fixes the options contract. Each write is a single document. The code reach is wider than the endpoints suggest: saving match options runs the algorithm setup functions, so the algorithm registry, run-time function loading and the dictionary build come with this wave, and the conversion code pulls in the vendored XML update library. The match and merge engines still in MarkLogic keep reading options from MarkLogic, so writes go to both stores until those engines move.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-match-options` | rest-resource | DELETE, GET, POST, PUT | 58 | 12 | **none** |
-| `sm-match-option-names` | rest-resource | GET | 18 | 3 | **none** |
-| `sm-merge-options` | rest-resource | DELETE, GET, POST, PUT | 62 | 6 | **none** |
-| `sm-merge-option-names` | rest-resource | GET | 18 | 3 | **none** |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-match-options` | rest-resource | GET, POST, PUT | 58 | 12 | **none** | `end-to-end` |
+| `sm-match-option-names` | rest-resource | GET | 18 | 3 | **none** | - |
+| `sm-merge-options` | rest-resource | GET, POST, PUT | 62 | 6 | **none** | `end-to-end` |
+| `sm-merge-option-names` | rest-resource | GET | 18 | 3 | **none** | - |
 
 Modules first needed in this wave:
 
 | Module | Lines | Function names needed now | Rest needed in | Never reached from an entry point | Tests | Suites |
 |---|---|---|---|---|---|---|
-| `root/com.marklogic.smart-mastering/algorithms/base.xqy` | 158 | 5 of 6 | W4 | 0 | indirect only | - |
+| `root/com.marklogic.smart-mastering/algorithms/base.xqy` | 158 | 6 of 6 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy` | 105 | 2 of 2 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/algorithms/standard-reduction.xqy` | 33 | 1 of 1 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/algorithms/thesaurus.xqy` | 46 | 1 of 1 | - | 0 | indirect only | - |
@@ -87,14 +87,14 @@ Modules first needed in this wave:
 | `root/com.marklogic.smart-mastering/matcher-impl/options-impl.xqy` | 324 | 10 of 10 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/matcher.xqy` | 503 | 3 of 22 | W3, W4, W6 | 8 | direct | `customizing-collections`, `double-metaphone`, `end-to-end`, `large-match-and-merge`, `match-and-merge`, `matching`, `matching-json`, `merge-double-notify`, `merge-notify`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `notifications`, `target-entity`, `zip-match` |
 | `root/com.marklogic.smart-mastering/merging.xqy` | 176 | 3 of 6 | W5 | 0 | direct | `auditing`, `customizing-collections`, `large-match-and-merge`, `match-and-merge`, `merge-double-notify`, `merge-notify`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `sorting`, `survivorship`, `target-entity` |
-| `root/com.marklogic.smart-mastering/survivorship/merging/options.xqy` | 572 | 16 of 17 | - | 1 | direct | `auditing`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `survivorship` |
+| `root/com.marklogic.smart-mastering/survivorship/merging/options.xqy` | 572 | 16 of 17 | W5 | 0 | direct | `auditing`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `survivorship` |
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/memory-operations-functional.xqy` | 248 | 4 of 13 | W5 | 8 | indirect only | - |
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/memory-operations.xqy` | 1058 | 18 of 32 | - | 14 | indirect only | - |
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/node-operations.xqy` | 88 | 2 of 7 | - | 5 | indirect only | - |
 | `services/sm-match-option-names.xqy` | 18 | 1 of 1 | - | 0 | none | - |
-| `services/sm-match-options.xqy` | 58 | 4 of 4 | - | 0 | none | - |
+| `services/sm-match-options.xqy` | 58 | 4 of 4 | - | 0 | REST error path only | `end-to-end` |
 | `services/sm-merge-option-names.xqy` | 18 | 1 of 1 | - | 0 | none | - |
-| `services/sm-merge-options.xqy` | 62 | 4 of 4 | - | 0 | none | - |
+| `services/sm-merge-options.xqy` | 62 | 4 of 4 | - | 0 | REST error path only | `end-to-end` |
 
 Functions first needed in this wave from modules started in an earlier wave:
 
@@ -105,14 +105,14 @@ RISK features used by the modules first needed here: Functions resolved at run t
 
 ## W3: Blocks, notifications, history
 
-**Why here:** Self-contained records that matching and merging read or write. Moving them first replaces the triple store and PROV usage before the engines that depend on them.
+**Why here:** Self-contained records that matching and merging read or write. Moving them first replaces the triple store and PROV usage before the engines that depend on them. The matcher still in MarkLogic filters on the block triples, and merge still writes audit records there, so these endpoints write to both stores until the match and merge waves land.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-block-match` | rest-resource | DELETE, GET, POST | 64 | 3 | **none** |
-| `sm-notifications` | rest-resource | DELETE, GET, POST, PUT | 136 | 3 | `notifications` |
-| `sm-history-document` | rest-resource | GET | 23 | 3 | **none** |
-| `sm-history-properties` | rest-resource | GET | 23 | 3 | **none** |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-block-match` | rest-resource | DELETE, GET, POST | 64 | 3 | **none** | `end-to-end` |
+| `sm-notifications` | rest-resource | DELETE, GET, POST, PUT | 136 | 3 | `notifications` | `end-to-end` |
+| `sm-history-document` | rest-resource | GET | 23 | 3 | **none** | `end-to-end` |
+| `sm-history-properties` | rest-resource | GET | 23 | 3 | **none** | `end-to-end` |
 
 Modules first needed in this wave:
 
@@ -122,10 +122,10 @@ Modules first needed in this wave:
 | `root/com.marklogic.smart-mastering/auditing/history.xqy` | 136 | 2 of 3 | W5 | 0 | direct | `auditing`, `merging-xml` |
 | `root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy` | 116 | 4 of 4 | - | 0 | direct | `matching`, `matching-json` |
 | `root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy` | 347 | 7 of 12 | W6 | 2 | direct | `notifications` |
-| `services/sm-block-match.xqy` | 64 | 3 of 3 | - | 0 | none | - |
-| `services/sm-history-document.xqy` | 23 | 1 of 1 | - | 0 | none | - |
-| `services/sm-history-properties.xqy` | 23 | 1 of 1 | - | 0 | none | - |
-| `services/sm-notifications.xqy` | 136 | 4 of 4 | - | 0 | direct | `notifications` |
+| `services/sm-block-match.xqy` | 64 | 3 of 3 | - | 0 | REST error path only | `end-to-end` |
+| `services/sm-history-document.xqy` | 23 | 1 of 1 | - | 0 | REST error path only | `end-to-end` |
+| `services/sm-history-properties.xqy` | 23 | 1 of 1 | - | 0 | REST error path only | `end-to-end` |
+| `services/sm-notifications.xqy` | 136 | 4 of 4 | - | 0 | direct | `end-to-end`, `notifications` |
 
 Functions first needed in this wave from modules started in an earlier wave:
 
@@ -137,22 +137,21 @@ RISK features used by the modules first needed here: Document permissions (`xdmp
 
 **Why here:** The search-scoring risk sits here. The endpoint is read-only, so it can run in shadow next to MarkLogic and be compared result by result before cutover.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-match` | rest-resource | DELETE, GET, POST, PUT | 102 | 16 | `end-to-end`, `matching`, `matching-json` |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-match` | rest-resource | GET, POST, PUT | 102 | 16 | `end-to-end`, `matching`, `matching-json` | - |
 
 Modules first needed in this wave:
 
 | Module | Lines | Function names needed now | Rest needed in | Never reached from an entry point | Tests | Suites |
 |---|---|---|---|---|---|---|
-| `root/com.marklogic.smart-mastering/impl/collections.xqy` | 52 | 2 of 6 | - | 4 | direct | `customizing-collections` |
+| `root/com.marklogic.smart-mastering/impl/collections.xqy` | 52 | 2 of 6 | W5 | 1 | direct | `customizing-collections` |
 | `root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy` | 711 | 17 of 19 | - | 2 | direct | `matching`, `matching-json` |
 | `root/com.marklogic.smart-mastering/telemetry.xqy` | 27 | 1 of 2 | - | 1 | direct | `matching`, `merging-xml` |
 | `services/sm-match.xqy` | 102 | 4 of 4 | - | 0 | direct | `end-to-end`, `matching`, `matching-json` |
 
 Functions first needed in this wave from modules started in an earlier wave:
 
-- `root/com.marklogic.smart-mastering/algorithms/base.xqy`: `execute-algorithm`
 - `root/com.marklogic.smart-mastering/matcher.xqy`: `find-document-matches-by-options`, `results-to-json`
 
 RISK features used by the modules first needed here: Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML); Search execution and scoring (`cts:search`, `cts:boost-query`, `cts:score`); XPath evaluated from strings and paths kept in options (`xdmp:unpath`, `xdmp:value`, `xdmp:path`, `xdmp:with-namespaces`).
@@ -161,25 +160,27 @@ RISK features used by the modules first needed here: Serialized `cts:query` as d
 
 **Why here:** First multi-document write path: survivorship, archiving, audit and rollback. It needs the options, history and block pieces from earlier waves and the largest module in the repo.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-merge` | rest-resource | DELETE, POST, PUT | 77 | 18 | `merging-xml` |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-merge` | rest-resource | DELETE, POST, PUT | 77 | 20 | `merging-xml` | `end-to-end` |
 
 Modules first needed in this wave:
 
 | Module | Lines | Function names needed now | Rest needed in | Never reached from an entry point | Tests | Suites |
 |---|---|---|---|---|---|---|
-| `root/com.marklogic.smart-mastering/survivorship/merging/base.xqy` | 2222 | 51 of 53 | - | 2 | direct | `match-and-merge`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `sorting`, `survivorship` |
-| `root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy` | 198 | 6 of 9 | W6 | 1 | indirect only | - |
+| `root/com.marklogic.smart-mastering/survivorship/merging/base.xqy` | 2222 | 53 of 53 | - | 0 | direct | `match-and-merge`, `merging-json`, `merging-xml`, `merging-xml-non-person`, `sorting`, `survivorship` |
+| `root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy` | 198 | 9 of 9 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/survivorship/merging/property-definition.xqy` | 46 | 7 of 7 | - | 0 | indirect only | - |
-| `root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy` | 395 | 6 of 7 | - | 1 | direct | `merging-json`, `survivorship` |
-| `services/sm-merge.xqy` | 77 | 3 of 3 | - | 0 | direct | `merging-xml` |
+| `root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy` | 395 | 7 of 7 | - | 0 | direct | `merging-json`, `survivorship` |
+| `services/sm-merge.xqy` | 77 | 3 of 3 | - | 0 | direct | `end-to-end`, `merging-xml` |
 
 Functions first needed in this wave from modules started in an earlier wave:
 
 - `root/com.marklogic.smart-mastering/auditing/base.xqy`: `audit-trace`, `audit-trace-rollback`, `build-audit-trace`
 - `root/com.marklogic.smart-mastering/auditing/history.xqy`: `normalize-value-for-tracing`
+- `root/com.marklogic.smart-mastering/impl/collections.xqy`: `archived-collections`, `merged-collections`, `notification-collections`
 - `root/com.marklogic.smart-mastering/merging.xqy`: `build-merge-models-by-uri`, `rollback-merge`, `save-merge-models-by-uri`
+- `root/com.marklogic.smart-mastering/survivorship/merging/options.xqy`: `remove-whitespace`
 - `root/mlpm_modules/XQuery-XML-Memory-Operations/memory-operations-functional.xqy`: `replace`
 
 RISK features used by the modules first needed here: Functions resolved at run time from options (`xdmp:function`, `xdmp:apply`, `xdmp:eval`, `xdmp:javascript-eval`, `xdmp:annotation`, function introspection, custom annotations); Explicit URI locks and lock introspection (`xdmp:lock-for-update`, `xdmp:transaction-locks`, `xdmp:eager`); Document permissions (`xdmp:default-permissions`, `xdmp:document-get-permissions`, `xdmp:node-permissions`); Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML); Search execution and scoring (`cts:search`, `cts:boost-query`, `cts:score`); Managed and embedded triples, SPARQL (`sem:sparql`, `sem:store`, `sem:triple`, `sem:rdf-insert`, `sem:graph-insert`, `sem:database-nodes`, `cts:triples`, inline SPARQL text); XPath evaluated from strings and paths kept in options (`xdmp:unpath`, `xdmp:value`, `xdmp:path`, `xdmp:with-namespaces`).
@@ -188,22 +189,22 @@ RISK features used by the modules first needed here: Functions resolved at run t
 
 **Why here:** Orchestrates match and merge in one transaction with URI locks and run-time loaded collectors, and is the path the trigger calls. The transforms only make sense once the built-in MarkLogic REST endpoints they attach to are replaced. Last because it needs everything else.
 
-| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST |
-|---|---|---|---|---|---|
-| `sm-match-and-merge` | rest-resource | POST | 92 | 31 | **none** |
-| `match-and-merge-trigger` | main-module | - | 19 | 30 | **none** |
-| `get-instance` | rest-transform | TRANSFORM | 34 | 0 | **none** |
-| `mdmResults` | rest-transform | TRANSFORM | 21 | 0 | **none** |
+| Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
+|---|---|---|---|---|---|---|
+| `sm-match-and-merge` | rest-resource | POST | 92 | 31 | **none** | `end-to-end` |
+| `match-and-merge-trigger` | main-module | - | 19 | 30 | **none** | - |
+| `get-instance` | rest-transform | TRANSFORM | 34 | 0 | **none** | - |
+| `mdmResults` | rest-transform | TRANSFORM | 21 | 0 | **none** | - |
 
 Modules first needed in this wave:
 
 | Module | Lines | Function names needed now | Rest needed in | Never reached from an entry point | Tests | Suites |
 |---|---|---|---|---|---|---|
-| `root/com.marklogic.smart-mastering/collector.xqy` | 33 | 1 of 1 | - | 0 | none | - |
+| `root/com.marklogic.smart-mastering/collector.xqy` | 33 | 1 of 1 | - | 0 | indirect only | - |
 | `root/com.marklogic.smart-mastering/impl/process.xqy` | 556 | 8 of 8 | - | 0 | direct | `match-and-merge` |
 | `root/com.marklogic.smart-mastering/match-and-merge-trigger.xqy` | 19 | 0 of 0 | - | 0 | none | - |
 | `root/com.marklogic.smart-mastering/process-records.xqy` | 78 | 1 of 2 | - | 1 | direct | `customizing-collections`, `large-match-and-merge`, `match-and-merge`, `merge-double-notify`, `merge-notify`, `merging-xml`, `target-entity` |
-| `services/sm-match-and-merge.xqy` | 92 | 2 of 2 | - | 0 | none | - |
+| `services/sm-match-and-merge.xqy` | 92 | 2 of 2 | - | 0 | REST error path only | `end-to-end` |
 | `transforms/get-instance.xqy` | 34 | 1 of 1 | - | 0 | none | - |
 | `transforms/mdmResults.sjs` | 21 | 1 of 1 | - | 0 | none | - |
 
@@ -211,7 +212,6 @@ Functions first needed in this wave from modules started in an earlier wave:
 
 - `root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy`: `build-match-notification`, `find-notify-uris`, `get-existing-match-notification`
 - `root/com.marklogic.smart-mastering/matcher.xqy`: `build-match-notification`
-- `root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy`: `on-no-match`, `on-notification`
 
 RISK features used by the modules first needed here: Functions resolved at run time from options (`xdmp:function`, `xdmp:apply`, `xdmp:eval`, `xdmp:javascript-eval`, `xdmp:annotation`, function introspection, custom annotations); Explicit URI locks and lock introspection (`xdmp:lock-for-update`, `xdmp:transaction-locks`, `xdmp:eager`); Document permissions (`xdmp:default-permissions`, `xdmp:document-get-permissions`, `xdmp:node-permissions`); Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML); Hooks into MarkLogic's built-in REST API (transforms, search options, REST properties); Search execution and scoring (`cts:search`, `cts:boost-query`, `cts:score`); Database trigger (trigger main module, `$trgr:uri`, `/MarkLogic/triggers.xqy`).
 
@@ -231,10 +231,11 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 
 | Level | Meaning | Modules |
 |---|---|---|
-| direct | a suite imports the module or calls its REST endpoint | 18 |
+| direct | a suite imports the module or calls its REST endpoint with a real request | 18 |
+| REST error path only | a suite calls the endpoint without parameters and checks the error message, nothing else | 6 |
 | named in test data | a suite only names the module path (for example in options) | 0 |
-| indirect only | no suite touches it, but a module that a suite touches depends on it | 15 |
-| none | not reached at all | 19 |
+| indirect only | no suite touches it, but a module that a suite touches depends on it | 16 |
+| none | not reached at all | 12 |
 
 ### Suites
 
@@ -243,7 +244,7 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 | `auditing` | 15 | 5 | 5 | 5 | `root/com.marklogic.smart-mastering/auditing/history.xqy`, `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/merging.xqy`, `root/com.marklogic.smart-mastering/survivorship/merging/options.xqy` |
 | `customizing-collections` | 30 | 6 | 7 | 17 | `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/impl/collections.xqy`, `root/com.marklogic.smart-mastering/matcher.xqy`, `root/com.marklogic.smart-mastering/merging.xqy`, `root/com.marklogic.smart-mastering/process-records.xqy` |
 | `double-metaphone` | 7 | 0 | 4 | 3 | `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/matcher.xqy` |
-| `end-to-end` | 1 | 1 | 0 | 0 | `root/com.marklogic.smart-mastering/matcher.xqy`, `services/sm-match.xqy` |
+| `end-to-end` | 1 | 1 | 0 | 0 | `root/com.marklogic.smart-mastering/matcher.xqy`, `services/sm-block-match.xqy`, `services/sm-history-document.xqy`, `services/sm-history-properties.xqy`, `services/sm-match-and-merge.xqy`, `services/sm-match-options.xqy`, `services/sm-match.xqy`, `services/sm-merge-options.xqy`, `services/sm-merge.xqy`, `services/sm-notifications.xqy` |
 | `entity-services` | 4 | 1 | 2 | 1 | `root/com.marklogic.smart-mastering/impl/sm-es-impl.xqy` |
 | `large-match-and-merge` | 10 | 1 | 5 | 4 | `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/matcher.xqy`, `root/com.marklogic.smart-mastering/merging.xqy`, `root/com.marklogic.smart-mastering/process-records.xqy` |
 | `match-and-merge` | 22 | 7 | 3 | 12 | `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/impl/process.xqy`, `root/com.marklogic.smart-mastering/matcher.xqy`, `root/com.marklogic.smart-mastering/merging.xqy`, `root/com.marklogic.smart-mastering/process-records.xqy`, `root/com.marklogic.smart-mastering/survivorship/merging/base.xqy` |
@@ -272,7 +273,7 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 | `root/com.marklogic.smart-mastering/algorithms/zip.xqy` | - | none | - | 0 of 1 |
 | `root/com.marklogic.smart-mastering/auditing/base.xqy` | W3 | indirect only | - | 0 of 10 |
 | `root/com.marklogic.smart-mastering/auditing/history.xqy` | W3 | direct | `auditing` (import); `merging-xml` (import) | 3 of 3 |
-| `root/com.marklogic.smart-mastering/collector.xqy` | W6 | none | - | 0 of 1 |
+| `root/com.marklogic.smart-mastering/collector.xqy` | W6 | indirect only | - | 0 of 1 |
 | `root/com.marklogic.smart-mastering/constants.xqy` | W1 | direct | `auditing` (import); `customizing-collections` (import); `double-metaphone` (import); `large-match-and-merge` (import+path); `match-and-merge` (import); `matching` (import); `matching-json` (import); `merge-double-notify` (import); `merge-notify` (import); `merging-json` (import); `merging-xml` (import); `merging-xml-non-person` (import); `notifications` (import); `sorting` (import); `survivorship` (import); `target-entity` (import); `zip-match` (import) | - |
 | `root/com.marklogic.smart-mastering/function-extension/base.xqy` | W2 | indirect only | - | 0 of 4 |
 | `root/com.marklogic.smart-mastering/function-extension/functional.xqy` | W2 | indirect only | - | 0 of 12 |
@@ -300,19 +301,19 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/memory-operations.xqy` | W2 | indirect only | - | 0 of 17 |
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/node-operations.xqy` | W2 | indirect only | - | 0 of 6 |
 | `services/mastering-stats.xqy` | W1 | none | - | - |
-| `services/sm-block-match.xqy` | W3 | none | - | - |
+| `services/sm-block-match.xqy` | W3 | REST error path only | `end-to-end` (rest-error-path) | - |
 | `services/sm-dictionaries.sjs` | W1 | none | - | - |
 | `services/sm-entity-services.xqy` | W1 | none | - | - |
-| `services/sm-history-document.xqy` | W3 | none | - | - |
-| `services/sm-history-properties.xqy` | W3 | none | - | - |
-| `services/sm-match-and-merge.xqy` | W6 | none | - | - |
+| `services/sm-history-document.xqy` | W3 | REST error path only | `end-to-end` (rest-error-path) | - |
+| `services/sm-history-properties.xqy` | W3 | REST error path only | `end-to-end` (rest-error-path) | - |
+| `services/sm-match-and-merge.xqy` | W6 | REST error path only | `end-to-end` (rest-error-path) | - |
 | `services/sm-match-option-names.xqy` | W2 | none | - | - |
-| `services/sm-match-options.xqy` | W2 | none | - | - |
+| `services/sm-match-options.xqy` | W2 | REST error path only | `end-to-end` (rest-error-path) | - |
 | `services/sm-match.xqy` | W4 | direct | `end-to-end` (rest); `matching` (rest); `matching-json` (rest) | - |
 | `services/sm-merge-option-names.xqy` | W2 | none | - | - |
-| `services/sm-merge-options.xqy` | W2 | none | - | - |
-| `services/sm-merge.xqy` | W5 | direct | `merging-xml` (rest) | - |
-| `services/sm-notifications.xqy` | W3 | direct | `notifications` (rest) | - |
+| `services/sm-merge-options.xqy` | W2 | REST error path only | `end-to-end` (rest-error-path) | - |
+| `services/sm-merge.xqy` | W5 | direct | `end-to-end` (rest-error-path); `merging-xml` (rest) | - |
+| `services/sm-notifications.xqy` | W3 | direct | `end-to-end` (rest-error-path); `notifications` (rest) | - |
 | `services/sm-thesauri.sjs` | W1 | none | - | - |
 | `transforms/get-instance.xqy` | W6 | none | - | - |
 | `transforms/mdmResults.sjs` | W6 | none | - | - |
@@ -321,20 +322,13 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 
 - `root/com.marklogic.smart-mastering/algorithms/test.sjs` (library, wave none)
 - `root/com.marklogic.smart-mastering/algorithms/zip.xqy` (library, wave none)
-- `root/com.marklogic.smart-mastering/collector.xqy` (library, wave W6)
 - `root/com.marklogic.smart-mastering/match-and-merge-trigger.xqy` (main-module, wave W6)
 - `root/com.marklogic.smart-mastering/survivorship/merging/name.xqy` (library, wave none)
 - `services/mastering-stats.xqy` (rest-resource, wave W1)
-- `services/sm-block-match.xqy` (rest-resource, wave W3)
 - `services/sm-dictionaries.sjs` (rest-resource, wave W1)
 - `services/sm-entity-services.xqy` (rest-resource, wave W1)
-- `services/sm-history-document.xqy` (rest-resource, wave W3)
-- `services/sm-history-properties.xqy` (rest-resource, wave W3)
-- `services/sm-match-and-merge.xqy` (rest-resource, wave W6)
 - `services/sm-match-option-names.xqy` (rest-resource, wave W2)
-- `services/sm-match-options.xqy` (rest-resource, wave W2)
 - `services/sm-merge-option-names.xqy` (rest-resource, wave W2)
-- `services/sm-merge-options.xqy` (rest-resource, wave W2)
 - `services/sm-thesauri.sjs` (rest-resource, wave W1)
 - `transforms/get-instance.xqy` (rest-transform, wave W6)
 - `transforms/mdmResults.sjs` (rest-transform, wave W6)
@@ -346,6 +340,7 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 - `root/com.marklogic.smart-mastering/algorithms/standard-reduction.xqy` (33 lines, wave W2)
 - `root/com.marklogic.smart-mastering/algorithms/thesaurus.xqy` (46 lines, wave W2)
 - `root/com.marklogic.smart-mastering/auditing/base.xqy` (491 lines, wave W3)
+- `root/com.marklogic.smart-mastering/collector.xqy` (33 lines, wave W6)
 - `root/com.marklogic.smart-mastering/function-extension/base.xqy` (128 lines, wave W2)
 - `root/com.marklogic.smart-mastering/function-extension/functional.xqy` (427 lines, wave W2)
 - `root/com.marklogic.smart-mastering/matcher-impl/helper-impl.xqy` (143 lines, wave W2)

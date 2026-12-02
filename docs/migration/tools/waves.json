@@ -5,7 +5,7 @@
       "id": "W0",
       "title": "Foundation",
       "entry_points": [],
-      "why": "No endpoint moves. Stand up the PostgreSQL document store, the OpenSearch index and the sync between them, load a copy of the data, and port the existing suites into a contract-test harness that can run against both stacks. Everything later depends on this."
+      "why": "No endpoint moves. Stand up the PostgreSQL document store, the OpenSearch index and the sync between them, and rewrite the existing suites as a REST-level contract-test harness that can run against both stacks. Also decide how the two systems share state while both are live: until the last wave, the XQuery still running in MarkLogic reads options, blocks, notifications and audit records from MarkLogic, so every endpoint that moves early must either keep writing to MarkLogic as well or be fed back by a sync. Everything later depends on this."
     },
     {
       "id": "W1",
@@ -27,7 +27,7 @@
         "sm-merge-options",
         "sm-merge-option-names"
       ],
-      "why": "Match and merge options drive every later wave, and their JSON/XML conversion fixes the options contract. Each write is a single document. The code reach is wider than the endpoints suggest: saving match options runs the algorithm setup functions, so the algorithm registry, run-time function loading and the dictionary build come with this wave, and the conversion code pulls in the vendored XML update library."
+      "why": "Match and merge options drive every later wave, and their JSON/XML conversion fixes the options contract. Each write is a single document. The code reach is wider than the endpoints suggest: saving match options runs the algorithm setup functions, so the algorithm registry, run-time function loading and the dictionary build come with this wave, and the conversion code pulls in the vendored XML update library. The match and merge engines still in MarkLogic keep reading options from MarkLogic, so writes go to both stores until those engines move."
     },
     {
       "id": "W3",
@@ -38,7 +38,7 @@
         "sm-history-document",
         "sm-history-properties"
       ],
-      "why": "Self-contained records that matching and merging read or write. Moving them first replaces the triple store and PROV usage before the engines that depend on them."
+      "why": "Self-contained records that matching and merging read or write. Moving them first replaces the triple store and PROV usage before the engines that depend on them. The matcher still in MarkLogic filters on the block triples, and merge still writes audit records there, so these endpoints write to both stores until the match and merge waves land."
     },
     {
       "id": "W4",

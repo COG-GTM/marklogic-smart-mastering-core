@@ -18,7 +18,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 | `root/com.marklogic.smart-mastering/algorithms/zip.xqy` | library | 42 | 24 | 1 | 0 | 0 | 1 | 0 | 0 | none | - |
 | `root/com.marklogic.smart-mastering/auditing/base.xqy` | library | 491 | 446 | 11 | 0 | 2 | 1 | 94 | 19 | indirect only | W3 |
 | `root/com.marklogic.smart-mastering/auditing/history.xqy` | library | 136 | 118 | 5 | 0 | 3 | 1 | 18 | 5 | direct | W3 |
-| `root/com.marklogic.smart-mastering/collector.xqy` | library | 33 | 22 | 1 | 0 | 1 | 4 | 5 | 4 | none | W6 |
+| `root/com.marklogic.smart-mastering/collector.xqy` | library | 33 | 22 | 1 | 0 | 1 | 4 | 5 | 4 | indirect only | W6 |
 | `root/com.marklogic.smart-mastering/constants.xqy` | library | 65 | 33 | 0 | 0 | 28 | 0 | 1 | 1 | direct | W1 |
 | `root/com.marklogic.smart-mastering/function-extension/base.xqy` | library | 128 | 116 | 4 | 0 | 4 | 1 | 26 | 14 | indirect only | W2 |
 | `root/com.marklogic.smart-mastering/function-extension/functional.xqy` | library | 427 | 221 | 21 | 20 | 1 | 0 | 0 | 0 | indirect only | W2 |
@@ -46,17 +46,17 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/memory-operations.xqy` | vendored-library | 1058 | 921 | 29 | 20 | 1 | 1 | 37 | 7 | indirect only | W2 |
 | `root/mlpm_modules/XQuery-XML-Memory-Operations/node-operations.xqy` | vendored-library | 88 | 46 | 6 | 2 | 2 | 0 | 0 | 0 | indirect only | W2 |
 | `services/mastering-stats.xqy` | rest-resource | 52 | 31 | 2 | 0 | 0 | 1 | 25 | 14 | none | W1 |
-| `services/sm-block-match.xqy` | rest-resource | 64 | 57 | 3 | 0 | 0 | 1 | 11 | 4 | none | W3 |
+| `services/sm-block-match.xqy` | rest-resource | 64 | 57 | 3 | 0 | 0 | 1 | 11 | 4 | REST error path only | W3 |
 | `services/sm-dictionaries.sjs` | rest-resource | 20 | 16 | 1 | 0 | 0 | 0 | 2 | 2 | none | W1 |
 | `services/sm-entity-services.xqy` | rest-resource | 19 | 14 | 1 | 0 | 0 | 1 | 2 | 2 | none | W1 |
-| `services/sm-history-document.xqy` | rest-resource | 23 | 20 | 1 | 0 | 0 | 1 | 1 | 1 | none | W3 |
-| `services/sm-history-properties.xqy` | rest-resource | 23 | 20 | 1 | 0 | 0 | 1 | 4 | 2 | none | W3 |
-| `services/sm-match-and-merge.xqy` | rest-resource | 92 | 84 | 2 | 0 | 0 | 3 | 20 | 12 | none | W6 |
+| `services/sm-history-document.xqy` | rest-resource | 23 | 20 | 1 | 0 | 0 | 1 | 1 | 1 | REST error path only | W3 |
+| `services/sm-history-properties.xqy` | rest-resource | 23 | 20 | 1 | 0 | 0 | 1 | 4 | 2 | REST error path only | W3 |
+| `services/sm-match-and-merge.xqy` | rest-resource | 92 | 84 | 2 | 0 | 0 | 3 | 20 | 12 | REST error path only | W6 |
 | `services/sm-match-option-names.xqy` | rest-resource | 18 | 15 | 1 | 0 | 0 | 2 | 0 | 0 | none | W2 |
-| `services/sm-match-options.xqy` | rest-resource | 58 | 51 | 4 | 0 | 0 | 2 | 4 | 2 | none | W2 |
+| `services/sm-match-options.xqy` | rest-resource | 58 | 51 | 4 | 0 | 0 | 2 | 4 | 2 | REST error path only | W2 |
 | `services/sm-match.xqy` | rest-resource | 102 | 94 | 4 | 0 | 0 | 2 | 8 | 4 | direct | W4 |
 | `services/sm-merge-option-names.xqy` | rest-resource | 18 | 15 | 1 | 0 | 0 | 2 | 0 | 0 | none | W2 |
-| `services/sm-merge-options.xqy` | rest-resource | 62 | 55 | 4 | 0 | 0 | 2 | 4 | 2 | none | W2 |
+| `services/sm-merge-options.xqy` | rest-resource | 62 | 55 | 4 | 0 | 0 | 2 | 4 | 2 | REST error path only | W2 |
 | `services/sm-merge.xqy` | rest-resource | 77 | 71 | 3 | 0 | 0 | 2 | 8 | 2 | direct | W5 |
 | `services/sm-notifications.xqy` | rest-resource | 136 | 93 | 4 | 0 | 0 | 1 | 15 | 7 | direct | W3 |
 | `services/sm-thesauri.sjs` | rest-resource | 20 | 16 | 1 | 0 | 0 | 0 | 2 | 2 | none | W1 |
@@ -209,7 +209,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 
 ### `root/com.marklogic.smart-mastering/auditing/base.xqy`
 
-- **Purpose:** Writes and reads the audit trail of merges and rollbacks: one PROV-XML document plus PROV-O triples per action.
+- **Purpose:** Writes and reads the audit trail of merges and rollbacks as PROV-XML documents. Also holds a function that turns a PROV-XML record into PROV-O triples; no caller for it was found in src/main or the test suites.
 - **Module comment in source:** This library provides functions to support auditing of document merging and unmerging. Auditing data is recorded both as PROV-XML and PROV-O triples.
 - **Kind:** library, xquery. Namespace `http://marklogic.com/smart-mastering/auditing`. Area: Auditing and history. Wave: W3.
 - **Lines:** 491 total (446 code, 24 comment, 21 blank).
@@ -271,7 +271,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `xquery version "1.0-ml"` dialect declaration ×1
   - `declare option xdmp:*` ×1
   - `map:map` used as a type ×1
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests:** indirect only: no suite imports or calls it, but it is reachable from a module a suite does reach.
 - **Public function names called directly by a test:** 0 of 1; not called directly: `collect`
 
 ### `root/com.marklogic.smart-mastering/constants.xqy`
@@ -879,6 +879,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 52 total (31 code, 12 comment, 9 blank).
 - **Public functions (2):** `get#2` (L27), `post#3` (L45)
 - **REST:** `resource` `mastering-stats`; methods implemented: GET, POST.
+  - parameters read in code: none
   - no metadata file under `services/metadata/`.
 - **Callers (0):** none in `src/main`
 - **Callees (1):**
@@ -904,6 +905,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 64 total (57 code, 0 comment, 7 blank).
 - **Public functions (3):** `get#2` (L12), `post#3` (L29), `delete#2` (L50)
 - **REST:** `resource` `sm-block-match`; methods implemented: DELETE, GET, POST.
+  - parameters read in code: `uri`, `uri1`, `uri2`
   - metadata `GET`: `uri` (xs:string)
   - metadata `POST`: `uri1` (xs:string), `uri2` (xs:string)
   - metadata `DELETE`: `uri1` (xs:string), `uri2` (xs:string)
@@ -921,7 +923,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `xquery version "1.0-ml"` dialect declaration ×1
   - `declare option xdmp:*` ×1
   - `map:map` used as a type ×6
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-dictionaries.sjs`
 
@@ -930,6 +932,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 20 total (16 code, 1 comment, 3 blank).
 - **Public functions (1):** `get#0` (L2)
 - **REST:** `resource` `sm-dictionaries`; methods implemented: GET.
+  - parameters read in code: none
   - metadata `GET`: no parameters declared
 - **Callers (0):** none in `src/main`
 - **Callees (0):** none in `src/main`
@@ -947,6 +950,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 19 total (14 code, 0 comment, 5 blank).
 - **Public functions (1):** `ext:get#2` (L11)
 - **REST:** `resource` `sm-entity-services`; methods implemented: GET.
+  - parameters read in code: none
   - metadata `GET`: no parameters declared
 - **Callers (0):** none in `src/main`
 - **Callees (1):**
@@ -969,6 +973,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 23 total (20 code, 0 comment, 3 blank).
 - **Public functions (1):** `get#2` (L8)
 - **REST:** `resource` `sm-history-document`; methods implemented: GET.
+  - parameters read in code: `uri`
   - metadata `GET`: `uri` (xs:string)
 - **Callers (0):** none in `src/main`
 - **Callees (1):**
@@ -980,7 +985,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - REST resource extension namespace `http://marklogic.com/rest-api/resource/<name>` ×1
   - `xquery version "1.0-ml"` dialect declaration ×1
   - `map:map` used as a type ×2
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-history-properties.xqy`
 
@@ -989,6 +994,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 23 total (20 code, 0 comment, 3 blank).
 - **Public functions (1):** `get#2` (L8)
 - **REST:** `resource` `sm-history-properties`; methods implemented: GET.
+  - parameters read in code: `property`, `uri`
   - metadata `GET`: `uri` (xs:string), `property` (xs:string*)
 - **Callers (0):** none in `src/main`
 - **Callees (1):**
@@ -1001,7 +1007,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - REST resource extension namespace `http://marklogic.com/rest-api/resource/<name>` ×1
   - `xquery version "1.0-ml"` dialect declaration ×1
   - `map:map` used as a type ×2
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-match-and-merge.xqy`
 
@@ -1011,6 +1017,8 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Public functions (2):** `resource:get-collector#1` (L18), `post#3` (L37)
 - **Module variables (2):** `$default-collector-name`, `$default-collector-location`
 - **REST:** `resource` `sm-match-and-merge`; methods implemented: POST.
+  - parameters read in code: `collector-at`, `collector-name`, `collector-ns`, `options`, `query`, `uri`
+  - mismatch with metadata: read in code but not declared: `query`; declared but not read by name: none
   - metadata `POST`: `uri` (xs:string*), `rs:collector-name` (xs:string?), `rs:collector-ns` (xs:string?), `rs:collector-at` (xs:string?), `options` (xs:string)
 - **Callers (0):** none in `src/main`
 - **Callees (3):**
@@ -1032,7 +1040,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `map:map` used as a type ×3
   - 1.0-ml `try {} catch ($e) {}` ×1
 - **Run-time dispatch sites:** `xdmp:apply` L73, `xdmp:function` L31, `xdmp:function` L34
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-match-option-names.xqy`
 
@@ -1041,6 +1049,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 18 total (15 code, 0 comment, 3 blank).
 - **Public functions (1):** `get#2` (L10)
 - **REST:** `resource` `sm-match-option-names`; methods implemented: GET.
+  - parameters read in code: none
   - metadata `GET`: no parameters declared
 - **Callers (0):** none in `src/main`
 - **Callees (2):**
@@ -1059,7 +1068,8 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Kind:** rest-resource, xquery. Namespace `http://marklogic.com/rest-api/resource/sm-match-options`. Area: REST resources and transforms. Wave: W2.
 - **Lines:** 58 total (51 code, 0 comment, 7 blank).
 - **Public functions (4):** `get#2` (L12), `put#3` (L27), `post#3` (L36), `delete#2` (L52)
-- **REST:** `resource` `sm-match-options`; methods implemented: DELETE, GET, POST, PUT.
+- **REST:** `resource` `sm-match-options`; methods implemented: GET, POST, PUT; declared but always answer 405 Method Not Allowed: DELETE.
+  - parameters read in code: `name`
   - metadata `GET`: `name` (xs:string)
   - metadata `POST`: `name` (xs:string)
 - **Callers (0):** none in `src/main`
@@ -1075,7 +1085,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `xquery version "1.0-ml"` dialect declaration ×1
   - JSON node constructors/tests (`object-node`, `array-node`, `number-node`, `boolean-node`, `null-node`) ×1
   - `map:map` used as a type ×8
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-match.xqy`
 
@@ -1083,7 +1093,9 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Kind:** rest-resource, xquery. Namespace `http://marklogic.com/rest-api/resource/sm-match`. Area: REST resources and transforms. Wave: W4.
 - **Lines:** 102 total (94 code, 0 comment, 8 blank).
 - **Public functions (4):** `get#2` (L14), `put#3` (L22), `post#3` (L31), `delete#2` (L96)
-- **REST:** `resource` `sm-match`; methods implemented: DELETE, GET, POST, PUT.
+- **REST:** `resource` `sm-match`; methods implemented: GET, POST, PUT; declared but always answer 405 Method Not Allowed: DELETE.
+  - parameters read in code: `includeMatches`, `options`, `pageLength`, `start`, `uri`
+  - mismatch with metadata: read in code but not declared: `includeMatches`; declared but not read by name: none
   - metadata `GET`: `uri` (xs:string), `options` (xs:string?), `start` (xs:integer?), `pageLength` (xs:integer?)
   - metadata `POST`: `uri` (xs:string?), `options` (xs:string?), `start` (xs:integer?), `pageLength` (xs:integer?)
 - **Callers (0):** none in `src/main`
@@ -1111,6 +1123,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 18 total (15 code, 0 comment, 3 blank).
 - **Public functions (1):** `get#2` (L10)
 - **REST:** `resource` `sm-merge-option-names`; methods implemented: GET.
+  - parameters read in code: none
   - metadata `GET`: no parameters declared
 - **Callers (0):** none in `src/main`
 - **Callees (2):**
@@ -1129,7 +1142,8 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Kind:** rest-resource, xquery. Namespace `http://marklogic.com/rest-api/resource/sm-merge-options`. Area: REST resources and transforms. Wave: W2.
 - **Lines:** 62 total (55 code, 0 comment, 7 blank).
 - **Public functions (4):** `get#2` (L12), `put#3` (L28), `post#3` (L38), `delete#2` (L55)
-- **REST:** `resource` `sm-merge-options`; methods implemented: DELETE, GET, POST, PUT.
+- **REST:** `resource` `sm-merge-options`; methods implemented: GET, POST, PUT; declared but always answer 405 Method Not Allowed: DELETE.
+  - parameters read in code: `name`
   - metadata `GET`: `name` (xs:string)
   - metadata `POST`: `name` (xs:string)
 - **Callers (0):** none in `src/main`
@@ -1145,7 +1159,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `xquery version "1.0-ml"` dialect declaration ×1
   - JSON node constructors/tests (`object-node`, `array-node`, `number-node`, `boolean-node`, `null-node`) ×1
   - `map:map` used as a type ×8
-- **Tests:** none: no suite imports it, calls it over REST, names it, or reaches it through the static call graph.
+- **Tests (REST error path only):** `end-to-end` (calls it over REST without parameters to check the error message)
 
 ### `services/sm-merge.xqy`
 
@@ -1154,6 +1168,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 77 total (71 code, 0 comment, 6 blank).
 - **Public functions (3):** `put#3` (L12), `post#3` (L21), `delete#2` (L57)
 - **REST:** `resource` `sm-merge`; methods implemented: DELETE, POST, PUT.
+  - parameters read in code: `mergedUri`, `options`, `preview`, `retainAuditTrail`, `uri`
   - metadata `POST`: `uri` (xs:string+), `options` (xs:string?), `preview` (xs:boolean?)
   - metadata `DELETE`: `mergedUri` (xs:string), `retainAuditTrail` (xs:boolean?)
 - **Callers (0):** none in `src/main`
@@ -1169,7 +1184,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `xquery version "1.0-ml"` dialect declaration ×1
   - JSON node constructors/tests (`object-node`, `array-node`, `number-node`, `boolean-node`, `null-node`) ×3
   - `map:map` used as a type ×6
-- **Tests (direct):** `merging-xml` (calls it over REST)
+- **Tests (direct):** `end-to-end` (calls it over REST without parameters to check the error message); `merging-xml` (calls it over REST)
 
 ### `services/sm-notifications.xqy`
 
@@ -1178,6 +1193,8 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 136 total (93 code, 36 comment, 7 blank).
 - **Public functions (4):** `get#2` (L13), `post#3` (L61), `put#3` (L87), `delete#2` (L117)
 - **REST:** `resource` `sm-notifications`; methods implemented: DELETE, GET, POST, PUT.
+  - parameters read in code: `pageLength`, `start`, `uri`
+  - mismatch with metadata: read in code but not declared: `pageLength`; declared but not read by name: `page-size`
   - metadata `GET`: `start` (xs:int?), `page-size` (xs:int?)
   - metadata `PUT`: no parameters declared
   - metadata `DELETE`: `uri` (xs:string+)
@@ -1196,7 +1213,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `declare option xdmp:*` ×1
   - JSON node constructors/tests (`object-node`, `array-node`, `number-node`, `boolean-node`, `null-node`) ×2
   - `map:map` used as a type ×8
-- **Tests (direct):** `notifications` (calls it over REST)
+- **Tests (direct):** `end-to-end` (calls it over REST without parameters to check the error message); `notifications` (calls it over REST)
 
 ### `services/sm-thesauri.sjs`
 
@@ -1205,6 +1222,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 20 total (16 code, 1 comment, 3 blank).
 - **Public functions (1):** `get#0` (L2)
 - **REST:** `resource` `sm-thesauri`; methods implemented: GET.
+  - parameters read in code: none
   - metadata `GET`: no parameters declared
 - **Callers (0):** none in `src/main`
 - **Callees (0):** none in `src/main`
@@ -1222,6 +1240,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 34 total (15 code, 12 comment, 7 blank).
 - **Public functions (1):** `transform#3` (L25)
 - **REST:** `transform` `get-instance`; methods implemented: TRANSFORM.
+  - parameters read in code: none
   - no metadata file under `services/metadata/`.
 - **Callers (0):** none in `src/main`
 - **Callees (0):** none in `src/main`
@@ -1242,6 +1261,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
 - **Lines:** 21 total (18 code, 1 comment, 2 blank).
 - **Public functions (1):** `mdmResults#3` (L3)
 - **REST:** `transform` `mdmResults`; methods implemented: TRANSFORM.
+  - parameters read in code: none
   - no metadata file under `services/metadata/`.
 - **Callers (0):** none in `src/main`
 - **Callees (0):** none in `src/main`

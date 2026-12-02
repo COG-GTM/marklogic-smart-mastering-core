@@ -86,11 +86,13 @@ There are {{n_suites}} suites with {{n_test_files}} test files under `src/test/m
 
 {{block:coverage_table}}
 
-- Entry points with a suite that calls them over REST: {{n_entry_direct}} of {{n_entry_points}}. Without one: {{block:untested_entry_points}}.
+- Entry points with a suite that sends them a real request over REST: {{n_entry_direct}} of {{n_entry_points}}.
+- Entry points where the only REST test sends no parameters and checks the error message: {{n_entry_error_path}} ({{block:error_path_entry_points}}).
+- Entry points with no REST test at all: {{n_entry_untested}} ({{block:untested_entry_points}}).
 - Library modules that no suite reaches at all: {{block:no_coverage_modules}}.
 - Of {{n_library_public_names}} public function names in library modules, {{n_library_public_called}} are called directly by a test. The rest are reached, if at all, through other functions.
 
-The existing suites call XQuery functions inside MarkLogic, so they cannot run against a Java service as they are. Only the tests that go through REST carry over unchanged. The wave plan therefore starts by turning the suites into REST-level contract tests.
+The existing suites run inside MarkLogic and call XQuery functions, so none of them can run against a Java service as it is. Even the tests that send REST requests set up their data and options through XQuery, and one of them discovers the endpoints through MarkLogic's own resource listing. The wave plan therefore starts by rewriting the suites as REST-level contract tests that own their setup.
 
 ## Files in this folder
 

@@ -7,7 +7,7 @@
     "src/main/ml-modules/root/com.marklogic.smart-mastering/algorithms/test.sjs": "Sample JavaScript algorithm module with a setup function declared through the `$annotations` convention. No caller found in src/main; whether it is used outside tests could not be determined.",
     "src/main/ml-modules/root/com.marklogic.smart-mastering/algorithms/thesaurus.xqy": "Match algorithm that expands a property value with synonyms from a thesaurus document.",
     "src/main/ml-modules/root/com.marklogic.smart-mastering/algorithms/zip.xqy": "Match algorithm that lets 5-digit and 9-digit US ZIP codes match each other.",
-    "src/main/ml-modules/root/com.marklogic.smart-mastering/auditing/base.xqy": "Writes and reads the audit trail of merges and rollbacks: one PROV-XML document plus PROV-O triples per action.",
+    "src/main/ml-modules/root/com.marklogic.smart-mastering/auditing/base.xqy": "Writes and reads the audit trail of merges and rollbacks as PROV-XML documents. Also holds a function that turns a PROV-XML record into PROV-O triples; no caller for it was found in src/main or the test suites.",
     "src/main/ml-modules/root/com.marklogic.smart-mastering/auditing/history.xqy": "Builds document history and per-property history (which source supplied which merged value) from the audit trail.",
     "src/main/ml-modules/root/com.marklogic.smart-mastering/collector.xqy": "Default collector for match-and-merge: returns the URIs of all content documents that satisfy an optional filter query.",
     "src/main/ml-modules/root/com.marklogic.smart-mastering/constants.xqy": "Shared constants: collection names, actions, events, notification statuses, trace events, error names and the match-block predicate.",
