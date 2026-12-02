@@ -13,16 +13,24 @@ export TEST_PORT="${TEST_PORT:-8010}"
 export UNIT_TEST_VERSION=1.5.0
 export MAVEN_REPO="${MAVEN_REPO:-https://repo1.maven.org/maven2}"
 
-mlcurl() { curl -sS --anyauth -u "${ML_USER}:${ML_PASSWORD}" "$@"; }
+# The credentials go to curl through a config file descriptor, not its arguments,
+# so that they do not show up in the process list.
+curl_quote() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
+mlcurl() {
+  curl -sS --anyauth -K <(printf 'user = "%s"\n' "$(curl_quote "${ML_USER}:${ML_PASSWORD}")") "$@"
+}
+
+ML_SCRATCH="$(mktemp -d)"
+trap 'rm -rf "$ML_SCRATCH"' EXIT
 
 # manage_post <path> <json>; tolerates "already exists" so deploy is re-runnable
 manage_post() {
   local code
-  code=$(mlcurl -o /tmp/ml-manage.out -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$2" "${ML_MANAGE}$1")
+  code=$(mlcurl -o "$ML_SCRATCH/manage.out" -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d "$2" "${ML_MANAGE}$1")
   case "$code" in
     2*) ;;
-    400) grep -q -i -e 'already exists' -e 'DUPLICATE' -e 'in use' /tmp/ml-manage.out || { cat /tmp/ml-manage.out; return 1; } ;;
-    *) cat /tmp/ml-manage.out; return 1 ;;
+    400) grep -q -i -e 'already exists' -e 'DUPLICATE' -e 'in use' "$ML_SCRATCH/manage.out" || { cat "$ML_SCRATCH/manage.out"; return 1; } ;;
+    *) cat "$ML_SCRATCH/manage.out"; return 1 ;;
   esac
 }
 
