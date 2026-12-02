@@ -159,6 +159,13 @@ class ExtractorTest {
   }
 
   @Test
+  void veryDeepXmlIsRejectedInsteadOfExhaustingTheStack() {
+    int depth = 100_000;
+    Result r = run(xml("deep.xml", "<r>" + "<a>".repeat(depth) + "</a>".repeat(depth) + "</r>"));
+    assertThat(r.rejects()).extracting(Reject::reasonCode).containsExactly("PARSE_ERROR");
+  }
+
+  @Test
   void reservedFieldNamesAreRefused() {
     Decisions d = new Decisions("c", List.of(entity(column("doc_id", Decisions.TEXT, false, "id"))));
     org.assertj.core.api.Assertions.assertThatThrownBy(d::validate).hasMessageContaining("doc_id");

@@ -103,8 +103,10 @@ public final class DocParser {
       });
       Element rootEl = b.parse(new ByteArrayInputStream(bytes)).getDocumentElement();
       DocNode root = new DocNode("", DocNode.Kind.OBJECT, null, null);
-      root.children.add(fromXml(rootEl));
+      root.children.add(fromXml(rootEl, 1));
       return root;
+    } catch (DocParseException e) {
+      throw e;
     } catch (SAXParseException e) {
       throw new DocParseException("XML: line " + e.getLineNumber() + ": " + firstLine(e.getMessage()));
     } catch (Exception e) {
@@ -112,7 +114,13 @@ public final class DocParser {
     }
   }
 
-  private static DocNode fromXml(Element el) {
+  /** Deeper nesting is refused so that one document cannot exhaust the stack of the whole run. */
+  static final int MAX_XML_DEPTH = 500;
+
+  private static DocNode fromXml(Element el, int depth) throws DocParseException {
+    if (depth > MAX_XML_DEPTH) {
+      throw new DocParseException("XML: elements nested deeper than " + MAX_XML_DEPTH);
+    }
     String name = el.getLocalName();
     String ns = el.getNamespaceURI() == null ? "" : el.getNamespaceURI();
     boolean hasChildElements = false;
@@ -151,7 +159,7 @@ public final class DocParser {
     }
     for (Node c = el.getFirstChild(); c != null; c = c.getNextSibling()) {
       if (c.getNodeType() == Node.ELEMENT_NODE) {
-        node.children.add(fromXml((Element) c));
+        node.children.add(fromXml((Element) c, depth + 1));
       }
     }
     if (!hasChildElements && hasText) {
