@@ -112,25 +112,13 @@ public class Matcher {
     Map<QueryMap, List<Query>> cachedQueries = new IdentityHashMap<>();
 
     Set<Query> combinationQueries = new LinkedHashSet<>();
-    long terms = 0;
-    long chars = 0;
+    long[] budget = new long[2];
     for (List<QueryMap> combination : compiled.minimumThresholdCombinations()) {
       List<Query> queries = new ArrayList<>();
       for (QueryMap qm : combination) queries.addAll(queryMapToQuery(qm, valuesByName, cachedQueries, compiled));
       if (queries.isEmpty()) continue;
       if (!combinationQueries.add(queries.size() > 1 ? new Query.And(queries) : queries.get(0))) continue;
-      for (Query q : queries) {
-        for (Query leaf : Query.leaves(q)) {
-          List<String> texts = leaf instanceof Query.Value v ? v.texts() : ((Query.Range) leaf).values();
-          int copies = leaf instanceof Query.Range r ? r.references().size() : 1;
-          terms += (long) texts.size() * copies;
-          for (String text : texts) chars += (long) text.length() * copies;
-        }
-      }
-      if (terms > MAX_MATCH_QUERY_TERMS || chars > MAX_MATCH_QUERY_CHARS) {
-        throw new IllegalArgumentException("The match query for this document and these options has more than "
-            + MAX_MATCH_QUERY_TERMS + " values or " + MAX_MATCH_QUERY_CHARS + " characters of values");
-      }
+      spend(queries, budget);
     }
 
     List<String> excludedUris = new ArrayList<>();
@@ -150,9 +138,26 @@ public class Matcher {
     List<MatchResults.Result> results = List.of();
     if (estimate > 0) {
       List<Query> boostQueries = buildBoostQuery(document, valuesByName, compiled, cachedQueries);
+      spend(boostQueries, new long[2]);
       results = search(matchQuery, boostQueries, minimumThreshold, start, pageLength, compiled, includeMatches);
     }
     return new MatchResults(estimate, pageLength, start, matchQuery, results);
+  }
+
+  /** Adds the values of the queries to budget {values, characters}; rejects a query that grows past the limits. */
+  private static void spend(List<Query> queries, long[] budget) {
+    for (Query q : queries) {
+      for (Query leaf : Query.leaves(q)) {
+        List<String> texts = leaf instanceof Query.Value v ? v.texts() : ((Query.Range) leaf).values();
+        int copies = leaf instanceof Query.Range r ? r.references().size() : 1;
+        budget[0] += (long) texts.size() * copies;
+        for (String text : texts) budget[1] += (long) text.length() * copies;
+      }
+      if (budget[0] > MAX_MATCH_QUERY_TERMS || budget[1] > MAX_MATCH_QUERY_CHARS) {
+        throw new IllegalArgumentException("The match query for this document and these options has more than "
+            + MAX_MATCH_QUERY_TERMS + " values or " + MAX_MATCH_QUERY_CHARS + " characters of values");
+      }
+    }
   }
 
   /** match-impl:compile-match-options */
