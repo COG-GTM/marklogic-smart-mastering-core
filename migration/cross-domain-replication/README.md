@@ -56,17 +56,18 @@ Also:
 | MarkLogic | Java on PostgreSQL |
 |---|---|
 | CPF trigger queues a changed document for Flexible Replication | `RecordService` inserts an `outbox` row in the same transaction as the change |
-| Scheduled push task (`push-local-forests`) | `RelayScheduler` calling `OutboxRelay.runOnce()`; several instances can run (`FOR UPDATE SKIP LOCKED`) |
+| Push task (`push-local-forests`), normally a scheduled task | `RelayScheduler` calling `OutboxRelay.runOnce()`; several instances can run (`FOR UPDATE SKIP LOCKED`) |
 | Filter module decides per document and per attempt | `ReleaseRules.decide`, called by the relay per attempt on the current row |
 | Filter removes `internal-notes` from the document | `TargetGateway.upsert` has no parameter for it and the domain B table has no column for it |
 | Filter turns an update into a delete to recall a copy | Relay calls `TargetGateway.delete` |
-| Audit documents written in their own transaction | `release_audit` rows, committed even when the delivery fails |
+| Audit documents written in their own transaction | `release_audit` rows, written on their own connection and committed before the delivery is attempted |
 | Retry state in document properties (`tries`, `next-try`, `last-error`) | `attempts`, `next_attempt_at`, `last_error` on the outbox row |
 | Apply endpoint in domain B (stock Flexible Replication apply) | `applied_change` receipt per outbox sequence number: a redelivery is a no-op, an older change cannot overwrite a newer copy |
 
 There is no transaction across the two databases on either platform. The relay commits in
 domain B first and in domain A second; a crash in between causes a redelivery, which the
-receipt table absorbs.
+receipt table absorbs. The `RELEASED` audit row is already committed by then, so if the record
+has stopped qualifying in the meantime the next pass recalls the copy.
 
 ## Scenarios
 
@@ -82,8 +83,13 @@ receipt table absorbs.
 | 08 | Raised above the ceiling while its delivery is being retried: the releasable version never arrives, and the recall is retried until it does |
 | 09 | Deleted while the link is down: the delete is retried until the copy is gone |
 
+The MarkLogic suite adds `10-release-rules.xqy`, which calls the rules and the redaction
+directly: any hold value other than `false` withholds, and internal notes are removed at any
+depth and from attributes.
+
 The Java suite adds `RelayTest`: backoff delays (50, 100, 200, 400 ms in the test
-configuration), redelivery and out-of-order delivery, six relay instances at once, a target
+configuration), redelivery and out-of-order delivery (including a change older than a recall),
+a relay interrupted between the two commits, six relay instances at once, a target
 with no policy, and a randomised run with four writers, two relays and the link going up and
 down, after which domain B must hold exactly the releasable records and nothing that was on
 hold may ever have been written there.
@@ -118,8 +124,8 @@ Both sides were run on the same scenario files:
 
 | Side | Runtime | Result |
 |---|---|---|
-| MarkLogic | MarkLogic 12.1 in Docker, real Flexible Replication push between two databases | 9 test modules, 0 failures |
-| Java | Two PostgreSQL 16 servers through Testcontainers | 15 tests, 0 failures |
+| MarkLogic | MarkLogic 12.1 in Docker, real Flexible Replication push between two databases | 10 test modules, 0 failures |
+| Java | Two PostgreSQL 16 servers through Testcontainers | 17 tests, 0 failures |
 
 ## Differences to know about
 
@@ -133,6 +139,12 @@ Both sides were run on the same scenario files:
   The audit trail records evaluations, not edits.
 
 ## Limits of the example
+
+- `deploy.sh` does not install the scheduled task that runs the Flexible Replication push
+  unattended. The tests call the push task themselves, so unattended retry on MarkLogic is not
+  covered here.
+- The scripts talk to MarkLogic over plain HTTP with the admin account. That is for a throwaway
+  container on the same machine only.
 
 - Both "domains" run on one machine. A real boundary usually has a guard or one-way transfer
   device between them and the relay would hand files or messages to it instead of opening a

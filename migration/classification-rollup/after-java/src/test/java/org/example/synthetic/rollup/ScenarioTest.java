@@ -40,7 +40,7 @@ class ScenarioTest extends PostgresTestBase {
         try (Stream<Path> list = Files.list(SCENARIOS)) {
             files = list.filter(p -> p.toString().endsWith(".json")).sorted().toList();
         }
-        assertThat(files).as("scenario files in %s", SCENARIOS.toAbsolutePath()).hasSize(10);
+        assertThat(files).as("scenario files in %s", SCENARIOS.toAbsolutePath()).hasSize(11);
         return files.stream().map(file -> DynamicTest.dynamicTest(
                 file.getFileName().toString().replace(".json", ""), () -> run(file)));
     }
