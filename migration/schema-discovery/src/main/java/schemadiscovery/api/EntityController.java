@@ -224,7 +224,8 @@ public class EntityController {
     body.put("size", FULL_TEXT_HIT_LIMIT).put("_source", false).put("track_total_hits", true);
     ObjectNode match = body.putObject("query").putObject("multi_match");
     match.put("query", q).put("operator", "and").put("type", "cross_fields");
-    ObjectNode hl = body.putObject("highlight").putObject("fields");
+    // source text is untrusted: OpenSearch HTML-escapes it, so the only markup in a fragment is <em>
+    ObjectNode hl = body.putObject("highlight").put("encoder", "html").putObject("fields");
     for (Decisions.Field f : textFields) {
       match.withArray("fields").add(f.name());
       hl.putObject(f.name());
