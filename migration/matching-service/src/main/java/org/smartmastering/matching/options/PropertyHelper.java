@@ -1,0 +1,65 @@
+package org.smartmastering.matching.options;
+
+import java.util.List;
+import org.smartmastering.matching.content.ContentDocument;
+import org.smartmastering.matching.content.Xml;
+import org.smartmastering.matching.query.IndexReference;
+import org.smartmastering.matching.query.Query;
+import org.w3c.dom.Element;
+
+/**
+ * Port of matcher-impl/helper-impl.xqy: resolves a property name from the match options to the node name it
+ * refers to and to the query that finds a set of values for it.
+ *
+ * Only properties declared in property-defs are resolved. The XQuery can also resolve a property through an
+ * Entity Services model (target-entity); that lookup is not migrated.
+ */
+public final class PropertyHelper {
+  private final Element options;
+  private final boolean json;
+
+  public PropertyHelper(Element options, boolean json) {
+    this.options = options;
+    this.json = json;
+  }
+
+  public Element options() {
+    return options;
+  }
+
+  public Element propertyDef(String propertyName) {
+    for (Element p : Xml.children(Xml.child(options, "property-defs"), "property")) {
+      if (propertyName.equals(p.getAttribute("name"))) return p;
+    }
+    return null;
+  }
+
+  /** helper-impl:property-name-to-qname, as a {namespace}localname string; null when the property is unknown. */
+  public String name(String propertyName) {
+    Element def = propertyDef(propertyName);
+    return def == null ? null : ContentDocument.clark(def.getAttribute("namespace"), def.getAttribute("localname"));
+  }
+
+  /** fn:exists(helper-impl:property-name-to-query(...)) */
+  public boolean hasQuery(String propertyName) {
+    return propertyDef(propertyName) != null;
+  }
+
+  public List<IndexReference> references(String propertyName) {
+    Element def = propertyDef(propertyName);
+    if (def == null) return List.of();
+    return OptionsCodec.referenceElements(def).stream().map(OptionsCodec::parseReference).toList();
+  }
+
+  /**
+   * helper-impl:property-name-to-query(...)($values, $weight): a range query when the property has an index
+   * reference, otherwise a case-insensitive value query. Null when the property is unknown.
+   */
+  public Query toQuery(String propertyName, List<String> values, double weight) {
+    Element def = propertyDef(propertyName);
+    if (def == null) return null;
+    List<IndexReference> references = references(propertyName);
+    if (!references.isEmpty()) return new Query.Range(references, List.copyOf(values), weight);
+    return new Query.Value(name(propertyName), json, List.copyOf(values), weight);
+  }
+}
