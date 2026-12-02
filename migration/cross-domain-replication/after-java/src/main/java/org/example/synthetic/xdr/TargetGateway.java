@@ -25,12 +25,15 @@ public class TargetGateway {
     public void upsert(long sourceSeq, String id, String title, String marking) {
         domainBTx.executeWithoutResult(status -> {
             if (receipt(sourceSeq, id, "UPSERT")) {
+                // The receipts outlive a deleted copy, so a change older than that delete is recognised too.
                 domainB.update("""
-                        INSERT INTO record (id, title, marking, source_seq) VALUES (?, ?, ?, ?)
+                        INSERT INTO record (id, title, marking, source_seq)
+                        SELECT ?, ?, ?, ?
+                         WHERE NOT EXISTS (SELECT 1 FROM applied_change WHERE record_id = ? AND source_seq > ?)
                         ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, marking = EXCLUDED.marking,
                             source_seq = EXCLUDED.source_seq
                         WHERE record.source_seq < EXCLUDED.source_seq
-                        """, id, title, marking, sourceSeq);
+                        """, id, title, marking, sourceSeq, id, sourceSeq);
             }
         });
     }

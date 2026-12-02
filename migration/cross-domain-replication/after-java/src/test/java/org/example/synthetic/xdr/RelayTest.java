@@ -16,9 +16,15 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** Edge cases that are specific to the outbox design, beyond the shared scenarios. */
 class RelayTest extends TwoDomainsTestBase {
+    @Autowired
+    @Qualifier("domainATx")
+    TransactionTemplate domainATx;
+
     @Autowired
     TargetGateway target;
 
@@ -81,6 +87,46 @@ class RelayTest extends TwoDomainsTestBase {
 
         target.delete(11, "R-2");
         assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        // nor may a change older than the recall bring the copy back
+        target.upsert(9, "R-2", "Synthetic record R-2 (older than the recall)", "LEVEL-1");
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        target.upsert(12, "R-2", "Synthetic record R-2 (released again)", "LEVEL-1");
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT source_seq FROM record WHERE id = 'R-2'", Long.class))
+                .isEqualTo(12L);
+    }
+
+    @Test
+    void copyLeftByAnInterruptedReleaseIsRecalled() throws Exception {
+        records.put("R-7", "Synthetic record R-7", "LEVEL-1", false, null);
+        // the relay stops after domain B committed and before domain A did
+        domainATx.executeWithoutResult(status -> {
+            assertThat(relay.runOnce()).isEqualTo(1);
+            status.setRollbackOnly();
+        });
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record WHERE id = 'R-7'", Integer.class))
+                .isEqualTo(1);
+        assertThat(domainA.queryForMap("SELECT status, attempts FROM outbox WHERE record_id = 'R-7'"))
+                .containsEntry("status", "PENDING").containsEntry("attempts", 0);
+
+        records.put("R-7", "Synthetic record R-7", "LEVEL-4", false, null);
+        drain();
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        assertThat(domainA.queryForList(
+                "SELECT outcome FROM release_audit WHERE record_id = 'R-7' ORDER BY id", String.class))
+                .containsExactly("RELEASED", "RECALLED");
+    }
+
+    @Test
+    void aRelayThatArrivesAfterAFailedAttemptWaitsForTheRetryTime() throws Exception {
+        LINK.down();
+        records.put("R-8", "Synthetic record R-8", "LEVEL-1", false, null);
+        assertThat(relay.runOnce()).isEqualTo(1);
+        // a second instance that had already picked R-8 as due reaches it only now
+        domainA.update("UPDATE outbox SET next_attempt_at = now() + interval '1 hour' WHERE record_id = 'R-8'");
+        domainATx.executeWithoutResult(status -> assertThat(relay.relay("R-8")).isFalse());
+        assertThat(domainA.queryForObject("SELECT attempts FROM outbox WHERE record_id = 'R-8'", Integer.class))
+                .isEqualTo(1);
+        LINK.up();
     }
 
     @Test

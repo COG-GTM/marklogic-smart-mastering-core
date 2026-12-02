@@ -19,7 +19,8 @@ import org.springframework.transaction.support.TransactionTemplate;
  * lock the record's pending rows (other relay instances skip them), read the record
  * as it is now, evaluate the release rules, write the audit row, deliver to
  * domain B, then mark the rows done. If delivery fails the rows stay pending with
- * a later next_attempt_at and the error; the audit row is still committed.
+ * a later next_attempt_at and the error. The audit row is committed on its own,
+ * before the delivery is attempted.
  *
  * <p>The rules are evaluated at delivery time against the current record, never
  * against a copy captured when the change was queued, so a record that was raised
@@ -30,6 +31,7 @@ public class OutboxRelay {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelay.class);
 
     private final JdbcTemplate domainA;
+    private final JdbcTemplate auditLog;
     private final TransactionTemplate domainATx;
     private final TargetGateway target;
     private final String targetName;
@@ -37,11 +39,12 @@ public class OutboxRelay {
     private final long retryMinMs;
     private final long retryMaxMs;
 
-    public OutboxRelay(@Qualifier("domainA") JdbcTemplate domainA,
+    public OutboxRelay(@Qualifier("domainA") JdbcTemplate domainA, @Qualifier("domainAAudit") JdbcTemplate auditLog,
             @Qualifier("domainATx") TransactionTemplate domainATx, TargetGateway target,
             @Value("${xdr.relay.target}") String targetName, @Value("${xdr.relay.batch-size}") int batchSize,
             @Value("${xdr.relay.retry-min-ms}") long retryMinMs, @Value("${xdr.relay.retry-max-ms}") long retryMaxMs) {
         this.domainA = domainA;
+        this.auditLog = auditLog;
         this.domainATx = domainATx;
         this.target = target;
         this.targetName = targetName;
@@ -66,14 +69,14 @@ public class OutboxRelay {
         return handled;
     }
 
-    private boolean relay(String recordId) {
+    boolean relay(String recordId) {
         // All pending changes of one record are handled together: only its current state matters.
         List<long[]> rows = domainA.query("""
-                SELECT seq, attempts FROM outbox
+                SELECT seq, attempts, CASE WHEN next_attempt_at <= clock_timestamp() THEN 1 ELSE 0 END FROM outbox
                  WHERE record_id = ? AND status = 'PENDING' ORDER BY seq FOR UPDATE SKIP LOCKED
-                """, (rs, n) -> new long[] {rs.getLong(1), rs.getLong(2)}, recordId);
-        if (rows.isEmpty()) {
-            return false; // another relay instance has it
+                """, (rs, n) -> new long[] {rs.getLong(1), rs.getLong(2), rs.getLong(3)}, recordId);
+        if (rows.stream().noneMatch(r -> r[2] == 1)) {
+            return false; // another relay instance has it, or has just tried it and scheduled the retry
         }
         long seq = rows.get(rows.size() - 1)[0];
         long attempts = rows.stream().mapToLong(r -> r[1]).max().orElse(0) + 1;
@@ -105,7 +108,7 @@ public class OutboxRelay {
                 delivery = () -> target.upsert(seq, record.id(), record.title(), record.marking());
             } else if (onTarget) {
                 audit(recordId, "RECALLED", decision.rule(), record.marking(), seq);
-                    delivery = () -> target.delete(seq, recordId);
+                delivery = () -> target.delete(seq, recordId);
             } else {
                 audit(recordId, "WITHHELD", decision.rule(), record.marking(), seq);
                 return done(recordId, seq);
@@ -138,8 +141,13 @@ public class OutboxRelay {
         return true;
     }
 
+    /**
+     * Committed before the delivery is attempted. If the relay stops after domain B committed
+     * and before domain A did, the RELEASED entry is what tells the next pass that a copy may
+     * be on the other side and has to be recalled if the record no longer qualifies.
+     */
     private void audit(String recordId, String outcome, String rule, String marking, long seq) {
-        domainA.update("""
+        auditLog.update("""
                 INSERT INTO release_audit (record_id, target, outcome, rule, marking, outbox_seq)
                 VALUES (?, ?, ?, ?, ?, ?)
                 """, recordId, targetName, outcome, rule, marking, seq);
