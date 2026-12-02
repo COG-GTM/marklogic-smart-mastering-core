@@ -1,0 +1,17 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0021",
+    "status": "CLOSED",
+    "severity": 2,
+    "reportedDate": "04/03/2024",
+    "closedDate": "2024-03-06",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": { "given": "Jordan", "family": "Demo" },
+    "tags": ["electrical", "recurring"],
+    "estimatedCost": "1,221.00",
+    "narrative": "During the morning round the operator noticed that boiler 1 was vibrating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 31 minutes.", "Supervisor asked for a second inspection before restart."],
+    "details": { "asset": { "type": "boiler" }, "readings": [{ "t": "08:00", "psi": 30.5 }, { "t": "09:00", "psi": "n/a" }] }
+  }
+}

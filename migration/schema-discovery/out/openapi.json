@@ -1,0 +1,582 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "description": "Read access to documents extracted from a schemaless document store. Each entity publishes its JSON Schema at /api/entities/{entity}/schema and its data dictionary at /api/entities/{entity}/dictionary; read those to learn the fields, their source paths, presence rates and known ambiguities. Typed fields are PostgreSQL columns, variable parts are under 'variable', free text is under 'fulltext' and searchable with 'q'.",
+        "title": "Schema discovery consumer API",
+        "version": "0.1.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:58080",
+            "description": "Generated server url"
+        }
+    ],
+    "paths": {
+        "/api/documents/{docId}/original": {
+            "get": {
+                "operationId": "original",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "docId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "byte"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "The source document exactly as it was read, byte for byte, loaded or rejected",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities": {
+            "get": {
+                "operationId": "entities",
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/EntitySummary"
+                                    }
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "List the entities and where to find their contract",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities/{entity}/dictionary": {
+            "get": {
+                "operationId": "dictionary",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "entity",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DictionaryResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Generated data dictionary: field, type, source path, presence rate, structured/unstructured, known ambiguity, plus how many loaded documents were rejected per field",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities/{entity}/dictionary.md": {
+            "get": {
+                "operationId": "dictionaryMarkdown",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "entity",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "text/markdown;charset=UTF-8": {
+                                "schema": {
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "The data dictionary as a Markdown table",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities/{entity}/records": {
+            "get": {
+                "description": "Filters run in PostgreSQL on the typed columns; 'q' runs in OpenSearch on the unstructured text fields. When both are given a record must satisfy both, and results are ordered by full-text relevance. Without 'q' results are ordered by doc_uri.",
+                "operationId": "records",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "entity",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "full-text query over the entity's unstructured fields; all terms must match",
+                        "in": "query",
+                        "name": "q",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "description": "structured filter on a typed column, repeatable: column:value, column>=value or column<=value, e.g. status:open or reported_date>=2024-03-01",
+                        "in": "query",
+                        "name": "filter",
+                        "required": false,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 20
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int32",
+                            "default": 0
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SearchResponse"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Search records: structured filters on typed columns combined with a full-text query",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities/{entity}/records/{docId}": {
+            "get": {
+                "operationId": "record",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "entity",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "docId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "One record by document id",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/entities/{entity}/schema": {
+            "get": {
+                "operationId": "schema",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "entity",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/schema+json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/JsonNode"
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Generated JSON Schema (2020-12) of one record of this entity",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        },
+        "/api/rejects": {
+            "get": {
+                "operationId": "rejects",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "entity",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "reason",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "*/*": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/RejectRow"
+                                    }
+                                }
+                            }
+                        },
+                        "description": "OK"
+                    }
+                },
+                "summary": "Documents that did not fit the decisions, with the reason for each",
+                "tags": [
+                    "entity-controller"
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Dictionary": {
+                "type": "object",
+                "properties": {
+                    "corpus": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "documents": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "entity": {
+                        "type": "string"
+                    },
+                    "recordsProfiled": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "rows": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Row"
+                        }
+                    },
+                    "synthetic": {
+                        "type": "boolean"
+                    },
+                    "table": {
+                        "type": "string"
+                    }
+                }
+            },
+            "DictionaryResponse": {
+                "type": "object",
+                "properties": {
+                    "dictionary": {
+                        "$ref": "#/components/schemas/Dictionary"
+                    },
+                    "load": {
+                        "$ref": "#/components/schemas/LoadStatus"
+                    }
+                }
+            },
+            "EntitySummary": {
+                "type": "object",
+                "properties": {
+                    "corpus": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "dictionary": {
+                        "type": "string"
+                    },
+                    "entity": {
+                        "type": "string"
+                    },
+                    "records": {
+                        "type": "string"
+                    },
+                    "schema": {
+                        "type": "string"
+                    },
+                    "synthetic": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Hit": {
+                "type": "object",
+                "properties": {
+                    "highlights": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    },
+                    "record": {
+                        "type": "object",
+                        "additionalProperties": {}
+                    },
+                    "score": {
+                        "type": "number",
+                        "format": "double"
+                    }
+                }
+            },
+            "JsonNode": {},
+            "LoadStatus": {
+                "type": "object",
+                "properties": {
+                    "documents": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "loaded": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "rejected": {
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    "rejectsByField": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                }
+            },
+            "Note": {
+                "type": "object",
+                "properties": {
+                    "code": {
+                        "type": "string"
+                    },
+                    "detail": {
+                        "type": "string"
+                    },
+                    "severity": {
+                        "type": "string"
+                    },
+                    "sourcePath": {
+                        "type": "string"
+                    }
+                }
+            },
+            "RejectRow": {
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "type": "string"
+                    },
+                    "docId": {
+                        "type": "string"
+                    },
+                    "docUri": {
+                        "type": "string"
+                    },
+                    "entity": {
+                        "type": "string"
+                    },
+                    "field": {
+                        "type": "string"
+                    },
+                    "offendingValue": {
+                        "type": "string"
+                    },
+                    "reasonCode": {
+                        "type": "string"
+                    },
+                    "sourcePath": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Row": {
+                "type": "object",
+                "properties": {
+                    "ambiguities": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Note"
+                        }
+                    },
+                    "classification": {
+                        "type": "string"
+                    },
+                    "decision": {
+                        "type": "string"
+                    },
+                    "field": {
+                        "type": "string"
+                    },
+                    "jsonTypes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "presenceRate": {
+                        "type": "number",
+                        "format": "double"
+                    },
+                    "records": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "recordsPresent": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "required": {
+                        "type": "boolean"
+                    },
+                    "sourcePaths": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "storage": {
+                        "type": "string"
+                    },
+                    "trust": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string"
+                    }
+                }
+            },
+            "SearchResponse": {
+                "type": "object",
+                "properties": {
+                    "entity": {
+                        "type": "string"
+                    },
+                    "filters": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "fullTextHitsCapped": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/Hit"
+                        }
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "offset": {
+                        "type": "integer",
+                        "format": "int32"
+                    },
+                    "q": {
+                        "type": "string"
+                    },
+                    "total": {
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                }
+            }
+        }
+    }
+}

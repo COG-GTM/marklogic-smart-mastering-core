@@ -1,0 +1,171 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "urn:schema-discovery:repo:person",
+  "title" : "person",
+  "description" : "Person records from the repository's own test fixtures and example data. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+  "type" : "object",
+  "additionalProperties" : false,
+  "required" : [ "doc_id", "doc_uri", "source_format", "record_root", "person_id", "surname", "given_name", "birth_date", "sex", "case_amount", "case_start_date", "identification_id", "state", "city", "postal_code", "revenue", "variable", "fulltext" ],
+  "properties" : {
+    "doc_id" : {
+      "type" : "string",
+      "description" : "stable identifier of the source document"
+    },
+    "doc_uri" : {
+      "type" : "string",
+      "description" : "path of the source document in the corpus"
+    },
+    "source_format" : {
+      "type" : "string",
+      "enum" : [ "XML", "JSON" ]
+    },
+    "record_root" : {
+      "type" : "string",
+      "description" : "path inside the source document where the record was found"
+    },
+    "person_id" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: All digits, but an identifier, not a quantity; kept as text.",
+      "x-source-paths" : [ "id" ],
+      "x-presence-rate" : 0.8983,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "surname" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: Single string wherever present.",
+      "x-source-paths" : [ "PersonName/PersonNameType/PersonSurName" ],
+      "x-presence-rate" : 0.9661,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "given_name" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: Single string wherever present.",
+      "x-source-paths" : [ "PersonName/PersonNameType/PersonGivenName" ],
+      "x-presence-rate" : 0.9661,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "birth_date" : {
+      "type" : [ "string", "null" ],
+      "format" : "date",
+      "description" : "column date, accepted date formats [yyyyMMdd]: Every value is 8 digits forming a valid date and the element name says date; read as yyyyMMdd. This is a decision, the documents do not declare it.",
+      "x-source-paths" : [ "PersonBirthDate" ],
+      "x-presence-rate" : 0.7966,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "DIGITS_OR_DATE", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "sex" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: One-letter code, present in under half of the records.",
+      "x-source-paths" : [ "PersonSex" ],
+      "x-presence-rate" : 0.4237,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "case_amount" : {
+      "type" : [ "number", "null" ],
+      "description" : "column decimal: JSON number, XML decimal text; both convert without loss.",
+      "x-source-paths" : [ "CaseAmount" ],
+      "x-presence-rate" : 0.7966,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "XML_VS_JSON", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "case_start_date" : {
+      "type" : [ "string", "null" ],
+      "format" : "date",
+      "description" : "column date, accepted date formats [yyyyMMdd]: Same reasoning as birth_date.",
+      "x-source-paths" : [ "CaseStartDate" ],
+      "x-presence-rate" : 0.7966,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "DIGITS_OR_DATE", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "identification_id" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: The profile found a value with a leading zero; an integer column would drop it. Text.",
+      "x-source-paths" : [ "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID" ],
+      "x-presence-rate" : 0.8983,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "TYPE_CONFLICT", "XML_VS_JSON", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "state" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: Two-letter code. The profile found records with more than one state; a record has one state column, so those are rejected rather than one value being picked.",
+      "x-source-paths" : [ "Address/AddressType/LocationState" ],
+      "x-presence-rate" : 0.9322,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "MULTI_VALUED", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "city" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: Single string.",
+      "x-source-paths" : [ "Address/AddressType/LocationCityName" ],
+      "x-presence-rate" : 0.8983,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "postal_code" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: The profile found a postal code with a leading zero; an integer column would drop it. Text.",
+      "x-source-paths" : [ "Address/AddressType/LocationPostalCode" ],
+      "x-presence-rate" : 0.8983,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "TYPE_CONFLICT", "XML_VS_JSON", "OPTIONAL", "NAMESPACE_VARIANT" ]
+    },
+    "revenue" : {
+      "type" : [ "number", "null" ],
+      "description" : "column decimal: Empty or null in 21 of 47 occurrences, otherwise a number; nullable decimal.",
+      "x-source-paths" : [ "Revenues/RevenuesType/Revenue" ],
+      "x-presence-rate" : 0.7966,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL", "NULLABLE", "NAMESPACE_VARIANT" ]
+    },
+    "variable" : {
+      "type" : "object",
+      "description" : "variable parts, stored as found; see the data dictionary for the observed variants",
+      "properties" : {
+        "sources" : {
+          "type" : [ "array", "object" ],
+          "description" : "jsonb: Provenance header outside the record. XML nests a source element, JSON does not; kept as found.",
+          "x-source-paths" : [ "/envelope/headers/sources" ],
+          "x-presence-rate" : 0.7288,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "OPTIONAL" ]
+        },
+        "various_things" : {
+          "type" : [ "array", "boolean", "integer", "string" ],
+          "description" : "jsonb: A fixture array that mixes strings, numbers and booleans; kept as found.",
+          "x-source-paths" : [ "ArrayOfVariousThings" ],
+          "x-presence-rate" : 0.0847,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "TYPE_CONFLICT", "MULTI_VALUED", "XML_VS_JSON", "ROOT_SPECIFIC", "OPTIONAL" ]
+        },
+        "_unmapped" : {
+          "type" : "object",
+          "description" : "everything under the record root that no decision covers, as found"
+        }
+      }
+    },
+    "fulltext" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "unstructured text, also indexed for full-text search",
+      "properties" : { }
+    }
+  }
+}

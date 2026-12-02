@@ -1,0 +1,12 @@
+{
+  "corpus": "synthetic",
+  "synthetic": true,
+  "description": "SYNTHETIC. Invented equipment-incident reports written by SyntheticCorpusGenerator with deliberate ambiguity: mixed date formats, numbers stored as text, names in three shapes, scalar-or-array fields, XML mixed content and free-text narrative. No real data.",
+  "collections": [
+    {
+      "name": "incident",
+      "include": ["documents/incident-*.{xml,json}"],
+      "recordRoots": ["/incident"]
+    }
+  ]
+}

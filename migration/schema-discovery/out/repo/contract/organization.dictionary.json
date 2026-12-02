@@ -1,0 +1,194 @@
+{
+  "corpus" : "repo",
+  "synthetic" : false,
+  "entity" : "organization",
+  "table" : "sd_organization",
+  "description" : "Organization records from examples/dhf-flow, delivered by two sources that name the same things differently. Reviewed decisions.",
+  "documents" : 40,
+  "recordsProfiled" : 40,
+  "rows" : [ {
+    "field" : "name",
+    "storage" : "PostgreSQL column sd_organization.name TEXT NOT NULL",
+    "type" : "text",
+    "jsonTypes" : [ "string" ],
+    "required" : true,
+    "sourcePaths" : [ "orgName", "companyName" ],
+    "recordsPresent" : 40,
+    "records" : 40,
+    "presenceRate" : 1.0,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "orgName",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "orgName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    }, {
+      "sourcePath" : "companyName",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "companyName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "column text: Source1 calls it orgName, Source2 companyName; each is present in exactly its own half of the records."
+  }, {
+    "field" : "org_type",
+    "storage" : "PostgreSQL column sd_organization.org_type TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "type", "intent" ],
+    "recordsPresent" : 40,
+    "records" : 40,
+    "presenceRate" : 1.0,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "type",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "type",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    }, {
+      "sourcePath" : "intent",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "intent",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "column text: Same idea under two names. The vocabularies differ (Nonprofit vs Not For Profit) and are not reconciled here."
+  }, {
+    "field" : "legal_form",
+    "storage" : "PostgreSQL column sd_organization.legal_form TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "form", "taxStructure" ],
+    "recordsPresent" : 40,
+    "records" : 40,
+    "presenceRate" : 1.0,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "form",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "form",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    }, {
+      "sourcePath" : "taxStructure",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "taxStructure",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "column text: Same idea under two names; vocabularies differ (C Corp vs subchapter-c corporation) and are kept as written."
+  }, {
+    "field" : "primary_phone",
+    "storage" : "PostgreSQL column sd_organization.primary_phone TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "primaryPhone" ],
+    "recordsPresent" : 20,
+    "records" : 40,
+    "presenceRate" : 0.5,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "primaryPhone",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "primaryPhone",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "column text: Only Source2 has it; one phone format observed."
+  }, {
+    "field" : "variable.offices",
+    "storage" : "PostgreSQL JSONB sd_organization.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "object" ],
+    "required" : false,
+    "sourcePaths" : [ "offices" ],
+    "recordsPresent" : 20,
+    "records" : 40,
+    "presenceRate" : 0.5,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "offices",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "offices",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "jsonb: Only Source1 has it: a list of offices, each with a name, a phone and a one-line address."
+  }, {
+    "field" : "fulltext.mission",
+    "storage" : "OpenSearch index sd_organization field mission (text, english analyzer); copy in PostgreSQL sd_organization.fulltext",
+    "type" : "array of text",
+    "jsonTypes" : [ "array" ],
+    "required" : false,
+    "sourcePaths" : [ "mission", "missionStatement" ],
+    "recordsPresent" : 40,
+    "records" : 40,
+    "presenceRate" : 1.0,
+    "classification" : "unstructured",
+    "trust" : "free-text",
+    "ambiguities" : [ {
+      "sourcePath" : "mission",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "mission",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    }, {
+      "sourcePath" : "missionStatement",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "missionStatement",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 20 of 40 records"
+    } ],
+    "decision" : "fulltext: Free text under two names."
+  } ]
+}

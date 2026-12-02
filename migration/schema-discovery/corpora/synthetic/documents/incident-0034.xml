@@ -1,0 +1,12 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0034" synthetic="true">
+  <status>in-progress</status>
+  <severity>5</severity>
+  <reportedDate>20240412</reportedDate>
+  <site>S-02</site>
+  <reporter>Morgan Sample</reporter>
+  <tag>mechanical</tag>
+  <narrative>During the morning round the operator noticed that generator 3 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+  <note>Spare part ordered, expected within 3 working days.</note>
+  <details><shift>day</shift><checklist><lockout>yes</lockout></checklist></details>
+</incident>

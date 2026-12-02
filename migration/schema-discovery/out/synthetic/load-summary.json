@@ -1,0 +1,19 @@
+{
+  "corpus" : "synthetic",
+  "entities" : [ {
+    "entity" : "incident",
+    "documents" : 52,
+    "loaded" : 39,
+    "rejectedDocuments" : 13,
+    "rejectRows" : 14,
+    "rejectsByReason" : {
+      "AMBIGUOUS_DATE" : 5,
+      "CARDINALITY" : 1,
+      "MISSING_REQUIRED" : 2,
+      "NO_RECORD_ROOT" : 1,
+      "PARSE_ERROR" : 2,
+      "TYPE_MISMATCH" : 3
+    },
+    "indexed" : 39
+  } ]
+}

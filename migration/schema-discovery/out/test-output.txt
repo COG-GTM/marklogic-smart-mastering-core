@@ -1,0 +1,61 @@
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< migration.example:schema-discovery >-----------------
+[INFO] Building schema-discovery 0.1.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:3.4.1:clean (default-clean) @ schema-discovery ---
+[INFO] Deleting /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ schema-discovery ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:compile (default-compile) @ schema-discovery ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 24 source files with javac [debug parameters release 21] to target/classes
+[INFO] /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/src/main/java/schemadiscovery/api/EntityController.java: Some input files use or override a deprecated API.
+[INFO] /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/src/main/java/schemadiscovery/api/EntityController.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ schema-discovery ---
+[INFO] skip non existing resourceDirectory /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:testCompile (default-testCompile) @ schema-discovery ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.6:test (default-test) @ schema-discovery ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
+[INFO] Running schemadiscovery.ExtractorTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in schemadiscovery.ExtractorTest
+[INFO] Running schemadiscovery.ProfilerTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.402 s -- in schemadiscovery.ProfilerTest
+[INFO] Running schemadiscovery.ApiTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.35 s -- in schemadiscovery.ApiTest
+[INFO] Running schemadiscovery.ExtractionLoadTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.450 s -- in schemadiscovery.ExtractionLoadTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ schema-discovery ---
+[INFO] Building jar: /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target/schema-discovery-0.1.0.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.5.16:repackage (repackage) @ schema-discovery ---
+[INFO] Replacing main artifact /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target/schema-discovery-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/ubuntu/repos/marklogic-smart-mastering-core/migration/schema-discovery/target/schema-discovery-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.064 s
+[INFO] Finished at: 2026-12-02T18:34:33Z
+[INFO] ------------------------------------------------------------------------

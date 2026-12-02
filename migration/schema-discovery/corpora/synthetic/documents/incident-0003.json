@@ -1,0 +1,16 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0003",
+    "status": "open",
+    "severity": "4",
+    "reportedDate": "10 Jan 2024",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": "Casey Example",
+    "tags": ["mechanical", "electrical"],
+    "estimatedCost": null,
+    "narrative": "See attached form.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 13 minutes.", "Supervisor asked for a second inspection before restart."],
+    "details": { "shift": "night", "checklist": { "lockout": true, "permit": "P-103" } }
+  }
+}

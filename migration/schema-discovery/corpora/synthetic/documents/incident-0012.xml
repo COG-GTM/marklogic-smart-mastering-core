@@ -1,0 +1,16 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0012" synthetic="true">
+  <status>closed</status>
+  <severity>low</severity>
+  <reportedDate>02/06/2024</reportedDate>
+  <closedDate>2024-02-08</closedDate>
+  <site code="S-01">North Plant</site>
+  <reporter><given>Riley</given><family>Placeholder</family></reporter>
+  <tag>electrical</tag>
+  <tag>recurring</tag>
+  <estimatedCost>USD 820</estimatedCost>
+  <narrative>During the morning round the operator noticed that <equipment>pump 4</equipment> was <symptom>vibrating</symptom>. The unit was isolated and a work request was raised for the next shift. <emphasis>No injuries</emphasis> were reported.</narrative>
+  <note author="Casey Placeholder">Follow-up: replaced the seal and tested under load for 22 minutes.</note>
+  <note>Supervisor asked for a second inspection before restart.</note>
+  <details><asset><type>pump</type><serial>SN-1012</serial></asset></details>
+</incident>

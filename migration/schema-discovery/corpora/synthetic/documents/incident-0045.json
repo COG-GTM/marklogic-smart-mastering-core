@@ -1,0 +1,17 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0045",
+    "status": "CLOSED",
+    "severity": 1,
+    "reportedDate": "15/05/2024",
+    "closedDate": "2024-05-17",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": { "given": "Avery", "family": "Demo" },
+    "tags": ["electrical", "recurring"],
+    "estimatedCost": 2025.5,
+    "narrative": "See attached form.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 55 minutes.", "Supervisor asked for a second inspection before restart."],
+    "details": { "asset": { "type": "boiler" }, "readings": [{ "t": "08:00", "psi": 33.5 }, { "t": "09:00", "psi": "n/a" }] }
+  }
+}

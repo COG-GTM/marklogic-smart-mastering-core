@@ -1,0 +1,11 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0044" synthetic="true">
+  <status>CLOSED</status>
+  <severity>5</severity>
+  <reportedDate>05/12/2024</reportedDate>
+  <closedDate>2024-05-14</closedDate>
+  <site code="S-03">Depot</site>
+  <reporter><given>Morgan</given><family>Testcase</family></reporter>
+  <narrative>During the morning round the operator noticed that <equipment>boiler 1</equipment> was <symptom>vibrating</symptom>. The unit was isolated and a work request was raised for the next shift. <emphasis>No injuries</emphasis> were reported.</narrative>
+  <details><asset><type>boiler</type><serial>SN-1044</serial></asset></details>
+</incident>

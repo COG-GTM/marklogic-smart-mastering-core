@@ -1,0 +1,10 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0038" synthetic="true">
+  <status>open</status>
+  <severity>4</severity>
+  <reportedDate>2024-04-24</reportedDate>
+  <site code="S-03">Depot</site>
+  <reporter><given>Casey</given><family>Placeholder</family></reporter>
+  <estimatedCost/>
+  <narrative>See attached form.</narrative>
+</incident>

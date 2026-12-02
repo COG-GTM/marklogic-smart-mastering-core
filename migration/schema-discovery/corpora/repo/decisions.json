@@ -1,0 +1,59 @@
+{
+  "corpus": "repo",
+  "entities": [
+    {
+      "entity": "person",
+      "collection": "person",
+      "description": "Person records from the repository's own test fixtures and example data. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+      "fields": [
+        { "name": "person_id", "paths": ["id"], "role": "column", "type": "text",
+          "rationale": "All digits, but an identifier, not a quantity; kept as text." },
+        { "name": "surname", "paths": ["PersonName/PersonNameType/PersonSurName"], "role": "column", "type": "text",
+          "rationale": "Single string wherever present." },
+        { "name": "given_name", "paths": ["PersonName/PersonNameType/PersonGivenName"], "role": "column", "type": "text",
+          "rationale": "Single string wherever present." },
+        { "name": "birth_date", "paths": ["PersonBirthDate"], "role": "column", "type": "date", "dateFormats": ["yyyyMMdd"],
+          "rationale": "Every value is 8 digits forming a valid date and the element name says date; read as yyyyMMdd. This is a decision, the documents do not declare it." },
+        { "name": "sex", "paths": ["PersonSex"], "role": "column", "type": "text",
+          "rationale": "One-letter code, present in under half of the records." },
+        { "name": "case_amount", "paths": ["CaseAmount"], "role": "column", "type": "decimal",
+          "rationale": "JSON number, XML decimal text; both convert without loss." },
+        { "name": "case_start_date", "paths": ["CaseStartDate"], "role": "column", "type": "date", "dateFormats": ["yyyyMMdd"],
+          "rationale": "Same reasoning as birth_date." },
+        { "name": "identification_id", "paths": ["PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID"], "role": "column", "type": "text",
+          "rationale": "The profile found a value with a leading zero; an integer column would drop it. Text." },
+        { "name": "state", "paths": ["Address/AddressType/LocationState"], "role": "column", "type": "text",
+          "rationale": "Two-letter code. The profile found records with more than one state; a record has one state column, so those are rejected rather than one value being picked." },
+        { "name": "city", "paths": ["Address/AddressType/LocationCityName"], "role": "column", "type": "text",
+          "rationale": "Single string." },
+        { "name": "postal_code", "paths": ["Address/AddressType/LocationPostalCode"], "role": "column", "type": "text",
+          "rationale": "The profile found a postal code with a leading zero; an integer column would drop it. Text." },
+        { "name": "revenue", "paths": ["Revenues/RevenuesType/Revenue"], "role": "column", "type": "decimal",
+          "rationale": "Empty or null in 21 of 47 occurrences, otherwise a number; nullable decimal." },
+        { "name": "sources", "paths": ["/envelope/headers/sources"], "role": "jsonb",
+          "rationale": "Provenance header outside the record. XML nests a source element, JSON does not; kept as found." },
+        { "name": "various_things", "paths": ["ArrayOfVariousThings"], "role": "jsonb",
+          "rationale": "A fixture array that mixes strings, numbers and booleans; kept as found." }
+      ]
+    },
+    {
+      "entity": "organization",
+      "collection": "organization",
+      "description": "Organization records from examples/dhf-flow, delivered by two sources that name the same things differently. Reviewed decisions.",
+      "fields": [
+        { "name": "name", "paths": ["orgName", "companyName"], "role": "column", "type": "text", "required": true,
+          "rationale": "Source1 calls it orgName, Source2 companyName; each is present in exactly its own half of the records." },
+        { "name": "org_type", "paths": ["type", "intent"], "role": "column", "type": "text",
+          "rationale": "Same idea under two names. The vocabularies differ (Nonprofit vs Not For Profit) and are not reconciled here." },
+        { "name": "legal_form", "paths": ["form", "taxStructure"], "role": "column", "type": "text",
+          "rationale": "Same idea under two names; vocabularies differ (C Corp vs subchapter-c corporation) and are kept as written." },
+        { "name": "primary_phone", "paths": ["primaryPhone"], "role": "column", "type": "text",
+          "rationale": "Only Source2 has it; one phone format observed." },
+        { "name": "offices", "paths": ["offices"], "role": "jsonb",
+          "rationale": "Only Source1 has it: a list of offices, each with a name, a phone and a one-line address." },
+        { "name": "mission", "paths": ["mission", "missionStatement"], "role": "fulltext",
+          "rationale": "Free text under two names." }
+      ]
+    }
+  ]
+}

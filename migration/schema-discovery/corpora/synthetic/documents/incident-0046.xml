@@ -1,0 +1,12 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0046" synthetic="true">
+  <status>in-progress</status>
+  <severity>2</severity>
+  <reportedDate>2024-05-18</reportedDate>
+  <site>S-02</site>
+  <reporter><given>Jordan</given><family>Demo</family></reporter>
+  <tag>recurring</tag>
+  <estimatedCost>1,246.00</estimatedCost>
+  <narrative>During the morning round the operator noticed that generator 3 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+  <note>Spare part ordered, expected within 3 working days.</note>
+</incident>

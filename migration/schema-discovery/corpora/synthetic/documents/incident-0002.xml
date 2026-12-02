@@ -1,0 +1,11 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0002" synthetic="true">
+  <status>open</status>
+  <severity>3</severity>
+  <reportedDate>20240107</reportedDate>
+  <site code="S-03">Depot</site>
+  <reporter>Riley Example</reporter>
+  <estimatedCost>USD 720</estimatedCost>
+  <narrative>During the morning round the operator noticed that valve 12 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+  <details><shift>day</shift><checklist><lockout>yes</lockout></checklist></details>
+</incident>

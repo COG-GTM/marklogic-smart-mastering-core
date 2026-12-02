@@ -1,0 +1,16 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0027",
+    "status": "open",
+    "severity": "3",
+    "reportedDate": "22 Mar 2024",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": "Riley Example",
+    "tags": ["mechanical", "electrical"],
+    "estimatedCost": "USD 970",
+    "narrative": "During the morning round the operator noticed that valve 12 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 37 minutes.", "Supervisor asked for a second inspection before restart."],
+    "details": { "shift": "night", "checklist": { "lockout": true, "permit": "P-127" } }
+  }
+}

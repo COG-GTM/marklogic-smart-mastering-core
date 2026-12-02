@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0031",
+    "status": "Open",
+    "severity": "2",
+    "site": "S-02",
+    "reporter": { "given": "Jordan", "family": "Sample" },
+    "tags": "recurring",
+    "estimatedCost": "1,231.00",
+    "narrative": "See attached form.",
+    "notes": "Spare part ordered, expected within 4 working days."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-9004",
+    "status": "open",
+    "severity": [2, 4],
+    "reportedDate": "2024-06-03",
+    "narrative": "Two inspectors rated the same event differently and both ratings were kept."
+  }
+}

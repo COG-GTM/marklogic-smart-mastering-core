@@ -1,0 +1,146 @@
+{
+  "corpus" : "synthetic",
+  "entities" : [ {
+    "entity" : "incident",
+    "collection" : "incident",
+    "description" : "DRAFT proposed by the profiler; review before use",
+    "fields" : [ {
+      "name" : "synthetic",
+      "paths" : [ "synthetic" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    }, {
+      "name" : "id",
+      "paths" : [ "id" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    }, {
+      "name" : "status",
+      "paths" : [ "status" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : true,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 49/49"
+    }, {
+      "name" : "severity",
+      "paths" : [ "severity" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT, SCALAR_VS_ARRAY, MULTI_VALUED, REPRESENTATION_CONFLICT]"
+    }, {
+      "name" : "reported_date",
+      "paths" : [ "reportedDate" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT, DATE_FORMAT_CONFLICT, DAY_MONTH_ORDER, XML_VS_JSON]"
+    }, {
+      "name" : "closed_date",
+      "paths" : [ "closedDate" ],
+      "role" : "column",
+      "type" : "date",
+      "required" : false,
+      "dateFormats" : [ "yyyy-MM-dd" ],
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 24/49"
+    }, {
+      "name" : "site",
+      "paths" : [ "site" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT]"
+    }, {
+      "name" : "reporter",
+      "paths" : [ "reporter" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT]"
+    }, {
+      "name" : "tags",
+      "paths" : [ "tags" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [SCALAR_VS_ARRAY, MULTI_VALUED, XML_VS_JSON]"
+    }, {
+      "name" : "estimated_cost",
+      "paths" : [ "estimatedCost" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT]"
+    }, {
+      "name" : "narrative",
+      "paths" : [ "narrative" ],
+      "role" : "fulltext",
+      "required" : false,
+      "rationale" : "proposed: profiled as unstructured ([text, string, mixed])"
+    }, {
+      "name" : "notes",
+      "paths" : [ "notes" ],
+      "role" : "fulltext",
+      "required" : false,
+      "rationale" : "proposed: profiled as unstructured ([text])"
+    }, {
+      "name" : "type",
+      "paths" : [ "details/asset/type" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 24/49"
+    }, {
+      "name" : "readings",
+      "paths" : [ "details/readings" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: repeating group, kept whole"
+    }, {
+      "name" : "id_2",
+      "paths" : [ "@id" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    }, {
+      "name" : "synthetic_2",
+      "paths" : [ "@synthetic" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    }, {
+      "name" : "shift",
+      "paths" : [ "details/shift" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 12/49"
+    }, {
+      "name" : "lockout",
+      "paths" : [ "details/checklist/lockout" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT, XML_VS_JSON]"
+    }, {
+      "name" : "permit",
+      "paths" : [ "details/checklist/permit" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    }, {
+      "name" : "tag",
+      "paths" : [ "tag" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [MULTI_VALUED, XML_VS_JSON]"
+    }, {
+      "name" : "note",
+      "paths" : [ "note" ],
+      "role" : "fulltext",
+      "required" : false,
+      "rationale" : "proposed: profiled as unstructured ([text, object])"
+    }, {
+      "name" : "serial",
+      "paths" : [ "details/asset/serial" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    } ]
+  } ]
+}

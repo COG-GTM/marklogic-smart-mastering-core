@@ -1,0 +1,12 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0023",
+    "status": "in-progress",
+    "severity": "4",
+    "site": { "code": "S-03", "name": "Depot" },
+    "reporter": { "given": "Casey", "family": "Demo" },
+    "estimatedCost": null,
+    "narrative": "During the morning round the operator noticed that generator 3 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported."
+  }
+}

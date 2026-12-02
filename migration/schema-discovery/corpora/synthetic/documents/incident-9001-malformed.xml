@@ -1,0 +1,5 @@
+<!-- SYNTHETIC -->
+<incident id="INC-9001" synthetic="true">
+  <status>open</status>
+  <narrative>The closing tag of this element is missing.
+</incident>

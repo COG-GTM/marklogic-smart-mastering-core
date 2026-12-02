@@ -1,0 +1,595 @@
+{
+  "corpus" : "synthetic",
+  "synthetic" : true,
+  "entity" : "incident",
+  "table" : "sd_incident",
+  "description" : "SYNTHETIC equipment-incident reports. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+  "documents" : 52,
+  "recordsProfiled" : 49,
+  "rows" : [ {
+    "field" : "incident_id",
+    "storage" : "PostgreSQL column sd_incident.incident_id TEXT NOT NULL",
+    "type" : "text",
+    "jsonTypes" : [ "string" ],
+    "required" : true,
+    "sourcePaths" : [ "id", "@id" ],
+    "recordsPresent" : 47,
+    "records" : 49,
+    "presenceRate" : 0.9592,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "id",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 24/25, XML 0/24)"
+    }, {
+      "sourcePath" : "id",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 24 of 49 records"
+    }, {
+      "sourcePath" : "@id",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/25, XML 23/24)"
+    }, {
+      "sourcePath" : "@id",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 23 of 49 records"
+    } ],
+    "decision" : "column text: JSON writes the identifier as the field id, XML as the attribute id; same meaning, so one column. A record without an identifier cannot be addressed and is rejected."
+  }, {
+    "field" : "status",
+    "storage" : "PostgreSQL column sd_incident.status TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "status" ],
+    "recordsPresent" : 49,
+    "records" : 49,
+    "presenceRate" : 1.0,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "status",
+      "code" : "CASE_VARIANTS",
+      "severity" : "INFO",
+      "detail" : "values that differ only by letter case or spacing: CLOSED / closed; Open / open"
+    } ],
+    "decision" : "column text: Kept exactly as written. The profile shows case variants (open / Open, closed / CLOSED); folding them would be a coercion, so consumers get the source value and the dictionary says so."
+  }, {
+    "field" : "severity",
+    "storage" : "PostgreSQL column sd_incident.severity BIGINT",
+    "type" : "integer",
+    "jsonTypes" : [ "integer", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "severity" ],
+    "recordsPresent" : 48,
+    "records" : 49,
+    "presenceRate" : 0.9796,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "severity",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed integer x47, string x2"
+    }, {
+      "sourcePath" : "severity",
+      "code" : "SCALAR_VS_ARRAY",
+      "severity" : "WARN",
+      "detail" : "JSON array in 1 documents, single value in 24"
+    }, {
+      "sourcePath" : "severity",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 1 of the 48 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "severity",
+      "code" : "REPRESENTATION_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "JSON writes integer natively 13 times and as a quoted string 12 times"
+    }, {
+      "sourcePath" : "severity",
+      "code" : "XML_VS_JSON",
+      "severity" : "INFO",
+      "detail" : "JSON declares [integer] natively; XML carries the same values as untyped text"
+    }, {
+      "sourcePath" : "severity",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 48 of 49 records"
+    } ],
+    "decision" : "column integer: 47 of 49 values are whole numbers, written natively or as digits in a string; both are accepted because the conversion is lossless. Words such as 'high' and lists of values are rejected, not mapped."
+  }, {
+    "field" : "reported_date",
+    "storage" : "PostgreSQL column sd_incident.reported_date DATE",
+    "type" : "date",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "reportedDate" ],
+    "recordsPresent" : 43,
+    "records" : 49,
+    "presenceRate" : 0.8776,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "reportedDate",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed date x42, string x1"
+    }, {
+      "sourcePath" : "reportedDate",
+      "code" : "DATE_FORMAT_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "date formats {yyyy-MM-dd=18, yyyyMMdd=6, d MMM yyyy=6, slash=12}"
+    }, {
+      "sourcePath" : "reportedDate",
+      "code" : "DAY_MONTH_ORDER",
+      "severity" : "WARN",
+      "detail" : "slash dates: 3 only valid month-first, 4 only valid day-first, 5 valid either way"
+    }, {
+      "sourcePath" : "reportedDate",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "JSON carries [date], XML carries [date, string]"
+    }, {
+      "sourcePath" : "reportedDate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 43 of 49 records"
+    } ],
+    "decision" : "column date, accepted date formats [yyyy-MM-dd, yyyyMMdd, d MMM yyyy, slash-unambiguous]: Four formats are in use. Slash dates appear in both month-first and day-first order, so a slash date is accepted only when one order is impossible; the rest are rejected as ambiguous."
+  }, {
+    "field" : "closed_date",
+    "storage" : "PostgreSQL column sd_incident.closed_date DATE",
+    "type" : "date",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "closedDate" ],
+    "recordsPresent" : 24,
+    "records" : 49,
+    "presenceRate" : 0.4898,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "closedDate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 24 of 49 records"
+    } ],
+    "decision" : "column date, accepted date formats [yyyy-MM-dd]: One format observed, optional."
+  }, {
+    "field" : "variable.site",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "object", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "site" ],
+    "recordsPresent" : 48,
+    "records" : 49,
+    "presenceRate" : 0.9796,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "site",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x16, object x32"
+    }, {
+      "sourcePath" : "site",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 48 of 49 records"
+    } ],
+    "decision" : "jsonb: Sometimes a bare code, sometimes code plus name, and XML puts the code in an attribute. Kept as found."
+  }, {
+    "field" : "variable.reporter",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "object", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "reporter" ],
+    "recordsPresent" : 48,
+    "records" : 49,
+    "presenceRate" : 0.9796,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "reporter",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x24, object x24"
+    }, {
+      "sourcePath" : "reporter",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 48 of 49 records"
+    } ],
+    "decision" : "jsonb: Names come as 'Given Family', 'Family, Given' or a given/family object. Splitting a free-form name is guesswork, so it is kept as found."
+  }, {
+    "field" : "variable.tags",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "tags", "tag" ],
+    "recordsPresent" : 32,
+    "records" : 49,
+    "presenceRate" : 0.6531,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "tags",
+      "code" : "SCALAR_VS_ARRAY",
+      "severity" : "WARN",
+      "detail" : "JSON array in 8 documents, single value in 8"
+    }, {
+      "sourcePath" : "tags",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 7 of the 16 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "tags",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)"
+    }, {
+      "sourcePath" : "tags",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 16 of 49 records"
+    }, {
+      "sourcePath" : "tag",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "tag",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)"
+    }, {
+      "sourcePath" : "tag",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 16 of 49 records"
+    } ],
+    "decision" : "jsonb: JSON has tags as a string or an array, XML has repeated tag elements. Kept as found."
+  }, {
+    "field" : "variable.estimated_cost",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "null", "number", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "estimatedCost" ],
+    "recordsPresent" : 39,
+    "records" : 49,
+    "presenceRate" : 0.7959,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "estimatedCost",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x20, decimal x9"
+    }, {
+      "sourcePath" : "estimatedCost",
+      "code" : "XML_VS_JSON",
+      "severity" : "INFO",
+      "detail" : "JSON declares [decimal] natively; XML carries the same values as untyped text"
+    }, {
+      "sourcePath" : "estimatedCost",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 39 of 49 records"
+    }, {
+      "sourcePath" : "estimatedCost",
+      "code" : "NULLABLE",
+      "severity" : "INFO",
+      "detail" : "JSON null 5 times, empty element or empty string 5 times"
+    } ],
+    "decision" : "jsonb: Numbers, '1,201.00' and 'USD 720' are mixed and no currency is declared for the plain numbers. Not safe to type; kept as found."
+  }, {
+    "field" : "fulltext.narrative",
+    "storage" : "OpenSearch index sd_incident field narrative (text, english analyzer); copy in PostgreSQL sd_incident.fulltext",
+    "type" : "array of text",
+    "jsonTypes" : [ "array" ],
+    "required" : false,
+    "sourcePaths" : [ "narrative" ],
+    "recordsPresent" : 48,
+    "records" : 49,
+    "presenceRate" : 0.9796,
+    "classification" : "unstructured",
+    "trust" : "free-text",
+    "ambiguities" : [ {
+      "sourcePath" : "narrative",
+      "code" : "MIXED_CONTENT",
+      "severity" : "WARN",
+      "detail" : "11 of 48 occurrences interleave text with child elements"
+    }, {
+      "sourcePath" : "narrative",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "JSON carries [text], XML carries [mixed, text]"
+    }, {
+      "sourcePath" : "narrative",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 48 of 49 records"
+    } ],
+    "decision" : "fulltext: Free text. XML narratives with inline markup are flattened to their text for search; the markup survives in the preserved original."
+  }, {
+    "field" : "fulltext.notes",
+    "storage" : "OpenSearch index sd_incident field notes (text, english analyzer); copy in PostgreSQL sd_incident.fulltext",
+    "type" : "array of text",
+    "jsonTypes" : [ "array" ],
+    "required" : false,
+    "sourcePaths" : [ "notes", "note" ],
+    "recordsPresent" : 32,
+    "records" : 49,
+    "presenceRate" : 0.6531,
+    "classification" : "unstructured",
+    "trust" : "free-text",
+    "ambiguities" : [ {
+      "sourcePath" : "notes",
+      "code" : "SCALAR_VS_ARRAY",
+      "severity" : "WARN",
+      "detail" : "JSON array in 8 documents, single value in 8"
+    }, {
+      "sourcePath" : "notes",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "notes",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)"
+    }, {
+      "sourcePath" : "notes",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 16 of 49 records"
+    }, {
+      "sourcePath" : "note",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed text x16, object x8"
+    }, {
+      "sourcePath" : "note",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "note",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)"
+    }, {
+      "sourcePath" : "note",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 16 of 49 records"
+    } ],
+    "decision" : "fulltext: Free text, zero to many per record; JSON calls it notes, XML repeats note elements, some with an author attribute."
+  }, {
+    "field" : "variable._unmapped.synthetic",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "boolean" ],
+    "required" : false,
+    "sourcePaths" : [ "synthetic" ],
+    "recordsPresent" : 25,
+    "records" : 49,
+    "presenceRate" : 0.5102,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "synthetic",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 25/25, XML 0/24)"
+    }, {
+      "sourcePath" : "synthetic",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 25 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/asset/type",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/asset/type" ],
+    "recordsPresent" : 24,
+    "records" : 49,
+    "presenceRate" : 0.4898,
+    "classification" : "structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/asset/type",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 24 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/readings/t",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/readings/t" ],
+    "recordsPresent" : 12,
+    "records" : 49,
+    "presenceRate" : 0.2449,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/readings/t",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 12/25, XML 0/24)"
+    }, {
+      "sourcePath" : "details/readings/t",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 12 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/readings/psi",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "number", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/readings/psi" ],
+    "recordsPresent" : 12,
+    "records" : 49,
+    "presenceRate" : 0.2449,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/readings/psi",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed decimal x12, string x12"
+    }, {
+      "sourcePath" : "details/readings/psi",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 12/25, XML 0/24)"
+    }, {
+      "sourcePath" : "details/readings/psi",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 12 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.@synthetic",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "@synthetic" ],
+    "recordsPresent" : 24,
+    "records" : 49,
+    "presenceRate" : 0.4898,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "@synthetic",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/25, XML 24/24)"
+    }, {
+      "sourcePath" : "@synthetic",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 24 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/shift",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/shift" ],
+    "recordsPresent" : 12,
+    "records" : 49,
+    "presenceRate" : 0.2449,
+    "classification" : "structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/shift",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 12 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/checklist/lockout",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "boolean", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/checklist/lockout" ],
+    "recordsPresent" : 12,
+    "records" : 49,
+    "presenceRate" : 0.2449,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/checklist/lockout",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x6, boolean x6"
+    }, {
+      "sourcePath" : "details/checklist/lockout",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "JSON carries [boolean], XML carries [string]"
+    }, {
+      "sourcePath" : "details/checklist/lockout",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 12 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/checklist/permit",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/checklist/permit" ],
+    "recordsPresent" : 6,
+    "records" : 49,
+    "presenceRate" : 0.1224,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/checklist/permit",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 6/25, XML 0/24)"
+    }, {
+      "sourcePath" : "details/checklist/permit",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 6 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.details/asset/serial",
+    "storage" : "PostgreSQL JSONB sd_incident.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "details/asset/serial" ],
+    "recordsPresent" : 12,
+    "records" : 49,
+    "presenceRate" : 0.2449,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "details/asset/serial",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/25, XML 12/24)"
+    }, {
+      "sourcePath" : "details/asset/serial",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 12 of 49 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  } ]
+}

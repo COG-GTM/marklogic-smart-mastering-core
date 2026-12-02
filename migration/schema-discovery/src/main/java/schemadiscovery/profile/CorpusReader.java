@@ -1,0 +1,61 @@
+package schemadiscovery.profile;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.PathMatcher;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Stream;
+import schemadiscovery.model.SourceFormat;
+
+public final class CorpusReader {
+
+  private CorpusReader() {}
+
+  public static CorpusConfig readConfig(Path configFile) {
+    try {
+      return new ObjectMapper().readValue(configFile.toFile(), CorpusConfig.class);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
+  public static Path baseDir(Path configFile, CorpusConfig config) {
+    Path dir = configFile.toAbsolutePath().getParent();
+    return (config.base() == null ? dir : dir.resolve(config.base())).normalize();
+  }
+
+  /** Documents of one collection, sorted by uri so every run sees them in the same order. */
+  public static List<SourceDoc> read(Path base, CorpusConfig.Collection collection) {
+    List<PathMatcher> include = matchers(collection.include());
+    List<PathMatcher> exclude = matchers(collection.exclude());
+    List<SourceDoc> docs = new ArrayList<>();
+    try (Stream<Path> files = Files.walk(base)) {
+      files.filter(Files::isRegularFile)
+          .map(base::relativize)
+          .filter(p -> include.stream().anyMatch(m -> m.matches(p)))
+          .filter(p -> exclude.stream().noneMatch(m -> m.matches(p)))
+          .map(p -> p.toString().replace('\\', '/'))
+          .sorted()
+          .forEach(uri -> {
+            try {
+              docs.add(new SourceDoc(uri, collection.name(), SourceFormat.ofFileName(uri),
+                  Files.readAllBytes(base.resolve(uri))));
+            } catch (IOException e) {
+              throw new UncheckedIOException(e);
+            }
+          });
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    }
+    return docs;
+  }
+
+  private static List<PathMatcher> matchers(List<String> globs) {
+    return globs.stream().map(g -> FileSystems.getDefault().getPathMatcher("glob:" + g)).toList();
+  }
+}

@@ -1,0 +1,14 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0040" synthetic="true">
+  <status>closed</status>
+  <severity>1</severity>
+  <reportedDate>2024-04-30</reportedDate>
+  <closedDate>2024-05-02</closedDate>
+  <site>S-02</site>
+  <reporter>Testcase, Avery</reporter>
+  <tag>safety</tag>
+  <estimatedCost>1900.5</estimatedCost>
+  <narrative>During the morning round the operator noticed that <equipment>conveyor B</equipment> was <symptom>leaking</symptom>. The unit was isolated and a work request was raised for the next shift. <emphasis>No injuries</emphasis> were reported.</narrative>
+  <note>Spare part ordered, expected within 1 working days.</note>
+  <details><asset><type>conveyor</type><serial>SN-1040</serial></asset></details>
+</incident>

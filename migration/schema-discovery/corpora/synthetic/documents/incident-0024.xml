@@ -1,0 +1,15 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0024" synthetic="true">
+  <status>closed</status>
+  <severity>5</severity>
+  <reportedDate>2024-03-13</reportedDate>
+  <closedDate>2024-03-15</closedDate>
+  <site code="S-01">North Plant</site>
+  <reporter>Demo, Morgan</reporter>
+  <tag>safety</tag>
+  <tag>mechanical</tag>
+  <narrative>See attached form.</narrative>
+  <note author="Example, Avery">Follow-up: replaced the seal and tested under load for 34 minutes.</note>
+  <note>Supervisor asked for a second inspection before restart.</note>
+  <details><asset><type>pump</type><serial>SN-1024</serial></asset></details>
+</incident>

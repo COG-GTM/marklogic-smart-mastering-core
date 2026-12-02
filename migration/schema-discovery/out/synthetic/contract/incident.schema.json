@@ -1,0 +1,151 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "urn:schema-discovery:synthetic:incident",
+  "title" : "incident",
+  "description" : "SYNTHETIC corpus. SYNTHETIC equipment-incident reports. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+  "type" : "object",
+  "additionalProperties" : false,
+  "required" : [ "doc_id", "doc_uri", "source_format", "record_root", "incident_id", "status", "severity", "reported_date", "closed_date", "variable", "fulltext" ],
+  "properties" : {
+    "doc_id" : {
+      "type" : "string",
+      "description" : "stable identifier of the source document"
+    },
+    "doc_uri" : {
+      "type" : "string",
+      "description" : "path of the source document in the corpus"
+    },
+    "source_format" : {
+      "type" : "string",
+      "enum" : [ "XML", "JSON" ]
+    },
+    "record_root" : {
+      "type" : "string",
+      "description" : "path inside the source document where the record was found"
+    },
+    "incident_id" : {
+      "type" : "string",
+      "description" : "column text: JSON writes the identifier as the field id, XML as the attribute id; same meaning, so one column. A record without an identifier cannot be addressed and is rejected.",
+      "x-source-paths" : [ "id", "@id" ],
+      "x-presence-rate" : 0.9592,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "XML_VS_JSON", "OPTIONAL" ]
+    },
+    "status" : {
+      "type" : [ "string", "null" ],
+      "description" : "column text: Kept exactly as written. The profile shows case variants (open / Open, closed / CLOSED); folding them would be a coercion, so consumers get the source value and the dictionary says so.",
+      "x-source-paths" : [ "status" ],
+      "x-presence-rate" : 1.0,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "CASE_VARIANTS" ]
+    },
+    "severity" : {
+      "type" : [ "integer", "null" ],
+      "description" : "column integer: 47 of 49 values are whole numbers, written natively or as digits in a string; both are accepted because the conversion is lossless. Words such as 'high' and lists of values are rejected, not mapped.",
+      "x-source-paths" : [ "severity" ],
+      "x-presence-rate" : 0.9796,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "TYPE_CONFLICT", "SCALAR_VS_ARRAY", "MULTI_VALUED", "REPRESENTATION_CONFLICT", "XML_VS_JSON", "OPTIONAL" ]
+    },
+    "reported_date" : {
+      "type" : [ "string", "null" ],
+      "format" : "date",
+      "description" : "column date, accepted date formats [yyyy-MM-dd, yyyyMMdd, d MMM yyyy, slash-unambiguous]: Four formats are in use. Slash dates appear in both month-first and day-first order, so a slash date is accepted only when one order is impossible; the rest are rejected as ambiguous.",
+      "x-source-paths" : [ "reportedDate" ],
+      "x-presence-rate" : 0.8776,
+      "x-classification" : "semi-structured",
+      "x-trust" : "typed-after-decision",
+      "x-known-ambiguities" : [ "TYPE_CONFLICT", "DATE_FORMAT_CONFLICT", "DAY_MONTH_ORDER", "XML_VS_JSON", "OPTIONAL" ]
+    },
+    "closed_date" : {
+      "type" : [ "string", "null" ],
+      "format" : "date",
+      "description" : "column date, accepted date formats [yyyy-MM-dd]: One format observed, optional.",
+      "x-source-paths" : [ "closedDate" ],
+      "x-presence-rate" : 0.4898,
+      "x-classification" : "structured",
+      "x-trust" : "typed-clean",
+      "x-known-ambiguities" : [ "OPTIONAL" ]
+    },
+    "variable" : {
+      "type" : "object",
+      "description" : "variable parts, stored as found; see the data dictionary for the observed variants",
+      "properties" : {
+        "site" : {
+          "type" : [ "object", "string" ],
+          "description" : "jsonb: Sometimes a bare code, sometimes code plus name, and XML puts the code in an attribute. Kept as found.",
+          "x-source-paths" : [ "site" ],
+          "x-presence-rate" : 0.9796,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "TYPE_CONFLICT", "OPTIONAL" ]
+        },
+        "reporter" : {
+          "type" : [ "object", "string" ],
+          "description" : "jsonb: Names come as 'Given Family', 'Family, Given' or a given/family object. Splitting a free-form name is guesswork, so it is kept as found.",
+          "x-source-paths" : [ "reporter" ],
+          "x-presence-rate" : 0.9796,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "TYPE_CONFLICT", "OPTIONAL" ]
+        },
+        "tags" : {
+          "type" : [ "array", "string" ],
+          "description" : "jsonb: JSON has tags as a string or an array, XML has repeated tag elements. Kept as found.",
+          "x-source-paths" : [ "tags", "tag" ],
+          "x-presence-rate" : 0.6531,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "SCALAR_VS_ARRAY", "MULTI_VALUED", "XML_VS_JSON", "OPTIONAL" ]
+        },
+        "estimated_cost" : {
+          "type" : [ "null", "number", "string" ],
+          "description" : "jsonb: Numbers, '1,201.00' and 'USD 720' are mixed and no currency is declared for the plain numbers. Not safe to type; kept as found.",
+          "x-source-paths" : [ "estimatedCost" ],
+          "x-presence-rate" : 0.7959,
+          "x-classification" : "semi-structured",
+          "x-trust" : "as-found",
+          "x-known-ambiguities" : [ "TYPE_CONFLICT", "XML_VS_JSON", "OPTIONAL", "NULLABLE" ]
+        },
+        "_unmapped" : {
+          "type" : "object",
+          "description" : "everything under the record root that no decision covers, as found"
+        }
+      }
+    },
+    "fulltext" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "description" : "unstructured text, also indexed for full-text search",
+      "properties" : {
+        "narrative" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          },
+          "description" : "fulltext: Free text. XML narratives with inline markup are flattened to their text for search; the markup survives in the preserved original.",
+          "x-source-paths" : [ "narrative" ],
+          "x-presence-rate" : 0.9796,
+          "x-classification" : "unstructured",
+          "x-trust" : "free-text",
+          "x-known-ambiguities" : [ "MIXED_CONTENT", "XML_VS_JSON", "OPTIONAL" ]
+        },
+        "notes" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          },
+          "description" : "fulltext: Free text, zero to many per record; JSON calls it notes, XML repeats note elements, some with an author attribute.",
+          "x-source-paths" : [ "notes", "note" ],
+          "x-presence-rate" : 0.6531,
+          "x-classification" : "unstructured",
+          "x-trust" : "free-text",
+          "x-known-ambiguities" : [ "SCALAR_VS_ARRAY", "MULTI_VALUED", "XML_VS_JSON", "OPTIONAL", "TYPE_CONFLICT" ]
+        }
+      }
+    }
+  }
+}

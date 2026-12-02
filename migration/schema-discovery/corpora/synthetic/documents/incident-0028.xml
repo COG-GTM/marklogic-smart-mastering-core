@@ -1,0 +1,14 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0028" synthetic="true">
+  <status>closed</status>
+  <severity>4</severity>
+  <reportedDate>03/25/2024</reportedDate>
+  <closedDate>2024-03-27</closedDate>
+  <site>S-02</site>
+  <reporter><given>Casey</given><family>Example</family></reporter>
+  <tag>electrical</tag>
+  <estimatedCost/>
+  <narrative>During the morning round the operator noticed that <equipment>conveyor B</equipment> was <symptom>vibrating</symptom>. The unit was isolated and a work request was raised for the next shift. <emphasis>No injuries</emphasis> were reported.</narrative>
+  <note>Spare part ordered, expected within 1 working days.</note>
+  <details><asset><type>conveyor</type><serial>SN-1028</serial></asset></details>
+</incident>

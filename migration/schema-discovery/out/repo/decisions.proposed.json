@@ -1,0 +1,182 @@
+{
+  "corpus" : "repo",
+  "entities" : [ {
+    "entity" : "person",
+    "collection" : "person",
+    "description" : "DRAFT proposed by the profiler; review before use",
+    "fields" : [ {
+      "name" : "person_sur_name",
+      "paths" : [ "PersonName/PersonNameType/PersonSurName" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 57/59"
+    }, {
+      "name" : "person_given_name",
+      "paths" : [ "PersonName/PersonNameType/PersonGivenName" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 57/59"
+    }, {
+      "name" : "address_type",
+      "paths" : [ "Address/AddressType" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: repeating group, kept whole"
+    }, {
+      "name" : "incident_category_code_date",
+      "paths" : [ "IncidentCategoryCodeDate" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [NEVER_VALUED]"
+    }, {
+      "name" : "id",
+      "paths" : [ "id" ],
+      "role" : "column",
+      "type" : "integer",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 53/59"
+    }, {
+      "name" : "person_birth_date",
+      "paths" : [ "PersonBirthDate" ],
+      "role" : "column",
+      "type" : "date",
+      "required" : false,
+      "dateFormats" : [ "yyyyMMdd" ],
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 47/59"
+    }, {
+      "name" : "person_sex",
+      "paths" : [ "PersonSex" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 25/59"
+    }, {
+      "name" : "case_amount",
+      "paths" : [ "CaseAmount" ],
+      "role" : "column",
+      "type" : "decimal",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 47/59"
+    }, {
+      "name" : "identification_id",
+      "paths" : [ "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT, XML_VS_JSON]"
+    }, {
+      "name" : "revenue",
+      "paths" : [ "Revenues/RevenuesType/Revenue" ],
+      "role" : "column",
+      "type" : "decimal",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 47/59"
+    }, {
+      "name" : "case_start_date",
+      "paths" : [ "CaseStartDate" ],
+      "role" : "column",
+      "type" : "date",
+      "required" : false,
+      "dateFormats" : [ "yyyyMMdd" ],
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 47/59"
+    }, {
+      "name" : "blank",
+      "paths" : [ "Blank" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON, NEVER_VALUED]"
+    }, {
+      "name" : "custom_thing",
+      "paths" : [ "CustomThing" ],
+      "role" : "column",
+      "type" : "integer",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 33/59"
+    }, {
+      "name" : "array_of_various_things",
+      "paths" : [ "ArrayOfVariousThings" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [TYPE_CONFLICT, MULTI_VALUED, XML_VS_JSON]"
+    }, {
+      "name" : "only_one",
+      "paths" : [ "OnlyOne" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: needs review, [XML_VS_JSON]"
+    } ]
+  }, {
+    "entity" : "organization",
+    "collection" : "organization",
+    "description" : "DRAFT proposed by the profiler; review before use",
+    "fields" : [ {
+      "name" : "org_name",
+      "paths" : [ "orgName" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "type",
+      "paths" : [ "type" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "form",
+      "paths" : [ "form" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "mission",
+      "paths" : [ "mission" ],
+      "role" : "fulltext",
+      "required" : false,
+      "rationale" : "proposed: profiled as unstructured ([text])"
+    }, {
+      "name" : "offices",
+      "paths" : [ "offices" ],
+      "role" : "jsonb",
+      "required" : false,
+      "rationale" : "proposed: repeating group, kept whole"
+    }, {
+      "name" : "company_name",
+      "paths" : [ "companyName" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "intent",
+      "paths" : [ "intent" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "tax_structure",
+      "paths" : [ "taxStructure" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    }, {
+      "name" : "mission_statement",
+      "paths" : [ "missionStatement" ],
+      "role" : "fulltext",
+      "required" : false,
+      "rationale" : "proposed: profiled as unstructured ([text])"
+    }, {
+      "name" : "primary_phone",
+      "paths" : [ "primaryPhone" ],
+      "role" : "column",
+      "type" : "text",
+      "required" : false,
+      "rationale" : "proposed: one type, no WARN ambiguity, present in 20/40"
+    } ]
+  } ]
+}

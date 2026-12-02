@@ -1,0 +1,13 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0010" synthetic="true">
+  <status>in-progress</status>
+  <severity>1</severity>
+  <reportedDate>20240131</reportedDate>
+  <site>S-02</site>
+  <reporter>Avery Placeholder</reporter>
+  <tag>mechanical</tag>
+  <estimatedCost>1150.5</estimatedCost>
+  <narrative>See attached form.</narrative>
+  <note>Spare part ordered, expected within 3 working days.</note>
+  <details><shift>day</shift><checklist><lockout>yes</lockout></checklist></details>
+</incident>

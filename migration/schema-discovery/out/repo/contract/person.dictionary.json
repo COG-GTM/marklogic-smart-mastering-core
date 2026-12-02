@@ -1,0 +1,1093 @@
+{
+  "corpus" : "repo",
+  "synthetic" : false,
+  "entity" : "person",
+  "table" : "sd_person",
+  "description" : "Person records from the repository's own test fixtures and example data. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+  "documents" : 82,
+  "recordsProfiled" : 59,
+  "rows" : [ {
+    "field" : "person_id",
+    "storage" : "PostgreSQL column sd_person.person_id TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "id" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "id",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "id",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: All digits, but an identifier, not a quantity; kept as text."
+  }, {
+    "field" : "surname",
+    "storage" : "PostgreSQL column sd_person.surname TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "PersonName/PersonNameType/PersonSurName" ],
+    "recordsPresent" : 57,
+    "records" : 59,
+    "presenceRate" : 0.9661,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "PersonName/PersonNameType/PersonSurName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 57 of 59 records"
+    }, {
+      "sourcePath" : "PersonName/PersonNameType/PersonSurName",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: Single string wherever present."
+  }, {
+    "field" : "given_name",
+    "storage" : "PostgreSQL column sd_person.given_name TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "PersonName/PersonNameType/PersonGivenName" ],
+    "recordsPresent" : 57,
+    "records" : 59,
+    "presenceRate" : 0.9661,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "PersonName/PersonNameType/PersonGivenName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 57 of 59 records"
+    }, {
+      "sourcePath" : "PersonName/PersonNameType/PersonGivenName",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: Single string wherever present."
+  }, {
+    "field" : "birth_date",
+    "storage" : "PostgreSQL column sd_person.birth_date DATE",
+    "type" : "date",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "PersonBirthDate" ],
+    "recordsPresent" : 47,
+    "records" : 59,
+    "presenceRate" : 0.7966,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "PersonBirthDate",
+      "code" : "DIGITS_OR_DATE",
+      "severity" : "INFO",
+      "detail" : "all 47 values are 8 digits that form a valid yyyyMMdd date; read as a date by inference only, nothing in the documents declares it"
+    }, {
+      "sourcePath" : "PersonBirthDate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 47 of 59 records"
+    }, {
+      "sourcePath" : "PersonBirthDate",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column date, accepted date formats [yyyyMMdd]: Every value is 8 digits forming a valid date and the element name says date; read as yyyyMMdd. This is a decision, the documents do not declare it."
+  }, {
+    "field" : "sex",
+    "storage" : "PostgreSQL column sd_person.sex TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "PersonSex" ],
+    "recordsPresent" : 25,
+    "records" : 59,
+    "presenceRate" : 0.4237,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "PersonSex",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 25 of 59 records"
+    }, {
+      "sourcePath" : "PersonSex",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: One-letter code, present in under half of the records."
+  }, {
+    "field" : "case_amount",
+    "storage" : "PostgreSQL column sd_person.case_amount NUMERIC",
+    "type" : "decimal",
+    "jsonTypes" : [ "number", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "CaseAmount" ],
+    "recordsPresent" : 47,
+    "records" : 59,
+    "presenceRate" : 0.7966,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "CaseAmount",
+      "code" : "XML_VS_JSON",
+      "severity" : "INFO",
+      "detail" : "JSON declares [decimal] natively; XML carries the same values as untyped text"
+    }, {
+      "sourcePath" : "CaseAmount",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 47 of 59 records"
+    }, {
+      "sourcePath" : "CaseAmount",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column decimal: JSON number, XML decimal text; both convert without loss."
+  }, {
+    "field" : "case_start_date",
+    "storage" : "PostgreSQL column sd_person.case_start_date DATE",
+    "type" : "date",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "CaseStartDate" ],
+    "recordsPresent" : 47,
+    "records" : 59,
+    "presenceRate" : 0.7966,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "CaseStartDate",
+      "code" : "DIGITS_OR_DATE",
+      "severity" : "INFO",
+      "detail" : "all 47 values are 8 digits that form a valid yyyyMMdd date; read as a date by inference only, nothing in the documents declares it"
+    }, {
+      "sourcePath" : "CaseStartDate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 47 of 59 records"
+    }, {
+      "sourcePath" : "CaseStartDate",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column date, accepted date formats [yyyyMMdd]: Same reasoning as birth_date."
+  }, {
+    "field" : "identification_id",
+    "storage" : "PostgreSQL column sd_person.identification_id TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed integer x52, string x1"
+    }, {
+      "sourcePath" : "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "JSON carries [number], XML carries [number, string]"
+    }, {
+      "sourcePath" : "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: The profile found a value with a leading zero; an integer column would drop it. Text."
+  }, {
+    "field" : "state",
+    "storage" : "PostgreSQL column sd_person.state TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "Address/AddressType/LocationState" ],
+    "recordsPresent" : 55,
+    "records" : 59,
+    "presenceRate" : 0.9322,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "Address/AddressType/LocationState",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 2 of the 55 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationState",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 55 of 59 records"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationState",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: Two-letter code. The profile found records with more than one state; a record has one state column, so those are rejected rather than one value being picked."
+  }, {
+    "field" : "city",
+    "storage" : "PostgreSQL column sd_person.city TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "Address/AddressType/LocationCityName" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "Address/AddressType/LocationCityName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationCityName",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: Single string."
+  }, {
+    "field" : "postal_code",
+    "storage" : "PostgreSQL column sd_person.postal_code TEXT",
+    "type" : "text",
+    "jsonTypes" : [ "string", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "Address/AddressType/LocationPostalCode" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "semi-structured",
+    "trust" : "typed-after-decision",
+    "ambiguities" : [ {
+      "sourcePath" : "Address/AddressType/LocationPostalCode",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed integer x52, string x1"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationPostalCode",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "JSON carries [number], XML carries [number, string]"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationPostalCode",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "Address/AddressType/LocationPostalCode",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column text: The profile found a postal code with a leading zero; an integer column would drop it. Text."
+  }, {
+    "field" : "revenue",
+    "storage" : "PostgreSQL column sd_person.revenue NUMERIC",
+    "type" : "decimal",
+    "jsonTypes" : [ "number", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "Revenues/RevenuesType/Revenue" ],
+    "recordsPresent" : 47,
+    "records" : 59,
+    "presenceRate" : 0.7966,
+    "classification" : "structured",
+    "trust" : "typed-clean",
+    "ambiguities" : [ {
+      "sourcePath" : "Revenues/RevenuesType/Revenue",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 47 of 59 records"
+    }, {
+      "sourcePath" : "Revenues/RevenuesType/Revenue",
+      "code" : "NULLABLE",
+      "severity" : "INFO",
+      "detail" : "JSON null 2 times, empty element or empty string 19 times"
+    }, {
+      "sourcePath" : "Revenues/RevenuesType/Revenue",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "column decimal: Empty or null in 21 of 47 occurrences, otherwise a number; nullable decimal."
+  }, {
+    "field" : "variable.sources",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "object" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/sources" ],
+    "recordsPresent" : 43,
+    "records" : 59,
+    "presenceRate" : 0.7288,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/sources",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 43 of 59 records"
+    } ],
+    "decision" : "jsonb: Provenance header outside the record. XML nests a source element, JSON does not; kept as found."
+  }, {
+    "field" : "variable.various_things",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "boolean", "integer", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "ArrayOfVariousThings" ],
+    "recordsPresent" : 5,
+    "records" : 59,
+    "presenceRate" : 0.0847,
+    "classification" : "semi-structured",
+    "trust" : "as-found",
+    "ambiguities" : [ {
+      "sourcePath" : "ArrayOfVariousThings",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x5, integer x2, boolean x2"
+    }, {
+      "sourcePath" : "ArrayOfVariousThings",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 2 of the 5 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "ArrayOfVariousThings",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 5/13, XML 0/46)"
+    }, {
+      "sourcePath" : "ArrayOfVariousThings",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (5 of 45); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "ArrayOfVariousThings",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 5 of 59 records"
+    } ],
+    "decision" : "jsonb: A fixture array that mixes strings, numbers and booleans; kept as found."
+  }, {
+    "field" : "variable._unmapped.Address/AddressType/AddressPrivateMailboxText",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "Address/AddressType/AddressPrivateMailboxText" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "Address/AddressType/AddressPrivateMailboxText",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "Address/AddressType/AddressPrivateMailboxText",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.Address/AddressType/AddressSecondaryUnitText",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "Address/AddressType/AddressSecondaryUnitText" ],
+    "recordsPresent" : 53,
+    "records" : 59,
+    "presenceRate" : 0.8983,
+    "classification" : "structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "Address/AddressType/AddressSecondaryUnitText",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 53 of 59 records"
+    }, {
+      "sourcePath" : "Address/AddressType/AddressSecondaryUnitText",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.IncidentCategoryCodeDate",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "null" ],
+    "required" : false,
+    "sourcePaths" : [ "IncidentCategoryCodeDate" ],
+    "recordsPresent" : 47,
+    "records" : 59,
+    "presenceRate" : 0.7966,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "IncidentCategoryCodeDate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 47 of 59 records"
+    }, {
+      "sourcePath" : "IncidentCategoryCodeDate",
+      "code" : "NEVER_VALUED",
+      "severity" : "WARN",
+      "detail" : "all 47 occurrences are null or empty; no type can be inferred"
+    }, {
+      "sourcePath" : "IncidentCategoryCodeDate",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "(original document) /envelope/headers/id",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/id" ],
+    "recordsPresent" : 43,
+    "records" : 59,
+    "presenceRate" : 0.7288,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/id",
+      "code" : "MULTI_VALUED",
+      "severity" : "WARN",
+      "detail" : "more than one value in 35 of the 43 records that have it, exactly one in the rest"
+    }, {
+      "sourcePath" : "/envelope/headers/id",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 43 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "null", "object" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples" ],
+    "recordsPresent" : 38,
+    "records" : 59,
+    "presenceRate" : 0.6441,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 38 of 59 records"
+    }, {
+      "sourcePath" : "/envelope/triples",
+      "code" : "NULLABLE",
+      "severity" : "INFO",
+      "detail" : "JSON null 0 times, empty element or empty string 29 times"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/attachments",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "null" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/attachments" ],
+    "recordsPresent" : 45,
+    "records" : 59,
+    "presenceRate" : 0.7627,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/attachments",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 45 of 59 records"
+    }, {
+      "sourcePath" : "/envelope/attachments",
+      "code" : "NEVER_VALUED",
+      "severity" : "WARN",
+      "detail" : "all 32 occurrences are null or empty; no type can be inferred"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "variable._unmapped.Blank",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "Blank" ],
+    "recordsPresent" : 1,
+    "records" : 59,
+    "presenceRate" : 0.0169,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "Blank",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 1/13, XML 0/46)"
+    }, {
+      "sourcePath" : "Blank",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (1 of 45); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "Blank",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 1 of 59 records"
+    }, {
+      "sourcePath" : "Blank",
+      "code" : "NEVER_VALUED",
+      "severity" : "WARN",
+      "detail" : "all 1 occurrences are null or empty; no type can be inferred"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "variable._unmapped.CustomThing",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "CustomThing" ],
+    "recordsPresent" : 33,
+    "records" : 59,
+    "presenceRate" : 0.5593,
+    "classification" : "structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "CustomThing",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (33 of 45); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "CustomThing",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 33 of 59 records"
+    }, {
+      "sourcePath" : "CustomThing",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "(original document) /envelope/instance/info/title",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/instance/info/title" ],
+    "recordsPresent" : 17,
+    "records" : 59,
+    "presenceRate" : 0.2881,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/instance/info/title",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 17 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/instance/info/version",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/instance/info/version" ],
+    "recordsPresent" : 17,
+    "records" : 59,
+    "presenceRate" : 0.2881,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/instance/info/version",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 17 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "variable._unmapped.OnlyOne",
+    "storage" : "PostgreSQL JSONB sd_person.variable",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "OnlyOne" ],
+    "recordsPresent" : 5,
+    "records" : 59,
+    "presenceRate" : 0.0847,
+    "classification" : "semi-structured",
+    "trust" : "unmapped",
+    "ambiguities" : [ {
+      "sourcePath" : "OnlyOne",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 5/46)"
+    }, {
+      "sourcePath" : "OnlyOne",
+      "code" : "ROOT_SPECIFIC",
+      "severity" : "INFO",
+      "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (5 of 45); a differently named field may carry the same meaning under the other roots"
+    }, {
+      "sourcePath" : "OnlyOne",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 5 of 59 records"
+    } ],
+    "decision" : "no decision: kept as found"
+  }, {
+    "field" : "(original document) /envelope/headers/meta/PersonSurName",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/meta/PersonSurName" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/meta/PersonSurName",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    }, {
+      "sourcePath" : "/envelope/headers/meta/PersonSurName",
+      "code" : "NAMESPACE_VARIANT",
+      "severity" : "INFO",
+      "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/unconfigured",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/unconfigured" ],
+    "recordsPresent" : 6,
+    "records" : 59,
+    "presenceRate" : 0.1017,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/unconfigured",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 6 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/shallow",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/shallow" ],
+    "recordsPresent" : 6,
+    "records" : 59,
+    "presenceRate" : 0.1017,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/shallow",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 6 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/custom/this/has/a/deep/path",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/custom/this/has/a/deep/path" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/custom/this/has/a/deep/path",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/headers/custom/this/has/a/deep/path",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/custom/unconfigured",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/custom/unconfigured" ],
+    "recordsPresent" : 6,
+    "records" : 59,
+    "presenceRate" : 0.1017,
+    "classification" : "structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/custom/unconfigured",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 6 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triple/subject",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triple/subject" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triple/subject",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/triple/subject",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triple/predicate",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triple/predicate" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triple/predicate",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/triple/predicate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triple/object",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "object", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triple/object" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triple/object",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x3, object x6"
+    }, {
+      "sourcePath" : "/envelope/triple/object",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/triple/object",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triple/object/value",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triple/object/value" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triple/object/value",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed integer x3, string x3"
+    }, {
+      "sourcePath" : "/envelope/triple/object/value",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/triple/object/value",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triple/object/datatype",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triple/object/datatype" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triple/object/datatype",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)"
+    }, {
+      "sourcePath" : "/envelope/triple/object/datatype",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/custom/this/a/deep/path",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/custom/this/a/deep/path" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/custom/this/a/deep/path",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/headers/custom/this/a/deep/path",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/headers/custom/this/a/deep/ns",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/headers/custom/this/a/deep/ns" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/headers/custom/this/a/deep/ns",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/headers/custom/this/a/deep/ns",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples/triple/subject",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples/triple/subject" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples/triple/subject",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/subject",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples/triple/predicate",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples/triple/predicate" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples/triple/predicate",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/predicate",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples/triple/object",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "object", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples/triple/object" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples/triple/object",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed string x3, object x6"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/object",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/object",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples/triple/object/@datatype",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples/triple/object/@datatype" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples/triple/object/@datatype",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/object/@datatype",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  }, {
+    "field" : "(original document) /envelope/triples/triple/object/#text",
+    "storage" : "preserved original only (sd_source_document.content)",
+    "type" : "json (as found)",
+    "jsonTypes" : [ "array", "string" ],
+    "required" : false,
+    "sourcePaths" : [ "/envelope/triples/triple/object/#text" ],
+    "recordsPresent" : 3,
+    "records" : 59,
+    "presenceRate" : 0.0508,
+    "classification" : "semi-structured",
+    "trust" : "original-only",
+    "ambiguities" : [ {
+      "sourcePath" : "/envelope/triples/triple/object/#text",
+      "code" : "TYPE_CONFLICT",
+      "severity" : "WARN",
+      "detail" : "observed integer x3, string x3"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/object/#text",
+      "code" : "XML_VS_JSON",
+      "severity" : "WARN",
+      "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)"
+    }, {
+      "sourcePath" : "/envelope/triples/triple/object/#text",
+      "code" : "OPTIONAL",
+      "severity" : "INFO",
+      "detail" : "present in 3 of 59 records"
+    } ],
+    "decision" : "no decision: outside the record root, not extracted"
+  } ]
+}

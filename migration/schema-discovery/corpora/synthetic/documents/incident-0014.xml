@@ -1,0 +1,9 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0014" synthetic="true">
+  <status>open</status>
+  <severity>5</severity>
+  <reportedDate>2024-02-12</reportedDate>
+  <site code="S-03">Depot</site>
+  <reporter><given>Morgan</given><family>Placeholder</family></reporter>
+  <narrative>During the morning round the operator noticed that valve 12 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+</incident>

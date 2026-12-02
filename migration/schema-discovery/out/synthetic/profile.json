@@ -1,0 +1,1876 @@
+{
+  "corpus" : "synthetic",
+  "synthetic" : true,
+  "description" : "SYNTHETIC. Invented equipment-incident reports written by SyntheticCorpusGenerator with deliberate ambiguity: mixed date formats, numbers stored as text, names in three shapes, scalar-or-array fields, XML mixed content and free-text narrative. No real data.",
+  "collections" : [ {
+    "name" : "incident",
+    "documents" : 52,
+    "documentsByFormat" : {
+      "JSON" : 26,
+      "XML" : 26
+    },
+    "duplicateContentDocuments" : 0,
+    "recordRoots" : [ "/incident" ],
+    "recordsProfiled" : 49,
+    "recordsByFormat" : {
+      "JSON" : 25,
+      "XML" : 24
+    },
+    "rootShapes" : [ {
+      "root" : "/incident",
+      "format" : "JSON",
+      "documents" : 25,
+      "example" : "documents/incident-0001.json"
+    }, {
+      "root" : "/incident",
+      "format" : "XML",
+      "documents" : 24,
+      "example" : "documents/incident-0002.xml"
+    }, {
+      "root" : "/memo",
+      "format" : "XML",
+      "documents" : 1,
+      "example" : "documents/incident-9003-wrong-root.xml"
+    } ],
+    "notProfiled" : [ {
+      "uri" : "documents/incident-9001-malformed.xml",
+      "reason" : "PARSE_ERROR",
+      "detail" : "XML: line 5: The element type \"narrative\" must be terminated by the matching end-tag \"</narrative>\"."
+    }, {
+      "uri" : "documents/incident-9002-truncated.json",
+      "reason" : "PARSE_ERROR",
+      "detail" : "JSON: Unexpected end-of-input in VALUE_STRING"
+    }, {
+      "uri" : "documents/incident-9003-wrong-root.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/incident] exists; document starts with /memo"
+    } ],
+    "fieldsByClassification" : {
+      "structured" : 6,
+      "semi-structured" : 24,
+      "unstructured" : 4
+    },
+    "ambiguitiesByCode" : {
+      "CASE_VARIANTS" : 1,
+      "DATE_FORMAT_CONFLICT" : 1,
+      "DAY_MONTH_ORDER" : 1,
+      "MIXED_CONTENT" : 1,
+      "MULTI_VALUED" : 5,
+      "NULLABLE" : 1,
+      "OPTIONAL" : 37,
+      "REPRESENTATION_CONFLICT" : 1,
+      "SCALAR_VS_ARRAY" : 3,
+      "TYPE_CONFLICT" : 8,
+      "XML_VS_JSON" : 27
+    },
+    "fields" : [ {
+      "path" : "synthetic",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 25,
+      "presenceRate" : 0.5102,
+      "cardinality" : "0..1",
+      "occurrences" : 25,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "boolean" : 25
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "boolean" : 25
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 4,
+      "examples" : [ "true" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 25/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "true"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 25 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "id",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 24
+        }
+      },
+      "formats" : {
+        "A(3)-9(4)" : 24
+      },
+      "distinctValues" : 24,
+      "distinctValuesCapped" : false,
+      "minLength" : 8,
+      "maxLength" : 8,
+      "examples" : [ "INC-0001", "INC-0003", "INC-0005" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 24/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"INC-0001\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "status",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 49,
+      "presenceRate" : 1.0,
+      "cardinality" : "1",
+      "occurrences" : 49,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 49
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 25
+        },
+        "XML" : {
+          "string" : 24
+        }
+      },
+      "formats" : {
+        "A(6)" : 24,
+        "A(4)" : 17,
+        "A(2)-A(8)" : 8
+      },
+      "distinctValues" : 5,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 11,
+      "examples" : [ "closed", "open", "Open" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "CASE_VARIANTS",
+        "severity" : "INFO",
+        "detail" : "values that differ only by letter case or spacing: CLOSED / closed; Open / open",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "severity",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 48,
+      "presenceRate" : 0.9796,
+      "cardinality" : "0..n",
+      "occurrences" : 49,
+      "jsonArrayDocuments" : 1,
+      "types" : {
+        "integer" : 13,
+        "string(integer)" : 34,
+        "string" : 2
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "integer" : 13,
+          "string(integer)" : 12,
+          "string" : 1
+        },
+        "XML" : {
+          "string(integer)" : 22,
+          "string" : 1
+        }
+      },
+      "formats" : {
+        "9" : 34,
+        "A(4)" : 1,
+        "A(3)" : 1
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 1,
+      "maxLength" : 4,
+      "examples" : [ "2", "3", "4" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed integer x47, string x2",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "2"
+        }, {
+          "uri" : "documents/incident-0005.json",
+          "value" : "\"high\""
+        } ]
+      }, {
+        "code" : "SCALAR_VS_ARRAY",
+        "severity" : "WARN",
+        "detail" : "JSON array in 1 documents, single value in 24",
+        "evidence" : [ {
+          "uri" : "documents/incident-9004-severity-list.json",
+          "value" : "array of 2"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "2"
+        } ]
+      }, {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 1 of the 48 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "documents/incident-9004-severity-list.json",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "REPRESENTATION_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "JSON writes integer natively 13 times and as a quoted string 12 times",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "2"
+        }, {
+          "uri" : "documents/incident-0003.json",
+          "value" : "\"4\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "INFO",
+        "detail" : "JSON declares [integer] natively; XML carries the same values as untyped text",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "2"
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"3\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 48 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "reportedDate",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 43,
+      "presenceRate" : 0.8776,
+      "cardinality" : "0..1",
+      "occurrences" : 43,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(date)" : 42,
+        "string" : 1
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(date)" : 19
+        },
+        "XML" : {
+          "string(date)" : 23,
+          "string" : 1
+        }
+      },
+      "formats" : {
+        "yyyy-MM-dd" : 18,
+        "yyyyMMdd" : 6,
+        "d MMM yyyy" : 6,
+        "slash" : 12,
+        "A(7)" : 1
+      },
+      "distinctValues" : 43,
+      "distinctValuesCapped" : false,
+      "minLength" : 7,
+      "maxLength" : 11,
+      "examples" : [ "2024-01-04", "20240107", "10 Jan 2024" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed date x42, string x1",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"2024-01-04\""
+        }, {
+          "uri" : "documents/incident-0022.xml",
+          "value" : "\"unknown\""
+        } ]
+      }, {
+        "code" : "DATE_FORMAT_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "date formats {yyyy-MM-dd=18, yyyyMMdd=6, d MMM yyyy=6, slash=12}",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "2024-01-04"
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "20240107"
+        }, {
+          "uri" : "documents/incident-0003.json",
+          "value" : "10 Jan 2024"
+        }, {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "01/13/2024"
+        } ]
+      }, {
+        "code" : "DAY_MONTH_ORDER",
+        "severity" : "WARN",
+        "detail" : "slash dates: 3 only valid month-first, 4 only valid day-first, 5 valid either way",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "01/13/2024"
+        }, {
+          "uri" : "documents/incident-0005.json",
+          "value" : "16/01/2024"
+        }, {
+          "uri" : "documents/incident-0012.xml",
+          "value" : "02/06/2024"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "JSON carries [date], XML carries [date, string]",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"2024-01-04\""
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"20240107\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 43 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "closedDate",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(date)" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(date)" : 12
+        },
+        "XML" : {
+          "string(date)" : 12
+        }
+      },
+      "formats" : {
+        "yyyy-MM-dd" : 24
+      },
+      "distinctValues" : 24,
+      "distinctValuesCapped" : false,
+      "minLength" : 10,
+      "maxLength" : 10,
+      "examples" : [ "2024-01-06", "2024-01-15", "2024-01-18" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "site",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 48,
+      "presenceRate" : 0.9796,
+      "cardinality" : "0..1",
+      "occurrences" : 48,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 16,
+        "object" : 32
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 8,
+          "object" : 16
+        },
+        "XML" : {
+          "object" : 16,
+          "string" : 8
+        }
+      },
+      "formats" : {
+        "A-9(2)" : 16
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 4,
+      "examples" : [ "S-02" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x16, object x32",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "{object: @code, #text}"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"S-02\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 48 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "reporter",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 48,
+      "presenceRate" : 0.9796,
+      "cardinality" : "0..1",
+      "occurrences" : 48,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24,
+        "object" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 12,
+          "object" : 12
+        },
+        "XML" : {
+          "string" : 12,
+          "object" : 12
+        }
+      },
+      "formats" : {
+        "A(7),_A(6)" : 1,
+        "A(5)_A(7)" : 3,
+        "A(6),_A(5)" : 3,
+        "A(6),_A(6)" : 1,
+        "A(5)_A(11)" : 2,
+        "A(6)_A(11)" : 1,
+        "A(8),_A(6)" : 2,
+        "A(8),_A(5)" : 2,
+        "A(5)_A(8)" : 3,
+        "A(6)_A(8)" : 1,
+        "A(4),_A(6)" : 1,
+        "A(7),_A(5)" : 1,
+        "A(6)_A(7)" : 1,
+        "A(6)_A(6)" : 1,
+        "A(4),_A(5)" : 1
+      },
+      "distinctValues" : 19,
+      "distinctValuesCapped" : false,
+      "minLength" : 11,
+      "maxLength" : 18,
+      "examples" : [ "Example, Jordan", "Riley Example", "Casey Example" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x24, object x24",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "{object: given, family}"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"Example, Jordan\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 48 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "tags",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..n",
+      "occurrences" : 22,
+      "jsonArrayDocuments" : 8,
+      "types" : {
+        "string" : 22
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 22
+        }
+      },
+      "formats" : {
+        "A(6)" : 5,
+        "A(10)" : 11,
+        "A(9)" : 6
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 6,
+      "maxLength" : 10,
+      "examples" : [ "safety", "mechanical", "electrical" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "SCALAR_VS_ARRAY",
+        "severity" : "WARN",
+        "detail" : "JSON array in 8 documents, single value in 8",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "array of 2"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"safety\""
+        } ]
+      }, {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 7 of the 16 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"safety\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "estimatedCost",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 39,
+      "presenceRate" : 0.7959,
+      "cardinality" : "0..1",
+      "occurrences" : 39,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20,
+        "null" : 5,
+        "decimal" : 5,
+        "empty" : 5,
+        "string(decimal)" : 4
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 10,
+          "null" : 5,
+          "decimal" : 5
+        },
+        "XML" : {
+          "string" : 10,
+          "empty" : 5,
+          "string(decimal)" : 4
+        }
+      },
+      "formats" : {
+        "9,9(3).9(2)" : 10,
+        "A(3)_9(3)" : 6,
+        "9(4).9" : 4,
+        "A(3)_9(4)" : 4
+      },
+      "distinctValues" : 29,
+      "distinctValuesCapped" : false,
+      "minLength" : 6,
+      "maxLength" : 8,
+      "examples" : [ "1,201.00", "USD 720", "1025.5" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x20, decimal x9",
+        "evidence" : [ {
+          "uri" : "documents/incident-0005.json",
+          "value" : "1025.5"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"1,201.00\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "INFO",
+        "detail" : "JSON declares [decimal] natively; XML carries the same values as untyped text",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"1,201.00\""
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"USD 720\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 39 of 49 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NULLABLE",
+        "severity" : "INFO",
+        "detail" : "JSON null 5 times, empty element or empty string 5 times",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "null"
+        }, {
+          "uri" : "documents/incident-0008.xml",
+          "value" : "(empty)"
+        } ]
+      } ]
+    }, {
+      "path" : "narrative",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 48,
+      "presenceRate" : 0.9796,
+      "cardinality" : "0..1",
+      "occurrences" : 48,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 30,
+        "string" : 7,
+        "mixed" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "text" : 20,
+          "string" : 4
+        },
+        "XML" : {
+          "text" : 10,
+          "mixed" : 11,
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(3)_A(8)_A(4)." : 7
+      },
+      "distinctValues" : 14,
+      "distinctValuesCapped" : false,
+      "minLength" : 18,
+      "maxLength" : 179,
+      "examples" : [ "During the morning round the operator noticed that pump 4 was leaking....", "During the morning round the operator noticed that valve 12 was overhe...", "See attached form." ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "MIXED_CONTENT",
+        "severity" : "WARN",
+        "detail" : "11 of 48 occurrences interleave text with child elements",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "mixed: \"During the morning round the operator noticed that conveyor B was vibr...\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "JSON carries [text], XML carries [mixed, text]",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"During the morning round the operator noticed that pump 4 was leaking....\""
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"During the morning round the operator noticed that valve 12 was overhe...\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 48 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "notes",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 8,
+      "types" : {
+        "text" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "text" : 24
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 11,
+      "distinctValuesCapped" : false,
+      "minLength" : 51,
+      "maxLength" : 66,
+      "examples" : [ "Spare part ordered, expected within 2 working days.", "Follow-up: replaced the seal and tested under load for 13 minutes.", "Supervisor asked for a second inspection before restart." ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "SCALAR_VS_ARRAY",
+        "severity" : "WARN",
+        "detail" : "JSON array in 8 documents, single value in 8",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "array of 2"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"Spare part ordered, expected within 2 working days.\""
+        } ]
+      }, {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"Spare part ordered, expected within 2 working days.\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 36,
+      "presenceRate" : 0.7347,
+      "cardinality" : "0..1",
+      "occurrences" : 36,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 36
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 18
+        },
+        "XML" : {
+          "object" : 18
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 36 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/asset",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 12
+        },
+        "XML" : {
+          "object" : 12
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/asset/type",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 12
+        },
+        "XML" : {
+          "string" : 12
+        }
+      },
+      "formats" : {
+        "A(4)" : 8,
+        "A(8)" : 8,
+        "A(6)" : 8
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 8,
+      "examples" : [ "pump", "conveyor", "boiler" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/readings",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 12,
+      "types" : {
+        "object" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 24
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 12/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "{object: t, psi}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/readings/t",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 24
+        }
+      },
+      "formats" : {
+        "9(2):9(2)" : 24
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "08:00", "09:00" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 12/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"08:00\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/readings/psi",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "decimal" : 12,
+        "string" : 12
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "decimal" : 12,
+          "string" : 12
+        }
+      },
+      "formats" : {
+        "A/A" : 12
+      },
+      "distinctValues" : 8,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 4,
+      "examples" : [ "31.5", "n/a", "35.5" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed decimal x12, string x12",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "31.5"
+        }, {
+          "uri" : "documents/incident-0001.json",
+          "value" : "\"n/a\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 12/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0001.json",
+          "value" : "31.5"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/incident",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 49,
+      "presenceRate" : 1.0,
+      "cardinality" : "1",
+      "occurrences" : 49,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 49
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 25
+        },
+        "XML" : {
+          "object" : 24
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ ]
+    }, {
+      "path" : "@id",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 23,
+      "presenceRate" : 0.4694,
+      "cardinality" : "0..1",
+      "occurrences" : 23,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 23
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 23
+        }
+      },
+      "formats" : {
+        "A(3)-9(4)" : 23
+      },
+      "distinctValues" : 23,
+      "distinctValuesCapped" : false,
+      "minLength" : 8,
+      "maxLength" : 8,
+      "examples" : [ "INC-0002", "INC-0004", "INC-0006" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 23/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"INC-0002\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 23 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "@synthetic",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(boolean)" : 24
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(boolean)" : 24
+        }
+      },
+      "formats" : {
+        "A(4)" : 24
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 4,
+      "examples" : [ "true" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 24/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"true\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "site/@code",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..1",
+      "occurrences" : 16,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 16
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 16
+        }
+      },
+      "formats" : {
+        "A-9(2)" : 16
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 4,
+      "examples" : [ "S-03", "S-01" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"S-03\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "site/#text",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..1",
+      "occurrences" : 16,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 16
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 16
+        }
+      },
+      "formats" : {
+        "A(5)" : 8,
+        "A(5)_A(5)" : 8
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 11,
+      "examples" : [ "Depot", "North Plant" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"Depot\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/shift",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..1",
+      "occurrences" : 12,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 12
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 6
+        },
+        "XML" : {
+          "string" : 6
+        }
+      },
+      "formats" : {
+        "A(3)" : 6,
+        "A(5)" : 6
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 5,
+      "examples" : [ "day", "night" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/checklist",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..1",
+      "occurrences" : 12,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 12
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 6
+        },
+        "XML" : {
+          "object" : 6
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/checklist/lockout",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..1",
+      "occurrences" : 12,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6,
+        "boolean" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "boolean" : 6
+        },
+        "XML" : {
+          "string" : 6
+        }
+      },
+      "formats" : {
+        "A(3)" : 6
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 4,
+      "examples" : [ "yes", "true" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x6, boolean x6",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "true"
+        }, {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"yes\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "JSON carries [boolean], XML carries [string]",
+        "evidence" : [ {
+          "uri" : "documents/incident-0002.xml",
+          "value" : "\"yes\""
+        }, {
+          "uri" : "documents/incident-0003.json",
+          "value" : "true"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "site/code",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..1",
+      "occurrences" : 16,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 16
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 16
+        }
+      },
+      "formats" : {
+        "A-9(2)" : 16
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 4,
+      "examples" : [ "S-01", "S-03" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "\"S-01\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "site/name",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..1",
+      "occurrences" : 16,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 16
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 16
+        }
+      },
+      "formats" : {
+        "A(5)_A(5)" : 8,
+        "A(5)" : 8
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 11,
+      "examples" : [ "North Plant", "Depot" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 16/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "\"North Plant\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/checklist/permit",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1224,
+      "cardinality" : "0..1",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 6
+        }
+      },
+      "formats" : {
+        "A-9(3)" : 6
+      },
+      "distinctValues" : 6,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "P-103", "P-111", "P-119" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 6/25, XML 0/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0003.json",
+          "value" : "\"P-103\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "reporter/given",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 12
+        },
+        "XML" : {
+          "string" : 12
+        }
+      },
+      "formats" : {
+        "A(6)" : 10,
+        "A(5)" : 14
+      },
+      "distinctValues" : 5,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 6,
+      "examples" : [ "Morgan", "Avery", "Jordan" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "reporter/family",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 24,
+      "presenceRate" : 0.4898,
+      "cardinality" : "0..1",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 12
+        },
+        "XML" : {
+          "string" : 12
+        }
+      },
+      "formats" : {
+        "A(7)" : 3,
+        "A(6)" : 5,
+        "A(11)" : 7,
+        "A(8)" : 2,
+        "A(4)" : 7
+      },
+      "distinctValues" : 5,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 11,
+      "examples" : [ "Example", "Sample", "Placeholder" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 24 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "tag",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 24
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 24
+        }
+      },
+      "formats" : {
+        "A(10)" : 12,
+        "A(9)" : 6,
+        "A(6)" : 6
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 6,
+      "maxLength" : 10,
+      "examples" : [ "electrical", "recurring", "safety" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "documents/incident-0006.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"electrical\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "narrative/equipment",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.2245,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(8)_A" : 4,
+        "A(6)_9" : 4,
+        "A(4)_9" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 6,
+      "maxLength" : 10,
+      "examples" : [ "conveyor B", "boiler 1", "pump 4" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 11/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"conveyor B\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "narrative/symptom",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.2245,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(9)" : 6,
+        "A(7)" : 5
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 7,
+      "maxLength" : 9,
+      "examples" : [ "vibrating", "leaking" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 11/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"vibrating\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "narrative/emphasis",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.2245,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(2)_A(8)" : 11
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 11,
+      "maxLength" : 11,
+      "examples" : [ "No injuries" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 11/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"No injuries\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "note",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 16,
+      "presenceRate" : 0.3265,
+      "cardinality" : "0..n",
+      "occurrences" : 24,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 16,
+        "object" : 8
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "text" : 16,
+          "object" : 8
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 51,
+      "maxLength" : 56,
+      "examples" : [ "Spare part ordered, expected within 1 working days.", "Supervisor asked for a second inspection before restart.", "Spare part ordered, expected within 3 working days." ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed text x16, object x8",
+        "evidence" : [ {
+          "uri" : "documents/incident-0006.xml",
+          "value" : "{object: @author, #text}"
+        }, {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"Spare part ordered, expected within 1 working days.\""
+        } ]
+      }, {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 8 of the 16 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "documents/incident-0006.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 16/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"Spare part ordered, expected within 1 working days.\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 16 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "details/asset/serial",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 12,
+      "presenceRate" : 0.2449,
+      "cardinality" : "0..1",
+      "occurrences" : 12,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 12
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 12
+        }
+      },
+      "formats" : {
+        "A(2)-9(4)" : 12
+      },
+      "distinctValues" : 12,
+      "distinctValuesCapped" : false,
+      "minLength" : 7,
+      "maxLength" : 7,
+      "examples" : [ "SN-1004", "SN-1008", "SN-1012" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 12/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0004.xml",
+          "value" : "\"SN-1004\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 12 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "note/@author",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 8,
+      "presenceRate" : 0.1633,
+      "cardinality" : "0..1",
+      "occurrences" : 8,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 8
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 8
+        }
+      },
+      "formats" : {
+        "A(5)_A(6)" : 1,
+        "A(5)_A(11)" : 2,
+        "A(6)_A(8)" : 1,
+        "A(7),_A(5)" : 1,
+        "A(6)_A(6)" : 1,
+        "A(5)_A(8)" : 1,
+        "A(4),_A(6)" : 1
+      },
+      "distinctValues" : 8,
+      "distinctValuesCapped" : false,
+      "minLength" : 12,
+      "maxLength" : 17,
+      "examples" : [ "Riley Sample", "Casey Placeholder", "Morgan Testcase" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 8/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0006.xml",
+          "value" : "\"Riley Sample\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 8 of 49 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "note/#text",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 8,
+      "presenceRate" : 0.1633,
+      "cardinality" : "0..1",
+      "occurrences" : 8,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 8
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "text" : 8
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 8,
+      "distinctValuesCapped" : false,
+      "minLength" : 66,
+      "maxLength" : 66,
+      "examples" : [ "Follow-up: replaced the seal and tested under load for 16 minutes.", "Follow-up: replaced the seal and tested under load for 22 minutes.", "Follow-up: replaced the seal and tested under load for 28 minutes." ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/25, XML 8/24)",
+        "evidence" : [ {
+          "uri" : "documents/incident-0006.xml",
+          "value" : "\"Follow-up: replaced the seal and tested under load for 16 minutes.\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 8 of 49 records",
+        "evidence" : [ ]
+      } ]
+    } ]
+  } ]
+}

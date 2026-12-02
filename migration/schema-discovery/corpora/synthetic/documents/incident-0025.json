@@ -1,0 +1,17 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0025",
+    "status": "closed",
+    "severity": 1,
+    "reportedDate": "2024-03-16",
+    "closedDate": "2024-03-18",
+    "site": "S-02",
+    "reporter": "Example, Avery",
+    "tags": "safety",
+    "estimatedCost": 1525.5,
+    "narrative": "During the morning round the operator noticed that pump 4 was leaking. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": "Spare part ordered, expected within 2 working days.",
+    "details": { "asset": { "type": "pump" }, "readings": [{ "t": "08:00", "psi": 34.5 }, { "t": "09:00", "psi": "n/a" }] }
+  }
+}

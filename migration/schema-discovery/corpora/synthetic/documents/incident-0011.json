@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0011",
+    "status": "in-progress",
+    "severity": "2",
+    "reportedDate": "3 Feb 2024",
+    "site": { "code": "S-03", "name": "Depot" },
+    "reporter": "Jordan Placeholder",
+    "estimatedCost": "1,211.00",
+    "narrative": "During the morning round the operator noticed that generator 3 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "details": { "shift": "night", "checklist": { "lockout": true, "permit": "P-111" } }
+  }
+}

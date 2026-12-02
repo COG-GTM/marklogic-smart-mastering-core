@@ -1,0 +1,57 @@
+{
+  "corpus": "synthetic",
+  "entities": [
+    {
+      "entity": "incident",
+      "collection": "incident",
+      "description": "SYNTHETIC equipment-incident reports. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+      "fields": [
+        {
+          "name": "incident_id", "paths": ["id", "@id"], "role": "column", "type": "text", "required": true,
+          "rationale": "JSON writes the identifier as the field id, XML as the attribute id; same meaning, so one column. A record without an identifier cannot be addressed and is rejected."
+        },
+        {
+          "name": "status", "paths": ["status"], "role": "column", "type": "text",
+          "rationale": "Kept exactly as written. The profile shows case variants (open / Open, closed / CLOSED); folding them would be a coercion, so consumers get the source value and the dictionary says so."
+        },
+        {
+          "name": "severity", "paths": ["severity"], "role": "column", "type": "integer",
+          "rationale": "47 of 49 values are whole numbers, written natively or as digits in a string; both are accepted because the conversion is lossless. Words such as 'high' and lists of values are rejected, not mapped."
+        },
+        {
+          "name": "reported_date", "paths": ["reportedDate"], "role": "column", "type": "date",
+          "dateFormats": ["yyyy-MM-dd", "yyyyMMdd", "d MMM yyyy", "slash-unambiguous"],
+          "rationale": "Four formats are in use. Slash dates appear in both month-first and day-first order, so a slash date is accepted only when one order is impossible; the rest are rejected as ambiguous."
+        },
+        {
+          "name": "closed_date", "paths": ["closedDate"], "role": "column", "type": "date", "dateFormats": ["yyyy-MM-dd"],
+          "rationale": "One format observed, optional."
+        },
+        {
+          "name": "site", "paths": ["site"], "role": "jsonb",
+          "rationale": "Sometimes a bare code, sometimes code plus name, and XML puts the code in an attribute. Kept as found."
+        },
+        {
+          "name": "reporter", "paths": ["reporter"], "role": "jsonb",
+          "rationale": "Names come as 'Given Family', 'Family, Given' or a given/family object. Splitting a free-form name is guesswork, so it is kept as found."
+        },
+        {
+          "name": "tags", "paths": ["tags", "tag"], "role": "jsonb",
+          "rationale": "JSON has tags as a string or an array, XML has repeated tag elements. Kept as found."
+        },
+        {
+          "name": "estimated_cost", "paths": ["estimatedCost"], "role": "jsonb",
+          "rationale": "Numbers, '1,201.00' and 'USD 720' are mixed and no currency is declared for the plain numbers. Not safe to type; kept as found."
+        },
+        {
+          "name": "narrative", "paths": ["narrative"], "role": "fulltext",
+          "rationale": "Free text. XML narratives with inline markup are flattened to their text for search; the markup survives in the preserved original."
+        },
+        {
+          "name": "notes", "paths": ["notes", "note"], "role": "fulltext",
+          "rationale": "Free text, zero to many per record; JSON calls it notes, XML repeats note elements, some with an author attribute."
+        }
+      ]
+    }
+  ]
+}

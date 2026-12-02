@@ -1,0 +1,15 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0018" synthetic="true">
+  <status>Open</status>
+  <severity>4</severity>
+  <reportedDate>20240224</reportedDate>
+  <site code="S-01">North Plant</site>
+  <reporter>Casey Testcase</reporter>
+  <tag>mechanical</tag>
+  <tag>electrical</tag>
+  <estimatedCost/>
+  <narrative>During the morning round the operator noticed that compressor 2 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+  <note author="Morgan Testcase">Follow-up: replaced the seal and tested under load for 28 minutes.</note>
+  <note>Supervisor asked for a second inspection before restart.</note>
+  <details><shift>day</shift><checklist><lockout>yes</lockout></checklist></details>
+</incident>

@@ -1,0 +1,15 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0005",
+    "status": "closed",
+    "severity": "high",
+    "reportedDate": "16/01/2024",
+    "closedDate": "2024-01-18",
+    "site": { "code": "S-03", "name": "Depot" },
+    "reporter": { "given": "Avery", "family": "Sample" },
+    "estimatedCost": 1025.5,
+    "narrative": "During the morning round the operator noticed that conveyor B was vibrating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "details": { "asset": { "type": "conveyor" }, "readings": [{ "t": "08:00", "psi": 35.5 }, { "t": "09:00", "psi": "n/a" }] }
+  }
+}

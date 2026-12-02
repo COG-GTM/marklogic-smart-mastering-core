@@ -1,0 +1,4184 @@
+{
+  "corpus" : "repo",
+  "synthetic" : false,
+  "description" : "The repository's own sample and test documents (not synthetic, not edited): the MarkLogic unit-test fixtures under src/test and the example data under examples/.",
+  "collections" : [ {
+    "name" : "person",
+    "documents" : 82,
+    "documentsByFormat" : {
+      "JSON" : 26,
+      "XML" : 56
+    },
+    "duplicateContentDocuments" : 21,
+    "recordRoots" : [ "/envelope/instance/MDM/Person/PersonType", "/MDM/Person/PersonType" ],
+    "recordsProfiled" : 59,
+    "recordsByFormat" : {
+      "JSON" : 13,
+      "XML" : 46
+    },
+    "rootShapes" : [ {
+      "root" : "/MDM",
+      "format" : "XML",
+      "documents" : 14,
+      "example" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml"
+    }, {
+      "root" : "/envelope",
+      "format" : "XML",
+      "documents" : 41,
+      "example" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml"
+    }, {
+      "root" : "/envelope",
+      "format" : "JSON",
+      "documents" : 24,
+      "example" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json"
+    }, {
+      "root" : "(empty)",
+      "format" : "JSON",
+      "documents" : 2,
+      "example" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/no-match.json"
+    }, {
+      "root" : "/blah",
+      "format" : "XML",
+      "documents" : 1,
+      "example" : "src/test/ml-modules/root/test/suites/matching/test-data/no-match.xml"
+    } ],
+    "notProfiled" : [ {
+      "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/no-match.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with (empty)"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-1.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-2.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-3.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-4.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc4.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/matching-json/test-data/no-match.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with (empty)"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/matching/test-data/no-match.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /blah"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/nested1.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/nested2.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc1.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc2.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested1.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested2.xml",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc1.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc2.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc3.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc4.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc5.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc6.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/sorting/test-data/doc7.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/target-entity/test-data/doc1.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    }, {
+      "uri" : "src/test/ml-modules/root/test/suites/target-entity/test-data/doc2.json",
+      "reason" : "NO_RECORD_ROOT",
+      "detail" : "none of [/envelope/instance/MDM/Person/PersonType, /MDM/Person/PersonType] exists; document starts with /envelope"
+    } ],
+    "fieldsByClassification" : {
+      "structured" : 18,
+      "semi-structured" : 33,
+      "unstructured" : 0
+    },
+    "ambiguitiesByCode" : {
+      "DIGITS_OR_DATE" : 2,
+      "MULTI_VALUED" : 7,
+      "NAMESPACE_VARIANT" : 29,
+      "NEVER_VALUED" : 3,
+      "NULLABLE" : 3,
+      "OPTIONAL" : 81,
+      "ROOT_SPECIFIC" : 4,
+      "TYPE_CONFLICT" : 7,
+      "XML_VS_JSON" : 40
+    },
+    "fields" : [ {
+      "path" : "PersonName",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 57,
+      "presenceRate" : 0.9661,
+      "cardinality" : "0..1",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 44
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 57 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonName/PersonNameType",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 57,
+      "presenceRate" : 0.9661,
+      "cardinality" : "0..1",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 44
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 57 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonName/PersonNameType/PersonSurName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 57,
+      "presenceRate" : 0.9661,
+      "cardinality" : "0..1",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 13
+        },
+        "XML" : {
+          "string" : 44
+        }
+      },
+      "formats" : {
+        "A(5)" : 47,
+        "A(8)" : 2,
+        "A(7)" : 8
+      },
+      "distinctValues" : 8,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 8,
+      "examples" : [ "JONES", "SWINDLEY", "DEMODEC" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 57 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonName/PersonNameType/PersonGivenName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 57,
+      "presenceRate" : 0.9661,
+      "cardinality" : "0..1",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 13
+        },
+        "XML" : {
+          "string" : 44
+        }
+      },
+      "formats" : {
+        "A(7)" : 42,
+        "A(6)" : 4,
+        "A(4)" : 5,
+        "A(8)" : 2,
+        "A(5)" : 4
+      },
+      "distinctValues" : 12,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 8,
+      "examples" : [ "LINDSEY", "MURIAL", "JILL" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 57 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 55,
+      "presenceRate" : 0.9322,
+      "cardinality" : "0..1",
+      "occurrences" : 55,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 55
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 44
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 55 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 55,
+      "presenceRate" : 0.9322,
+      "cardinality" : "0..n",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 46
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 2 of the 55 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/matching/test-data/doc4.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 55 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType/LocationState",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 55,
+      "presenceRate" : 0.9322,
+      "cardinality" : "0..n",
+      "occurrences" : 57,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 57
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        },
+        "XML" : {
+          "string" : 46
+        }
+      },
+      "formats" : {
+        "A(2)" : 57
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 2,
+      "maxLength" : 2,
+      "examples" : [ "OH", "TX", "MD" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 2 of the 55 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/matching/test-data/doc4.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 55 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType/AddressPrivateMailboxText",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 11
+        },
+        "XML" : {
+          "string(integer)" : 42
+        }
+      },
+      "formats" : {
+        "9(5)" : 16,
+        "9" : 2,
+        "9(4)" : 8,
+        "9(2)" : 25,
+        "9(3)" : 2
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 1,
+      "maxLength" : 5,
+      "examples" : [ "72980", "9", "9999" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType/AddressSecondaryUnitText",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        },
+        "XML" : {
+          "string" : 42
+        }
+      },
+      "formats" : {
+        "A(11)" : 16,
+        "A(7)" : 2,
+        "A(8)" : 10,
+        "A(4)" : 25
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 11,
+      "examples" : [ "LONDONDERRY", "DAYSTAR", "VIRGINIA" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType/LocationPostalCode",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 52,
+        "string" : 1
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 11
+        },
+        "XML" : {
+          "string(integer)" : 41,
+          "string" : 1
+        }
+      },
+      "formats" : {
+        "9(5)" : 47,
+        "9(9)" : 6
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 9,
+      "examples" : [ "45505", "75605", "215020000" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed integer x52, string x1",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "\"45505\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc3.xml",
+          "value" : "\"04101\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "JSON carries [number], XML carries [number, string]",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "\"45505\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"45505\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Address/AddressType/LocationCityName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        },
+        "XML" : {
+          "string" : 42
+        }
+      },
+      "formats" : {
+        "A(11)" : 16,
+        "A(8)" : 29,
+        "A(10)" : 6,
+        "A(7)" : 2
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 7,
+      "maxLength" : 11,
+      "examples" : [ "SPRINGFIELD", "LONGVIEW", "CUMBERLAND" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "IncidentCategoryCodeDate",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "empty" : 36,
+        "null" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "null" : 11
+        },
+        "XML" : {
+          "empty" : 36
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NEVER_VALUED",
+        "severity" : "WARN",
+        "detail" : "all 47 occurrences are null or empty; no type can be inferred",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "null"
+        }, {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "(empty)"
+        } ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "id",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 11
+        },
+        "XML" : {
+          "string(integer)" : 42
+        }
+      },
+      "formats" : {
+        "9(10)" : 46,
+        "9(3)" : 6,
+        "9(9)" : 1
+      },
+      "distinctValues" : 10,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 10,
+      "examples" : [ "6986792174", "9990936285", "199" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonBirthDate",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(date)" : 47
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(date)" : 11
+        },
+        "XML" : {
+          "string(date)" : 36
+        }
+      },
+      "formats" : {
+        "yyyyMMdd" : 47
+      },
+      "distinctValues" : 5,
+      "distinctValuesCapped" : false,
+      "minLength" : 8,
+      "maxLength" : 8,
+      "examples" : [ "19801001", "20170305", "20170910" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "DIGITS_OR_DATE",
+        "severity" : "INFO",
+        "detail" : "all 47 values are 8 digits that form a valid yyyyMMdd date; read as a date by inference only, nothing in the documents declares it",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "19801001"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonSex",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 25,
+      "presenceRate" : 0.4237,
+      "cardinality" : "0..1",
+      "occurrences" : 25,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 25
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 4
+        },
+        "XML" : {
+          "string" : 21
+        }
+      },
+      "formats" : {
+        "A" : 25
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 1,
+      "maxLength" : 1,
+      "examples" : [ "F", "M" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 25 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "CaseAmount",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(decimal)" : 36,
+        "decimal" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "decimal" : 11
+        },
+        "XML" : {
+          "string(decimal)" : 36
+        }
+      },
+      "formats" : {
+        "9(4).9(2)" : 9,
+        "9(4).9" : 27
+      },
+      "distinctValues" : 6,
+      "distinctValuesCapped" : false,
+      "minLength" : 6,
+      "maxLength" : 7,
+      "examples" : [ "4364.83", "2579.87", "1287.9" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "INFO",
+        "detail" : "JSON declares [decimal] natively; XML carries the same values as untyped text",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "\"4364.83\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "1287.9"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonSSNIdentification",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 42
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonSSNIdentification/PersonSSNIdentificationType",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 53
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 42
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 53,
+      "presenceRate" : 0.8983,
+      "cardinality" : "0..1",
+      "occurrences" : 53,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 52,
+        "string" : 1
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 11
+        },
+        "XML" : {
+          "string(integer)" : 41,
+          "string" : 1
+        }
+      },
+      "formats" : {
+        "9(9)" : 47,
+        "9(8)" : 6
+      },
+      "distinctValues" : 7,
+      "distinctValuesCapped" : false,
+      "minLength" : 8,
+      "maxLength" : 9,
+      "examples" : [ "393225353", "836706187", "73777777" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed integer x52, string x1",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "\"393225353\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc3.xml",
+          "value" : "\"004189867\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "JSON carries [number], XML carries [number, string]",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "\"393225353\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"393225353\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 53 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Revenues",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 47
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 36
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Revenues/RevenuesType",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 47
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 36
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "Revenues/RevenuesType/Revenue",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "empty" : 19,
+        "string(decimal)" : 4,
+        "string(integer)" : 22,
+        "null" : 2
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "empty" : 2,
+          "string(integer)" : 7,
+          "null" : 2
+        },
+        "XML" : {
+          "empty" : 17,
+          "string(decimal)" : 4,
+          "string(integer)" : 15
+        }
+      },
+      "formats" : {
+        "9(5).9(2)" : 4,
+        "9(4)" : 22
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 8,
+      "examples" : [ "15870.02", "56193.84", "4332" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NULLABLE",
+        "severity" : "INFO",
+        "detail" : "JSON null 2 times, empty element or empty string 19 times",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/matching-json/test-data/doc1.json",
+          "value" : "null"
+        }, {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "(empty)"
+        } ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "CaseStartDate",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 47,
+      "presenceRate" : 0.7966,
+      "cardinality" : "0..1",
+      "occurrences" : 47,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(date)" : 47
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(date)" : 11
+        },
+        "XML" : {
+          "string(date)" : 36
+        }
+      },
+      "formats" : {
+        "yyyyMMdd" : 47
+      },
+      "distinctValues" : 5,
+      "distinctValuesCapped" : false,
+      "minLength" : 8,
+      "maxLength" : 8,
+      "examples" : [ "20110406", "20170626", "20150901" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "DIGITS_OR_DATE",
+        "severity" : "INFO",
+        "detail" : "all 47 values are 8 digits that form a valid yyyyMMdd date; read as a date by inference only, nothing in the documents declares it",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "20110406"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 47 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/MDM",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 14,
+      "presenceRate" : 0.2373,
+      "cardinality" : "0..1",
+      "occurrences" : 14,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 14
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 14
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 14/46)",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "{object: Person}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 14 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/MDM/Person",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 14,
+      "presenceRate" : 0.2373,
+      "cardinality" : "0..1",
+      "occurrences" : 14,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 14
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 14
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 14/46)",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "{object: PersonType}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 14 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/MDM/Person/PersonType",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 14,
+      "presenceRate" : 0.2373,
+      "cardinality" : "0..1",
+      "occurrences" : 14,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 14
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 14
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 14/46)",
+        "evidence" : [ {
+          "uri" : "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+          "value" : "{object: PersonName, Address, IncidentCategoryCodeDate, id, PersonBirthDate, PersonSex, CaseAmount, PersonSSNIdentification, Revenues, CaseStartDate}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 14 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/id",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 43,
+      "presenceRate" : 0.7288,
+      "cardinality" : "0..n",
+      "occurrences" : 78,
+      "jsonArrayDocuments" : 11,
+      "types" : {
+        "string" : 78
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        },
+        "XML" : {
+          "string" : 58
+        }
+      },
+      "formats" : {
+        "A(3)9(3)A9-A(2)9(2)-9(4)-9A9(2)-9(3)A(4)9(4)A" : 15,
+        "9(2)A(3)9(3)-9A9(2)-9A9(2)-9(4)-9(2)A9(9)" : 11,
+        "9(2)A9A9(3)-9(4)-9(3)A-9(3)A-9A9A9A9A9A9A" : 23,
+        "A9(2)A9(4)-9A9(2)-9(2)A9-9(3)A-9(6)A(2)9A(3)" : 23,
+        "9(2)A9(2)A9(2)-9(2)A9-9(4)-9A(3)-A(2)9A(2)9A(4)9(2)" : 1,
+        "9(2)A(2)9A9(2)-9(3)A-9(4)-9A(3)-A9(3)A(4)9(2)A(2)" : 1,
+        "A9A(2)9(2)A(2)-9(2)A(2)-9A9(2)-9A9(2)-A9(4)A9A(3)9A" : 1,
+        "9(2)A9(2)A9(2)-9(3)A-9A(2)9-9(4)-9A9(2)A9A9A9A9" : 1,
+        "9A(2)9A(3)9-9(2)A(2)-9(2)A(2)-9(4)-A9A(5)9A(3)9" : 1,
+        "A9(5)A9-9(3)A-9(4)-A9(3)-9A9(2)A9A(2)9A9(2)" : 1
+      },
+      "distinctValues" : 10,
+      "distinctValuesCapped" : false,
+      "minLength" : 36,
+      "maxLength" : 36,
+      "examples" : [ "bbc806e4-ff00-4585-9d46-877edbc3248e", "66cbe731-7b56-4c91-9257-18a973008277", "87c2f600-7488-429a-862c-0b2a5f6c6e1e" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 35 of the 43 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 43 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 43,
+      "presenceRate" : 0.7288,
+      "cardinality" : "0..1",
+      "occurrences" : 43,
+      "jsonArrayDocuments" : 11,
+      "types" : {
+        "object" : 43
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 11
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 43 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 32,
+      "presenceRate" : 0.5424,
+      "cardinality" : "0..1",
+      "occurrences" : 32,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 32
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 32/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "{object: name, import-id, user, dateTime}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 32 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/name",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 32,
+      "presenceRate" : 0.5424,
+      "cardinality" : "0..1",
+      "occurrences" : 32,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 32
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 32
+        }
+      },
+      "formats" : {
+        "A(6)9" : 30,
+        "A(3)" : 1,
+        "A(6)" : 1
+      },
+      "distinctValues" : 6,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 7,
+      "examples" : [ "SOURCE1", "SOURCE2", "SOURCE4" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 32/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "\"SOURCE1\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 32 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/import-id",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 30,
+      "presenceRate" : 0.5085,
+      "cardinality" : "0..1",
+      "occurrences" : 30,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 28,
+        "empty" : 2
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 28,
+          "empty" : 2
+        }
+      },
+      "formats" : {
+        "A(3)-A(6)-9A(2)9(5)-A(2)9A-9(2)A9-A9(2)A-9A9(2)A9(4)A9(2)" : 9,
+        "A(3)-A(6)-A9(5)A(2)-A9A9-9A9(2)-9A(2)9-A9(3)A(2)9(3)A9A" : 17,
+        "A(3)-A(6)-9(2)A9(2)A9(2)-9(2)A9-9(4)-9A(3)-A(2)9A(2)9A(4)9(2)" : 1,
+        "A(3)-A(6)-9(2)A(2)9A9(2)-9(3)A-9(4)-9A(3)-A9(3)A(4)9(2)A(2)" : 1
+      },
+      "distinctValues" : 6,
+      "distinctValuesCapped" : false,
+      "minLength" : 47,
+      "maxLength" : 47,
+      "examples" : [ "mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04", "mdm-import-b96735af-f7c3-4f95-9ea1-f884bc395e0f", "mdm-import-81b59b94-10e5-4034-8ccc-df7af5ddac01" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 30/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "\"mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 30 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NULLABLE",
+        "severity" : "INFO",
+        "detail" : "JSON null 0 times, empty element or empty string 2 times",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/doc1.xml",
+          "value" : "(empty)"
+        } ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/user",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 30,
+      "presenceRate" : 0.5085,
+      "cardinality" : "0..1",
+      "occurrences" : 30,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 30
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 30
+        }
+      },
+      "formats" : {
+        "A(5)" : 30
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "admin" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 30/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "\"admin\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 30 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/dateTime",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 30,
+      "presenceRate" : 0.5085,
+      "cardinality" : "0..1",
+      "occurrences" : 30,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(dateTime)" : 30
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(dateTime)" : 30
+        }
+      },
+      "formats" : {
+        "ISO-8601 offset" : 30
+      },
+      "distinctValues" : 6,
+      "distinctValuesCapped" : false,
+      "minLength" : 25,
+      "maxLength" : 32,
+      "examples" : [ "2018-04-26T16:40:02.1386Z", "2018-04-26T16:40:16.760311Z", "2018-05-17T14:52:21.004498Z" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 30/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "\"2018-04-26T16:40:02.1386Z\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 30 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 38,
+      "presenceRate" : 0.6441,
+      "cardinality" : "0..1",
+      "occurrences" : 32,
+      "jsonArrayDocuments" : 6,
+      "types" : {
+        "empty" : 29,
+        "object" : 3
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "empty" : 29,
+          "object" : 3
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 38 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NULLABLE",
+        "severity" : "INFO",
+        "detail" : "JSON null 0 times, empty element or empty string 29 times",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "(empty)"
+        } ]
+      } ]
+    }, {
+      "path" : "/envelope/instance",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/MDM",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/MDM/Person",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/MDM/Person/PersonType",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 45,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 45
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 13
+        },
+        "XML" : {
+          "object" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/attachments",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 45,
+      "presenceRate" : 0.7627,
+      "cardinality" : "0..1",
+      "occurrences" : 32,
+      "jsonArrayDocuments" : 13,
+      "types" : {
+        "empty" : 32
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "empty" : 32
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 45 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NEVER_VALUED",
+        "severity" : "WARN",
+        "detail" : "all 32 occurrences are null or empty; no type can be inferred",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+          "value" : "(empty)"
+        } ]
+      } ]
+    }, {
+      "path" : "Blank",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 1,
+      "presenceRate" : 0.0169,
+      "cardinality" : "0..1",
+      "occurrences" : 1,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "empty" : 1
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "empty" : 1
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 1/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "(empty)"
+        } ]
+      }, {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (1 of 45); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 1 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NEVER_VALUED",
+        "severity" : "WARN",
+        "detail" : "all 1 occurrences are null or empty; no type can be inferred",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "(empty)"
+        } ]
+      } ]
+    }, {
+      "path" : "CustomThing",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 33,
+      "presenceRate" : 0.5593,
+      "cardinality" : "0..1",
+      "occurrences" : 33,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 33
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 11
+        },
+        "XML" : {
+          "string(integer)" : 22
+        }
+      },
+      "formats" : {
+        "9" : 33
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 1,
+      "maxLength" : 1,
+      "examples" : [ "1", "2", "3" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (33 of 45); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 33 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "ArrayOfVariousThings",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 5,
+      "presenceRate" : 0.0847,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 5,
+      "types" : {
+        "string" : 5,
+        "integer" : 2,
+        "boolean" : 2
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 5,
+          "integer" : 2,
+          "boolean" : 2
+        }
+      },
+      "formats" : {
+        "A(6)" : 5
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 2,
+      "maxLength" : 6,
+      "examples" : [ "string", "42", "true" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x5, integer x2, boolean x2",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "true"
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "42"
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"string\""
+        } ]
+      }, {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 2 of the 5 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 5/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"string\""
+        } ]
+      }, {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (5 of 45); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 5 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/name",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.1864,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(6)9" : 11
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 7,
+      "maxLength" : 7,
+      "examples" : [ "SOURCE1", "SOURCE2", "SOURCE3" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 11/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"SOURCE1\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/import-id",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.1864,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(3)-A(6)-9A(2)9(5)-A(2)9A-9(2)A9-A9(2)A-9A9(2)A9(4)A9(2)" : 4,
+        "A(3)-A(6)-A9(5)A(2)-A9A9-9A9(2)-9A(2)9-A9(3)A(2)9(3)A9A" : 7
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 47,
+      "maxLength" : 47,
+      "examples" : [ "mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04", "mdm-import-b96735af-f7c3-4f95-9ea1-f884bc395e0f", "mdm-import-a96735af-f7c3-4f95-9ea1-f884bc395e0f" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 11/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/user",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.1864,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 11
+        }
+      },
+      "formats" : {
+        "A(5)" : 11
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "admin" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 11/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"admin\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/dateTime",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 11,
+      "presenceRate" : 0.1864,
+      "cardinality" : "0..1",
+      "occurrences" : 11,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(dateTime)" : 11
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(dateTime)" : 11
+        }
+      },
+      "formats" : {
+        "ISO-8601 offset" : 11
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 25,
+      "maxLength" : 27,
+      "examples" : [ "2018-04-26T16:40:02.1386Z", "2018-04-26T16:40:16.760311Z", "2018-04-26T16:55:00.760311Z" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 11/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+          "value" : "\"2018-04-26T16:40:02.1386Z\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 11 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 7,
+      "presenceRate" : 0.1186,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 7,
+      "types" : {
+        "object" : 9
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 9
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 3 of the 7 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 7/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "{object: subject, predicate, object}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 7 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/info",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 17,
+      "presenceRate" : 0.2881,
+      "cardinality" : "0..1",
+      "occurrences" : 17,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 17
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 7
+        },
+        "XML" : {
+          "object" : 10
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 17 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/info/title",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 17,
+      "presenceRate" : 0.2881,
+      "cardinality" : "0..1",
+      "occurrences" : 17,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 17
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 7
+        },
+        "XML" : {
+          "string" : 10
+        }
+      },
+      "formats" : {
+        "A(7)" : 7,
+        "A(3)" : 10
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 7,
+      "examples" : [ "Example", "MDM" ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 17 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/instance/info/version",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 17,
+      "presenceRate" : 0.2881,
+      "cardinality" : "0..1",
+      "occurrences" : 17,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 17
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 7
+        },
+        "XML" : {
+          "string" : 10
+        }
+      },
+      "formats" : {
+        "9.9.9" : 17
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "1.0.0" ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 17 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "OnlyOne",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 5,
+      "presenceRate" : 0.0847,
+      "cardinality" : "0..1",
+      "occurrences" : 5,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 5
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(integer)" : 5
+        }
+      },
+      "formats" : {
+        "9" : 5
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 1,
+      "maxLength" : 1,
+      "examples" : [ "1", "2", "3" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 5/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.xml",
+          "value" : "\"1\""
+        } ]
+      }, {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /envelope/instance/MDM/Person/PersonType (5 of 45); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 5 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/meta",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 1
+        },
+        "XML" : {
+          "object" : 2
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/meta/PersonSurName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 1
+        },
+        "XML" : {
+          "string" : 2
+        }
+      },
+      "formats" : {
+        "A(5)" : 3
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 5,
+      "examples" : [ "JONES" ],
+      "namespaces" : [ "(none)", "document:namespace" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      }, {
+        "code" : "NAMESPACE_VARIANT",
+        "severity" : "INFO",
+        "detail" : "same element name in 2 XML namespaces: [(none), document:namespace]",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/unconfigured",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1017,
+      "cardinality" : "0..1",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 3
+        },
+        "XML" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(12)_A(5)_9A" : 6
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 21,
+      "maxLength" : 21,
+      "examples" : [ "unconfigured value 1a", "unconfigured value 2a", "unconfigured value 3a" ],
+      "namespaces" : [ "http://marklogic.com/entity-services" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/shallow",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1017,
+      "cardinality" : "0..1",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 3
+        },
+        "XML" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(7)_A(5)_9" : 6
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 15,
+      "maxLength" : 15,
+      "examples" : [ "shallow value 1", "shallow value 2", "shallow value 3" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1017,
+      "cardinality" : "0..1",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 3
+        },
+        "XML" : {
+          "object" : 3
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1017,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 9
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 3
+        },
+        "XML" : {
+          "object" : 6
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 3 of the 6 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/has",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 3
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "{object: a}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/has/a",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 3
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "{object: deep}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/has/a/deep",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 3
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "{object: path}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/has/a/deep/path",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(4)_A(5)_9" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 12,
+      "maxLength" : 12,
+      "examples" : [ "deep value 1", "deep value 2", "deep value 3" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"deep value 1\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/unconfigured",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 6,
+      "presenceRate" : 0.1017,
+      "cardinality" : "0..1",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 3
+        },
+        "XML" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(12)_A(5)_9A" : 6
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 21,
+      "maxLength" : 21,
+      "examples" : [ "unconfigured value 1b", "unconfigured value 2b", "unconfigured value 3b" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 6 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple/subject",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 9
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 9
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(7)-A(5)" : 6,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(11)" : 1,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(8)" : 2
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 37,
+      "maxLength" : 42,
+      "examples" : [ "http://marklogic.com/sm-core/lindsey-jones", "http://marklogic.com/sm-core/springfield", "http://marklogic.com/sm-core/scranton" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"http://marklogic.com/sm-core/lindsey-jones\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple/predicate",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 9
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 9
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(5)-A(2)" : 3,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(3)" : 3,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(2)-A(2)" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 32,
+      "maxLength" : 37,
+      "examples" : [ "http://marklogic.com/sm-core/lives-in", "http://marklogic.com/sm-core/ssn", "http://marklogic.com/sm-core/is-in" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"http://marklogic.com/sm-core/lives-in\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple/object",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3,
+        "object" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 3,
+          "object" : 6
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(7).A(3)/A(8)/A(11),_A(4)" : 1,
+        "A(4):/(2)A(7).A(3)/A(8)/A(8),_A(12)" : 2
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 45,
+      "maxLength" : 50,
+      "examples" : [ "http://dbpedia.org/resource/Springfield,_Ohio", "http://dbpedia.org/resource/Scranton,_Pennsylvania" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x3, object x6",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "{object: value, datatype}"
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"http://dbpedia.org/resource/Springfield,_Ohio\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"http://dbpedia.org/resource/Springfield,_Ohio\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple/object/value",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 3,
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string(integer)" : 3,
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "9(9)" : 3,
+        "A(4)" : 1,
+        "A(12)" : 2
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 12,
+      "examples" : [ "393225353", "Ohio", "Pennsylvania" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed integer x3, string x3",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"393225353\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"Ohio\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"393225353\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triple/object/datatype",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 6
+        }
+      },
+      "formats" : {
+        "A(2):A(6)" : 6
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 9,
+      "maxLength" : 9,
+      "examples" : [ "xs:string" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in JSON documents (JSON 3/13, XML 0/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+          "value" : "\"xs:string\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/one-first",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 4,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(dateTime)" : 4
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(dateTime)" : 4
+        }
+      },
+      "formats" : {
+        "ISO-8601 offset" : 4
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 25,
+      "maxLength" : 25,
+      "examples" : [ "2018-04-26T16:40:02.1386Z", "2017-04-26T16:40:02.1386Z" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "MULTI_VALUED",
+        "severity" : "WARN",
+        "detail" : "more than one value in 1 of the 3 records that have it, exactly one in the rest",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "more than one value"
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"2018-04-26T16:40:02.1386Z\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/sources/source/two-first",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(dateTime)" : 3
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(dateTime)" : 3
+        }
+      },
+      "formats" : {
+        "ISO-8601 offset" : 3
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 25,
+      "maxLength" : 25,
+      "examples" : [ "2017-04-26T16:40:02.1386Z", "2018-04-26T16:40:02.1386Z" ],
+      "namespaces" : [ "http://marklogic.com/smart-mastering" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"2017-04-26T16:40:02.1386Z\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/a",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 6
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 6
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "has" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "{object: deep}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/a/deep",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 6
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 6
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "{object: path}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/a/deep/path",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(4)_A(5)_9" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 12,
+      "maxLength" : 12,
+      "examples" : [ "deep value 1", "deep value 2", "deep value 3" ],
+      "namespaces" : [ "(none)" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"deep value 1\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/headers/custom/this/a/deep/ns",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..1",
+      "occurrences" : 3,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "A(8)_A(5)_9" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 16,
+      "maxLength" : 16,
+      "examples" : [ "endswith value 1", "endswith value 2", "endswith value 3" ],
+      "namespaces" : [ "endswith" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"endswith value 1\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 9
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "object" : 9
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ "http://marklogic.com/semantics" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "{object: subject, predicate, object}"
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple/subject",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 9
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 9
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(7)-A(5)" : 6,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(11)" : 1,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(8)" : 2
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 37,
+      "maxLength" : 42,
+      "examples" : [ "http://marklogic.com/sm-core/lindsey-jones", "http://marklogic.com/sm-core/springfield", "http://marklogic.com/sm-core/scranton" ],
+      "namespaces" : [ "http://marklogic.com/semantics" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"http://marklogic.com/sm-core/lindsey-jones\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple/predicate",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 9
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 9
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(5)-A(2)" : 3,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(3)" : 3,
+        "A(4):/(2)A(9).A(3)/A(2)-A(4)/A(2)-A(2)" : 3
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 32,
+      "maxLength" : 37,
+      "examples" : [ "http://marklogic.com/sm-core/lives-in", "http://marklogic.com/sm-core/ssn", "http://marklogic.com/sm-core/is-in" ],
+      "namespaces" : [ "http://marklogic.com/semantics" ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"http://marklogic.com/sm-core/lives-in\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple/object",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 9,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 3,
+        "object" : 6
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 3,
+          "object" : 6
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(7).A(3)/A(8)/A(11),_A(4)" : 1,
+        "A(4):/(2)A(7).A(3)/A(8)/A(8),_A(12)" : 2
+      },
+      "distinctValues" : 2,
+      "distinctValuesCapped" : false,
+      "minLength" : 45,
+      "maxLength" : 50,
+      "examples" : [ "http://dbpedia.org/resource/Springfield,_Ohio", "http://dbpedia.org/resource/Scranton,_Pennsylvania" ],
+      "namespaces" : [ "http://marklogic.com/semantics" ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed string x3, object x6",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "{object: @datatype, #text}"
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"http://dbpedia.org/resource/Springfield,_Ohio\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"http://dbpedia.org/resource/Springfield,_Ohio\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple/object/@datatype",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 6
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string" : 6
+        }
+      },
+      "formats" : {
+        "A(4):/(2)A(3).A9.A(3)/9(4)/A(9)#A(6)" : 6
+      },
+      "distinctValues" : 1,
+      "distinctValuesCapped" : false,
+      "minLength" : 39,
+      "maxLength" : 39,
+      "examples" : [ "http://www.w3.org/2001/XMLSchema#string" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"http://www.w3.org/2001/XMLSchema#string\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/envelope/triples/triple/object/#text",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 3,
+      "presenceRate" : 0.0508,
+      "cardinality" : "0..n",
+      "occurrences" : 6,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string(integer)" : 3,
+        "string" : 3
+      },
+      "typesByFormat" : {
+        "XML" : {
+          "string(integer)" : 3,
+          "string" : 3
+        }
+      },
+      "formats" : {
+        "9(9)" : 3,
+        "A(4)" : 1,
+        "A(12)" : 2
+      },
+      "distinctValues" : 3,
+      "distinctValuesCapped" : false,
+      "minLength" : 4,
+      "maxLength" : 12,
+      "examples" : [ "393225353", "Ohio", "Pennsylvania" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "TYPE_CONFLICT",
+        "severity" : "WARN",
+        "detail" : "observed integer x3, string x3",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"393225353\""
+        }, {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"Ohio\""
+        } ]
+      }, {
+        "code" : "XML_VS_JSON",
+        "severity" : "WARN",
+        "detail" : "path exists only in XML documents (JSON 0/13, XML 3/46)",
+        "evidence" : [ {
+          "uri" : "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+          "value" : "\"393225353\""
+        } ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 3 of 59 records",
+        "evidence" : [ ]
+      } ]
+    } ]
+  }, {
+    "name" : "organization",
+    "documents" : 40,
+    "documentsByFormat" : {
+      "JSON" : 40
+    },
+    "duplicateContentDocuments" : 0,
+    "recordRoots" : [ "/organization", "/org" ],
+    "recordsProfiled" : 40,
+    "recordsByFormat" : {
+      "JSON" : 40
+    },
+    "rootShapes" : [ {
+      "root" : "/organization",
+      "format" : "JSON",
+      "documents" : 20,
+      "example" : "examples/dhf-flow/data/Organizations/Source1/org1.json"
+    }, {
+      "root" : "/org",
+      "format" : "JSON",
+      "documents" : 20,
+      "example" : "examples/dhf-flow/data/Organizations/Source2/orgA.json"
+    } ],
+    "notProfiled" : [ ],
+    "fieldsByClassification" : {
+      "structured" : 7,
+      "semi-structured" : 2,
+      "unstructured" : 3
+    },
+    "ambiguitiesByCode" : {
+      "OPTIONAL" : 15,
+      "ROOT_SPECIFIC" : 13
+    },
+    "fields" : [ {
+      "path" : "orgName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A(5)" : 2,
+        "A(8)" : 3,
+        "A(7)" : 8,
+        "A(3)" : 1,
+        "A(9)" : 3,
+        "A(6)" : 3
+      },
+      "distinctValues" : 20,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 9,
+      "examples" : [ "Besto", "Glasstep", "Digigen" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "type",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A(3)_A(6)" : 6,
+        "A(9)" : 5,
+        "A(6)_A(6)" : 5,
+        "A(3)_A(3)_A(6)" : 4
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 9,
+      "maxLength" : 14,
+      "examples" : [ "For Profit", "Nonprofit", "Public Sector" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "form",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A_A(4)" : 12,
+        "A(4)_A(10)" : 4,
+        "A(3)" : 4
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 3,
+      "maxLength" : 15,
+      "examples" : [ "C Corp", "S Corp", "Sole Proprietor" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "mission",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "text" : 20
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 20,
+      "distinctValuesCapped" : false,
+      "minLength" : 137,
+      "maxLength" : 474,
+      "examples" : [ "Excepteur deserunt proident consectetur fugiat. Proident nostrud paria...", "Labore irure excepteur eu sunt laborum ullamco do. Culpa in ut anim ul...", "Aliquip tempor officia nostrud adipisicing id esse fugiat. Lorem occae..." ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "offices",
+      "classification" : "semi-structured",
+      "container" : true,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..n",
+      "occurrences" : 74,
+      "jsonArrayDocuments" : 20,
+      "types" : {
+        "object" : 74
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 74
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "offices/officeName",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..n",
+      "occurrences" : 74,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 74
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 74
+        }
+      },
+      "formats" : {
+        "A(11)" : 4,
+        "A(9)" : 5,
+        "A(5)" : 7,
+        "A(4)" : 12,
+        "A(12)" : 5,
+        "A(2)" : 15,
+        "A(3)" : 7,
+        "A(6)" : 7,
+        "A(13)" : 2,
+        "A(8)" : 4,
+        "A(7)" : 5,
+        "A(10)" : 1
+      },
+      "distinctValues" : 40,
+      "distinctValuesCapped" : false,
+      "minLength" : 2,
+      "maxLength" : 13,
+      "examples" : [ "Adipisicing", "Excepteur", "Consectetur" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "offices/phone",
+      "classification" : "semi-structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..n",
+      "occurrences" : 74,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 74
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 74
+        }
+      },
+      "formats" : {
+        "+9_(9(3))_9(3)-9(4)" : 74
+      },
+      "distinctValues" : 74,
+      "distinctValuesCapped" : false,
+      "minLength" : 17,
+      "maxLength" : 17,
+      "examples" : [ "+1 (893) 576-2744", "+1 (829) 478-3966", "+1 (973) 443-3885" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "offices/address",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..n",
+      "occurrences" : 74,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 74
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "text" : 74
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 74,
+      "distinctValuesCapped" : false,
+      "minLength" : 35,
+      "maxLength" : 63,
+      "examples" : [ "897 Bryant Street, Gilmore, Delaware, 5147", "257 Taylor Street, Chaparrito, Oregon, 6645", "799 Woodruff Avenue, Carlos, Georgia, 8306" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /organization (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/organization",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 20
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "companyName",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A(5)" : 4,
+        "A(7)" : 3,
+        "A(8)" : 5,
+        "A(6)" : 3,
+        "A(9)" : 5
+      },
+      "distinctValues" : 20,
+      "distinctValuesCapped" : false,
+      "minLength" : 5,
+      "maxLength" : 9,
+      "examples" : [ "Besto", "Portico", "Eternis" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "intent",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A(3)_A(6)" : 8,
+        "A(3)_A(3)_A(6)" : 7,
+        "A(6)_A(6)" : 2,
+        "A(9)" : 3
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 9,
+      "maxLength" : 14,
+      "examples" : [ "For Profit", "Not For Profit", "Public Sector" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "taxStructure",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "A(10)-A_A(11)" : 12,
+        "A(7)_A(9)_A(7)" : 6,
+        "A(4)_A(10)" : 2
+      },
+      "distinctValues" : 4,
+      "distinctValuesCapped" : false,
+      "minLength" : 15,
+      "maxLength" : 25,
+      "examples" : [ "subchapter-c corporation", "limited liability company", "subchapter-s corporation" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "missionStatement",
+      "classification" : "unstructured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "text" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "text" : 20
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 20,
+      "distinctValuesCapped" : false,
+      "minLength" : 191,
+      "maxLength" : 584,
+      "examples" : [ "In minim sunt ipsum reprehenderit do. Culpa incididunt enim est elit. ...", "Sint tempor elit culpa magna duis anim Lorem sunt esse. Aliquip non re...", "Ex est ex nisi minim ad eu sint id. Ipsum aliqua deserunt voluptate eu..." ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "primaryPhone",
+      "classification" : "structured",
+      "container" : false,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "string" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "string" : 20
+        }
+      },
+      "formats" : {
+        "+9_(9(3))_9(3)-9(4)" : 20
+      },
+      "distinctValues" : 20,
+      "distinctValuesCapped" : false,
+      "minLength" : 17,
+      "maxLength" : 17,
+      "examples" : [ "+1 (922) 599-3216", "+1 (902) 434-2432", "+1 (942) 536-2136" ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "ROOT_SPECIFIC",
+        "severity" : "INFO",
+        "detail" : "only in records rooted at /org (20 of 20); a differently named field may carry the same meaning under the other roots",
+        "evidence" : [ ]
+      }, {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    }, {
+      "path" : "/org",
+      "classification" : "structured",
+      "container" : true,
+      "documentsPresent" : 20,
+      "presenceRate" : 0.5,
+      "cardinality" : "0..1",
+      "occurrences" : 20,
+      "jsonArrayDocuments" : 0,
+      "types" : {
+        "object" : 20
+      },
+      "typesByFormat" : {
+        "JSON" : {
+          "object" : 20
+        }
+      },
+      "formats" : { },
+      "distinctValues" : 0,
+      "distinctValuesCapped" : false,
+      "minLength" : null,
+      "maxLength" : null,
+      "examples" : [ ],
+      "namespaces" : [ ],
+      "ambiguities" : [ {
+        "code" : "OPTIONAL",
+        "severity" : "INFO",
+        "detail" : "present in 20 of 40 records",
+        "evidence" : [ ]
+      } ]
+    } ]
+  } ]
+}

@@ -1,0 +1,16 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0043",
+    "status": "Open",
+    "severity": "4",
+    "reportedDate": "9 May 2024",
+    "site": "S-02",
+    "reporter": "Casey Testcase",
+    "tags": "mechanical",
+    "estimatedCost": null,
+    "narrative": "During the morning round the operator noticed that compressor 2 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": "Spare part ordered, expected within 4 working days.",
+    "details": { "shift": "night", "checklist": { "lockout": true, "permit": "P-143" } }
+  }
+}

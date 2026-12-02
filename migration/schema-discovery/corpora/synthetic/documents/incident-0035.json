@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0035",
+    "status": "in-progress",
+    "severity": "1",
+    "reportedDate": "15 Apr 2024",
+    "site": { "code": "S-03", "name": "Depot" },
+    "reporter": "Avery Placeholder",
+    "estimatedCost": 1775.5,
+    "narrative": "During the morning round the operator noticed that generator 3 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "details": { "shift": "night", "checklist": { "lockout": true, "permit": "P-135" } }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "corpus": "repo",
+  "synthetic": false,
+  "description": "The repository's own sample and test documents (not synthetic, not edited): the MarkLogic unit-test fixtures under src/test and the example data under examples/.",
+  "base": "../../../..",
+  "collections": [
+    {
+      "name": "person",
+      "include": [
+        "src/test/ml-modules/root/test/suites/*/test-data/{doc,namespaced-doc,content,cross-match-merge-doc-,nested,unsourced-doc-}[0-9]*.{xml,json}",
+        "src/test/ml-modules/root/test/suites/*/test-data/no-match.{xml,json}",
+        "examples/*/data/Persons/**/*.xml"
+      ],
+      "recordRoots": ["/envelope/instance/MDM/Person/PersonType", "/MDM/Person/PersonType"]
+    },
+    {
+      "name": "organization",
+      "include": ["examples/dhf-flow/data/Organizations/**/*.json"],
+      "recordRoots": ["/organization", "/org"]
+    }
+  ]
+}

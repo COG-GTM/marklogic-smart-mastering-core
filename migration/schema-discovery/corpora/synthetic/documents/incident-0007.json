@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0007",
+    "status": "Open",
+    "severity": "3",
+    "site": "S-02",
+    "reporter": { "given": "Riley", "family": "Sample" },
+    "tags": "recurring",
+    "estimatedCost": "USD 770",
+    "narrative": "During the morning round the operator noticed that compressor 2 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": "Spare part ordered, expected within 4 working days."
+  }
+}

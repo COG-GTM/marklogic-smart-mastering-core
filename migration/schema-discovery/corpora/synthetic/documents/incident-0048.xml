@@ -1,0 +1,16 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0048" synthetic="true">
+  <status>closed</status>
+  <severity>4</severity>
+  <reportedDate>2024-05-24</reportedDate>
+  <closedDate>2024-05-26</closedDate>
+  <site code="S-01">North Plant</site>
+  <reporter>Demo, Casey</reporter>
+  <tag>safety</tag>
+  <tag>mechanical</tag>
+  <estimatedCost/>
+  <narrative>During the morning round the operator noticed that <equipment>pump 4</equipment> was <symptom>leaking</symptom>. The unit was isolated and a work request was raised for the next shift. <emphasis>No injuries</emphasis> were reported.</narrative>
+  <note author="Demo, Morgan">Follow-up: replaced the seal and tested under load for 58 minutes.</note>
+  <note>Supervisor asked for a second inspection before restart.</note>
+  <details><asset><type>pump</type><serial>SN-1048</serial></asset></details>
+</incident>

@@ -1,0 +1,14 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0015",
+    "status": "open",
+    "severity": "1",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": { "given": "Avery", "family": "Testcase" },
+    "tags": ["recurring", "safety"],
+    "estimatedCost": 1275.5,
+    "narrative": "During the morning round the operator noticed that valve 12 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 25 minutes.", "Supervisor asked for a second inspection before restart."]
+  }
+}

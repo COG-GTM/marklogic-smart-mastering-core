@@ -1,0 +1,23 @@
+{
+  "corpus" : "repo",
+  "entities" : [ {
+    "entity" : "person",
+    "documents" : 82,
+    "loaded" : 57,
+    "rejectedDocuments" : 25,
+    "rejectRows" : 25,
+    "rejectsByReason" : {
+      "CARDINALITY" : 2,
+      "NO_RECORD_ROOT" : 23
+    },
+    "indexed" : 57
+  }, {
+    "entity" : "organization",
+    "documents" : 40,
+    "loaded" : 40,
+    "rejectedDocuments" : 0,
+    "rejectRows" : 0,
+    "rejectsByReason" : { },
+    "indexed" : 40
+  } ]
+}

@@ -1,0 +1,370 @@
+### GET /api/entities
+[
+    {
+        "entity": "person",
+        "corpus": "repo",
+        "synthetic": false,
+        "description": "Person records from the repository's own test fixtures and example data. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+        "schema": "/api/entities/person/schema",
+        "dictionary": "/api/entities/person/dictionary",
+        "records": "/api/entities/person/records"
+    },
+    {
+        "entity": "organization",
+        "corpus": "repo",
+        "synthetic": false,
+        "description": "Organization records from examples/dhf-flow, delivered by two sources that name the same things differently. Reviewed decisions.",
+        "schema": "/api/entities/organization/schema",
+        "dictionary": "/api/entities/organization/dictionary",
+        "records": "/api/entities/organization/records"
+    },
+    {
+        "entity": "incident",
+        "corpus": "synthetic",
+        "synthetic": true,
+        "description": "SYNTHETIC equipment-incident reports. Reviewed decisions: started from the profiler's decisions.proposed.json and edited by hand.",
+        "schema": "/api/entities/incident/schema",
+        "dictionary": "/api/entities/incident/dictionary",
+        "records": "/api/entities/incident/records"
+    }
+]
+
+### GET /api/entities/incident/records?q=overheating&filter=status:open&limit=2
+{
+    "entity": "incident",
+    "q": "overheating",
+    "filters": [
+        "status:open"
+    ],
+    "total": 3,
+    "offset": 0,
+    "limit": 2,
+    "fullTextHitsCapped": false,
+    "items": [
+        {
+            "score": 1.2355996,
+            "highlights": {
+                "narrative": [
+                    "During the morning round the operator noticed that valve 12 was <em>overheating</em>."
+                ]
+            },
+            "record": {
+                "doc_id": "9667c6530de38d8a",
+                "doc_uri": "documents/incident-0002.xml",
+                "source_format": "XML",
+                "record_root": "/incident",
+                "incident_id": "INC-0002",
+                "status": "open",
+                "severity": 3,
+                "reported_date": "2024-01-07",
+                "closed_date": null,
+                "variable": {
+                    "site": {
+                        "#text": "Depot",
+                        "@code": "S-03"
+                    },
+                    "reporter": "Riley Example",
+                    "_unmapped": {
+                        "details": {
+                            "shift": "day",
+                            "checklist": {
+                                "lockout": "yes"
+                            }
+                        },
+                        "@synthetic": "true"
+                    },
+                    "estimated_cost": "USD 720"
+                },
+                "fulltext": {
+                    "narrative": [
+                        "During the morning round the operator noticed that valve 12 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported."
+                    ]
+                }
+            }
+        },
+        {
+            "score": 1.2355996,
+            "highlights": {
+                "narrative": [
+                    "During the morning round the operator noticed that valve 12 was <em>overheating</em>."
+                ]
+            },
+            "record": {
+                "doc_id": "e8bc35783632807b",
+                "doc_uri": "documents/incident-0026.xml",
+                "source_format": "XML",
+                "record_root": "/incident",
+                "incident_id": "INC-0026",
+                "status": "open",
+                "severity": 2,
+                "reported_date": "2024-03-19",
+                "closed_date": null,
+                "variable": {
+                    "site": {
+                        "#text": "Depot",
+                        "@code": "S-03"
+                    },
+                    "reporter": "Jordan Example",
+                    "_unmapped": {
+                        "details": {
+                            "shift": "day",
+                            "checklist": {
+                                "lockout": "yes"
+                            }
+                        },
+                        "@synthetic": "true"
+                    },
+                    "estimated_cost": "1,226.00"
+                },
+                "fulltext": {
+                    "narrative": [
+                        "During the morning round the operator noticed that valve 12 was overheating. The unit was isolated and a work request was raised for the next shift. No injuries were reported."
+                    ]
+                }
+            }
+        }
+    ]
+}
+
+### GET /api/entities/organization/records?q=Excepteur%20deserunt&filter=name:Besto&limit=1
+{
+    "entity": "organization",
+    "q": "Excepteur deserunt",
+    "filters": [
+        "name:Besto"
+    ],
+    "total": 1,
+    "offset": 0,
+    "limit": 1,
+    "fullTextHitsCapped": false,
+    "items": [
+        {
+            "score": 1.6389,
+            "highlights": {
+                "mission": [
+                    "<em>Excepteur</em> <em>deserunt</em> proident consectetur fugiat."
+                ]
+            },
+            "record": {
+                "doc_id": "7a169e30db0c0843",
+                "doc_uri": "examples/dhf-flow/data/Organizations/Source1/org1.json",
+                "source_format": "JSON",
+                "record_root": "/organization",
+                "name": "Besto",
+                "org_type": "For Profit",
+                "legal_form": "C Corp",
+                "primary_phone": null,
+                "variable": {
+                    "offices": [
+                        {
+                            "phone": "+1 (893) 576-2744",
+                            "address": "897 Bryant Street, Gilmore, Delaware, 5147",
+                            "officeName": "Adipisicing"
+                        },
+                        {
+                            "phone": "+1 (829) 478-3966",
+                            "address": "257 Taylor Street, Chaparrito, Oregon, 6645",
+                            "officeName": "Excepteur"
+                        },
+                        {
+                            "phone": "+1 (973) 443-3885",
+                            "address": "799 Woodruff Avenue, Carlos, Georgia, 8306",
+                            "officeName": "Consectetur"
+                        },
+                        {
+                            "phone": "+1 (938) 491-3184",
+                            "address": "882 Howard Alley, Martell, North Dakota, 554",
+                            "officeName": "Velit"
+                        }
+                    ]
+                },
+                "fulltext": {
+                    "mission": [
+                        "Excepteur deserunt proident consectetur fugiat. Proident nostrud pariatur elit ipsum exercitation reprehenderit dolor aliqua. Aliquip id anim incididunt consectetur id tempor ad nulla eiusmod anim esse magna."
+                    ]
+                }
+            }
+        }
+    ]
+}
+
+### GET /api/rejects?entity=incident
+[
+    {
+        "docId": "c96140af311cce7f",
+        "docUri": "documents/incident-0005.json",
+        "entity": "incident",
+        "reasonCode": "TYPE_MISMATCH",
+        "field": "severity",
+        "sourcePath": "severity",
+        "offendingValue": "high",
+        "detail": "not a lossless integer: string value high"
+    },
+    {
+        "docId": "99ffc80575f66328",
+        "docUri": "documents/incident-0012.xml",
+        "entity": "incident",
+        "reasonCode": "TYPE_MISMATCH",
+        "field": "severity",
+        "sourcePath": "severity",
+        "offendingValue": "low",
+        "detail": "not a lossless integer: string value low"
+    },
+    {
+        "docId": "99ffc80575f66328",
+        "docUri": "documents/incident-0012.xml",
+        "entity": "incident",
+        "reasonCode": "AMBIGUOUS_DATE",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "02/06/2024",
+        "detail": "valid both as month/day and as day/month; the corpus contains both orders, so neither is assumed"
+    },
+    {
+        "docId": "69fcb7734da4746f",
+        "docUri": "documents/incident-0013.json",
+        "entity": "incident",
+        "reasonCode": "AMBIGUOUS_DATE",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "09/02/2024",
+        "detail": "valid both as month/day and as day/month; the corpus contains both orders, so neither is assumed"
+    },
+    {
+        "docId": "897ab773f3933ec8",
+        "docUri": "documents/incident-0017.json",
+        "entity": "incident",
+        "reasonCode": "MISSING_REQUIRED",
+        "field": "incident_id",
+        "sourcePath": "id | @id",
+        "offendingValue": null,
+        "detail": "required field is absent"
+    },
+    {
+        "docId": "360e079b901c1990",
+        "docUri": "documents/incident-0020.xml",
+        "entity": "incident",
+        "reasonCode": "AMBIGUOUS_DATE",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "03/01/2024",
+        "detail": "valid both as month/day and as day/month; the corpus contains both orders, so neither is assumed"
+    },
+    {
+        "docId": "d31e9d001ac192b8",
+        "docUri": "documents/incident-0021.json",
+        "entity": "incident",
+        "reasonCode": "AMBIGUOUS_DATE",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "04/03/2024",
+        "detail": "valid both as month/day and as day/month; the corpus contains both orders, so neither is assumed"
+    },
+    {
+        "docId": "9a985d088014ceb3",
+        "docUri": "documents/incident-0022.xml",
+        "entity": "incident",
+        "reasonCode": "TYPE_MISMATCH",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "unknown",
+        "detail": "not a date in any accepted format [yyyy-MM-dd, yyyyMMdd, d MMM yyyy, slash-unambiguous]"
+    },
+    {
+        "docId": "f88273c52d883450",
+        "docUri": "documents/incident-0030.xml",
+        "entity": "incident",
+        "reasonCode": "MISSING_REQUIRED",
+        "field": "incident_id",
+        "sourcePath": "id | @id",
+        "offendingValue": null,
+        "detail": "required field is absent"
+    },
+    {
+        "docId": "72dad44d0e51651d",
+        "docUri": "documents/incident-0044.xml",
+        "entity": "incident",
+        "reasonCode": "AMBIGUOUS_DATE",
+        "field": "reported_date",
+        "sourcePath": "reportedDate",
+        "offendingValue": "05/12/2024",
+        "detail": "valid both as month/day and as day/month; the corpus contains both orders, so neither is assumed"
+    },
+    {
+        "docId": "579332a63d49e494",
+        "docUri": "documents/incident-9001-malformed.xml",
+        "entity": "incident",
+        "reasonCode": "PARSE_ERROR",
+        "field": null,
+        "sourcePath": null,
+        "offendingValue": null,
+        "detail": "XML: line 5: The element type \"narrative\" must be terminated by the matching end-tag \"</narrative>\"."
+    },
+    {
+        "docId": "29534dfcb3851ef6",
+        "docUri": "documents/incident-9002-truncated.json",
+        "entity": "incident",
+        "reasonCode": "PARSE_ERROR",
+        "field": null,
+        "sourcePath": null,
+        "offendingValue": null,
+        "detail": "JSON: Unexpected end-of-input in VALUE_STRING"
+    },
+    {
+        "docId": "9d3bc0a4fe6a5974",
+        "docUri": "documents/incident-9003-wrong-root.xml",
+        "entity": "incident",
+        "reasonCode": "NO_RECORD_ROOT",
+        "field": null,
+        "sourcePath": null,
+        "offendingValue": null,
+        "detail": "none of [/incident] exists; document starts with /memo"
+    },
+    {
+        "docId": "9dbe6da5f8bd7177",
+        "docUri": "documents/incident-9004-severity-list.json",
+        "entity": "incident",
+        "reasonCode": "CARDINALITY",
+        "field": "severity",
+        "sourcePath": "severity",
+        "offendingValue": "2 values",
+        "detail": "a single-valued column was decided, but the document carries 2 values"
+    }
+]
+
+### GET /api/rejects?entity=person&reason=CARDINALITY
+[
+    {
+        "docId": "b039f84eb4a9a46c",
+        "docUri": "src/test/ml-modules/root/test/suites/matching/test-data/doc4.xml",
+        "entity": "person",
+        "reasonCode": "CARDINALITY",
+        "field": "state",
+        "sourcePath": "Address/AddressType/LocationState",
+        "offendingValue": "2 values",
+        "detail": "a single-valued column was decided, but the document carries 2 values"
+    },
+    {
+        "docId": "9fbc8909d01848ed",
+        "docUri": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc4.xml",
+        "entity": "person",
+        "reasonCode": "CARDINALITY",
+        "field": "state",
+        "sourcePath": "Address/AddressType/LocationState",
+        "offendingValue": "2 values",
+        "detail": "a single-valued column was decided, but the document carries 2 values"
+    }
+]
+
+### GET /api/entities/incident/dictionary  (load status only)
+{
+    "documents": 52,
+    "loaded": 39,
+    "rejected": 13,
+    "rejectsByField": {
+        "(document)": 3,
+        "incident_id": 2,
+        "reported_date": 6,
+        "severity": 3
+    }
+}

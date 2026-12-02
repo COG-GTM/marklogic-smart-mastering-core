@@ -1,0 +1,14 @@
+<!-- SYNTHETIC -->
+<incident id="INC-0006" synthetic="true">
+  <status>Open</status>
+  <severity>2</severity>
+  <reportedDate>2024-01-19</reportedDate>
+  <site code="S-01">North Plant</site>
+  <reporter><given>Jordan</given><family>Sample</family></reporter>
+  <tag>recurring</tag>
+  <tag>safety</tag>
+  <estimatedCost>1,206.00</estimatedCost>
+  <narrative>During the morning round the operator noticed that compressor 2 was stalled. The unit was isolated and a work request was raised for the next shift. No injuries were reported.</narrative>
+  <note author="Riley Sample">Follow-up: replaced the seal and tested under load for 16 minutes.</note>
+  <note>Supervisor asked for a second inspection before restart.</note>
+</incident>

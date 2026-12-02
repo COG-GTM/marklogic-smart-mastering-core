@@ -1,0 +1,16 @@
+{
+  "incident": {
+    "synthetic": true,
+    "id": "INC-0009",
+    "status": "CLOSED",
+    "severity": 5,
+    "reportedDate": "2024-01-28",
+    "closedDate": "2024-01-30",
+    "site": { "code": "S-01", "name": "North Plant" },
+    "reporter": "Sample, Morgan",
+    "tags": [],
+    "narrative": "During the morning round the operator noticed that boiler 1 was leaking. The unit was isolated and a work request was raised for the next shift. No injuries were reported.",
+    "notes": ["Follow-up: replaced the seal and tested under load for 19 minutes.", "Supervisor asked for a second inspection before restart."],
+    "details": { "asset": { "type": "boiler" }, "readings": [{ "t": "08:00", "psi": 32.5 }, { "t": "09:00", "psi": "n/a" }] }
+  }
+}
