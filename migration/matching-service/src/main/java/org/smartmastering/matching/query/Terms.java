@@ -28,6 +28,8 @@ public final class Terms {
     return text.toLowerCase(Locale.ROOT);
   }
 
+  static final int MAX_NUMBER_CHARS = 1_000;
+
   /**
    * Canonical key of a numeric value, null when the text is not a number. Two texts have the same key exactly
    * when they denote the same number ("1.0" and "1"), without the rounding a double would apply to large
@@ -36,6 +38,8 @@ public final class Terms {
   public static String numberKey(String text) {
     String t = text == null ? "" : text.strip();
     if (t.equals("INF") || t.equals("-INF")) return t;
+    // Longer digit strings are compared as text: converting them costs time quadratic in their length.
+    if (t.length() > MAX_NUMBER_CHARS) return null;
     if (!t.matches("[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?")) return null;
     BigDecimal d;
     try {
