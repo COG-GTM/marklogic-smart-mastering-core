@@ -29,8 +29,21 @@ import org.springframework.stereotype.Component;
 @Component
 public class SearchIndex {
   private static final ObjectMapper JSON = new ObjectMapper();
-  /** Keyword terms longer than this are not indexed (Lucene rejects terms above 32766 bytes). */
+  /**
+   * Lucene rejects terms above 32766 bytes, so a longer comparison key is replaced by its SHA-256 digest, both
+   * when indexing and when querying. Equality still works; wildcard patterns never match such values.
+   */
   private static final int MAX_TERM_CHARS = 8000;
+
+  public static String term(String key) {
+    if (key == null || key.length() <= MAX_TERM_CHARS) return key;
+    try {
+      return "sha256:" + HexFormat.of().formatHex(
+          MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.UTF_8)));
+    } catch (java.security.NoSuchAlgorithmException e) {
+      throw new IllegalStateException(e);
+    }
+  }
 
   private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
   private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(30);
@@ -38,7 +51,6 @@ public class SearchIndex {
   private final HttpClient http = HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
   private final String baseUrl;
   private final String index;
-  private volatile boolean ready;
 
   public SearchIndex(@Value("${matching.opensearch.url}") String baseUrl,
                      @Value("${matching.opensearch.index}") String index) {
@@ -46,10 +58,12 @@ public class SearchIndex {
     this.index = index;
   }
 
+  /**
+   * Checked on every call rather than cached: if the index is dropped while the service runs, OpenSearch would
+   * auto-create it on the next write without the nested mapping the queries need.
+   */
   private void ensureIndex() {
-    if (ready) return;
-    synchronized (this) {
-      if (ready) return;
+    {
       int status = send("HEAD", "/" + index, null, true).statusCode();
       if (status != 200 && status != 404) {
         throw new IllegalStateException("OpenSearch is not ready (HTTP " + status + " for index " + index + ")");
@@ -57,7 +71,7 @@ public class SearchIndex {
       if (status == 404) {
         ObjectNode leafProps = JSON.createObjectNode();
         for (String f : List.of("n", "t", "raw", "lc", "lower", "s1", "num")) {
-          leafProps.putObject(f).put("type", "keyword").put("ignore_above", MAX_TERM_CHARS);
+          leafProps.putObject(f).put("type", "keyword");
         }
         leafProps.putObject("i").put("type", "boolean");
         ObjectNode props = JSON.createObjectNode();
@@ -76,7 +90,6 @@ public class SearchIndex {
           throw new IllegalStateException("Could not create OpenSearch index: " + r.body());
         }
       }
-      ready = true;
     }
   }
 
@@ -92,10 +105,10 @@ public class SearchIndex {
       o.put("n", l.name());
       o.put("t", String.valueOf(l.type()));
       o.put("i", l.inInstance());
-      o.put("raw", l.text());
-      o.put("lc", Terms.valueKey(l.text()));
-      o.put("lower", Terms.lowerKey(l.text()));
-      o.put("s1", Terms.s1Key(l.text()));
+      o.put("raw", term(l.text()));
+      o.put("lc", term(Terms.valueKey(l.text())));
+      o.put("lower", term(Terms.lowerKey(l.text())));
+      o.put("s1", term(Terms.s1Key(l.text())));
       String n = l.type() == 'b' ? null : Terms.numberKey(l.text());
       if (n != null) o.put("num", n);
     }

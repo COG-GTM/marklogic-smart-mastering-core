@@ -9,7 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.junit.jupiter.api.Test;
+import org.smartmastering.matching.Matcher;
 import org.smartmastering.matching.content.ContentDocument;
+import org.smartmastering.matching.search.SearchIndex;
 
 /** Not part of the ported suites: guards for behaviour the suites do not reach. */
 class TermsTest {
@@ -68,5 +70,25 @@ class TermsTest {
   void jsonArrayItemsHaveDistinctPaths() {
     ContentDocument doc = ContentDocument.parse("/a.json", "{\"tags\": [\"x\", \"y\"]}");
     assertEquals(2, doc.leaves().stream().map(ContentDocument.Leaf::path).distinct().count());
+  }
+
+  @Test
+  void unreachableCombinationsAreNotEnumerated() {
+    record W(double weight) implements Matcher.Weighted {}
+    List<W> rules = new java.util.ArrayList<>();
+    for (int i = 0; i < 20; i++) rules.add(new W(1));
+    // 2^20 subsets, none of which reaches 21: answered without exhausting the step budget.
+    assertTrue(Matcher.filterForRequiredQueries(rules, 0, 21, List.<W>of()).isEmpty());
+    // Pruning does not change what is found.
+    assertEquals(2, Matcher.filterForRequiredQueries(List.of(new W(2), new W(1), new W(1)), 0, 3, List.<W>of()).size());
+  }
+
+  @Test
+  void longValuesKeepAnIndexTerm() {
+    String a = "a".repeat(9000);
+    assertEquals("abc", SearchIndex.term("abc"));
+    assertEquals(SearchIndex.term(a), SearchIndex.term(a));
+    assertNotEquals(SearchIndex.term(a), SearchIndex.term(a + "b"));
+    assertTrue(SearchIndex.term(a).length() < 100);
   }
 }

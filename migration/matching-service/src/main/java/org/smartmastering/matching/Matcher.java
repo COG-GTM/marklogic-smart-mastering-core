@@ -176,6 +176,10 @@ public class Matcher {
             + "', a custom module that is not available in this service");
       }
       MatchAlgorithm algorithm = algorithmMap.get(reference);
+      // Checked here, not when the boost query is built, so the answer does not depend on there being candidates.
+      for (Element property : Xml.children(Xml.child(reduce, "all-match"), "property")) {
+        helper.hasQuery(property.getTextContent());
+      }
       queries.add(new QueryMap("reduce", null, MatchOptions.parseNumber(Xml.attr(reduce, "weight")), null, reduce,
           algorithm));
     }
@@ -309,6 +313,10 @@ public class Matcher {
    */
   static final int MAX_COMBINATION_STEPS = 1_000_000;
 
+  private static double weightOf(Weighted q) {
+    return Double.isNaN(q.weight()) ? 1 : q.weight();
+  }
+
   private static <T extends Weighted> void filterForRequiredQueries(List<T> remainingQueries, double combinedWeight,
                                                                     double threshold, List<T> accumulatedQueries,
                                                                     List<List<T>> out, int[] stepsLeft) {
@@ -320,9 +328,19 @@ public class Matcher {
       if (!accumulatedQueries.isEmpty()) out.add(accumulatedQueries);
       return;
     }
+    // Weights here are positive or NaN (counted as 1), so a branch that cannot reach the threshold with every
+    // remaining query yields nothing and is skipped. This does not change the combinations found.
+    double reachable = combinedWeight;
+    boolean prunable = true;
+    for (T q : remainingQueries) {
+      double w = weightOf(q);
+      if (!(w >= 0)) prunable = false;
+      reachable += w;
+    }
+    if (prunable && reachable < threshold) return;
     for (int pos = 0; pos < remainingQueries.size(); pos++) {
       T query = remainingQueries.get(pos);
-      double queryWeight = Double.isNaN(query.weight()) ? 1 : query.weight();
+      double queryWeight = weightOf(query);
       List<T> accumulated = new ArrayList<>(accumulatedQueries);
       accumulated.add(query);
       filterForRequiredQueries(remainingQueries.subList(pos + 1, remainingQueries.size()),

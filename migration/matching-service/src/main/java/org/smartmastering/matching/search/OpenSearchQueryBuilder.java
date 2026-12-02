@@ -98,7 +98,7 @@ public final class OpenSearchQueryBuilder {
         w.putObject("leaves.lc").put("value", key);
         anyOf.add(obj("wildcard", w));
       } else {
-        keys.add(key);
+        keys.add(SearchIndex.term(key));
       }
     }
     anyOf.add(obj("terms", exact));
@@ -133,7 +133,7 @@ public final class OpenSearchQueryBuilder {
           default -> "leaves.raw";
         };
         ArrayNode keys = t.putArray(field);
-        r.values().forEach(v -> keys.add(Terms.rangeKey(cmp, v)));
+        r.values().forEach(v -> keys.add(SearchIndex.term(Terms.rangeKey(cmp, v))));
       }
       f.add(obj("terms", t));
       perReference.add(filterBool(f));
