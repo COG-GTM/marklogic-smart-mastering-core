@@ -60,14 +60,27 @@ final class LinkProxy {
             try {
                 Socket client = listening.accept();
                 Socket upstream = new Socket(host, port);
-                open.add(client);
-                open.add(upstream);
+                if (!register(listening, client, upstream)) {
+                    client.close();
+                    upstream.close();
+                    return;
+                }
                 Thread.ofVirtual().start(() -> pipe(client, upstream));
                 Thread.ofVirtual().start(() -> pipe(upstream, client));
             } catch (IOException e) {
                 // closed by down(), or the upstream refused
             }
         }
+    }
+
+    /** False when the link went down between accepting the connection and now. */
+    private synchronized boolean register(ServerSocket listening, Socket client, Socket upstream) {
+        if (server != listening) {
+            return false;
+        }
+        open.add(client);
+        open.add(upstream);
+        return true;
     }
 
     private void pipe(Socket from, Socket to) {
