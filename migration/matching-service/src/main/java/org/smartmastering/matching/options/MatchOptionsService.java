@@ -33,7 +33,10 @@ public class MatchOptionsService {
   @Transactional
   public void saveOptions(String name, Element options) {
     Element root = "options".equals(options.getLocalName()) ? options : Xml.child(options, "options");
-    if (root == null) throw new IllegalArgumentException("Match options must have an options root element");
+    if (root == null || !OptionsCodec.MATCHER_NS.equals(root.getNamespaceURI())) {
+      throw new IllegalArgumentException(
+          "Match options must have an options element in the " + OptionsCodec.MATCHER_NS + " namespace");
+    }
     algorithms.setupAlgorithms(root);
     jdbc.update("INSERT INTO match_options(name, content) VALUES (?, ?) "
         + "ON CONFLICT (name) DO UPDATE SET content = EXCLUDED.content", name, Xml.serialize(root));
@@ -49,7 +52,7 @@ public class MatchOptionsService {
   public void saveOptions(String name, String xmlOrJson) {
     if (xmlOrJson.stripLeading().startsWith("{")) {
       try {
-        saveOptions(name, new com.fasterxml.jackson.databind.ObjectMapper().readTree(xmlOrJson));
+        saveOptions(name, org.smartmastering.matching.content.Json.MAPPER.readTree(xmlOrJson));
       } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
         throw new IllegalArgumentException("Match options are not well-formed JSON: " + e.getOriginalMessage(), e);
       }

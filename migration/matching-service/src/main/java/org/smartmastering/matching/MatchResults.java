@@ -86,7 +86,8 @@ public record MatchResults(long total, int pageLength, int start, Query matchQue
         }
         ArrayNode text = o.putArray("text");
         v.texts().forEach(text::add);
-        o.putArray("option").add("case-insensitive");
+        ArrayNode option = o.putArray("option").add("case-insensitive");
+        if (v.wildcarded()) option.add("wildcarded");
         if (v.weight() != 1) putWeight(o, v.weight());
       }
       case Query.Range r -> {

@@ -40,9 +40,18 @@ public final class PropertyHelper {
     return def == null ? null : ContentDocument.clark(def.getAttribute("namespace"), def.getAttribute("localname"));
   }
 
-  /** fn:exists(helper-impl:property-name-to-query(...)) */
+  /**
+   * fn:exists(helper-impl:property-name-to-query(...)). A property that is missing from property-defs is an
+   * error when the options name a target-entity: MarkLogic would resolve it through the entity model, which
+   * this service cannot do, and skipping it would silently change scores.
+   */
   public boolean hasQuery(String propertyName) {
-    return propertyDef(propertyName) != null;
+    if (propertyDef(propertyName) != null) return true;
+    if (Xml.child(options, "target-entity") != null) {
+      throw new IllegalArgumentException("Property " + propertyName + " is not declared in property-defs."
+          + " Resolving properties through target-entity (Entity Services) is not supported by this service");
+    }
+    return false;
   }
 
   public List<IndexReference> references(String propertyName) {

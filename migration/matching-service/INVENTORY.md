@@ -168,7 +168,7 @@ everywhere.
 
 | Built-in | Used for | Replacement |
 |---|---|---|
-| `sem:sparql` over Entity Services model triples, `fn:collection("http://marklogic.com/entity-services/models")`, `xdmp:encode-for-NCName` | Resolve a property through `target-entity` | **Not migrated**. Properties must be declared in `property-defs`; an undeclared property is skipped, exactly as when no entity definition is found |
+| `sem:sparql` over Entity Services model triples, `fn:collection("http://marklogic.com/entity-services/models")`, `xdmp:encode-for-NCName` | Resolve a property through `target-entity` | **Not migrated**. Properties must be declared in `property-defs`. Without `target-entity` an undeclared property is skipped, exactly as when no entity definition is found; with `target-entity` the request is rejected with 400 |
 
 ## 3. Data placement
 

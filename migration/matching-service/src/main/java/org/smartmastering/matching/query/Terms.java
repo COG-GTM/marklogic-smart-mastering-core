@@ -69,12 +69,12 @@ public final class Terms {
     int star = -1;
     int resume = 0;
     while (v < value.length()) {
-      if (p < pattern.length() && (pattern.charAt(p) == '?' || pattern.charAt(p) == value.charAt(v))) {
-        p++;
-        v++;
-      } else if (p < pattern.length() && pattern.charAt(p) == '*') {
+      if (p < pattern.length() && pattern.charAt(p) == '*') {
         star = p++;
         resume = v;
+      } else if (p < pattern.length() && (pattern.charAt(p) == '?' || pattern.charAt(p) == value.charAt(v))) {
+        p++;
+        v++;
       } else if (star >= 0) {
         p = star + 1;
         v = ++resume;

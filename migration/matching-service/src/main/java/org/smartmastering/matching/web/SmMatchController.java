@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import org.smartmastering.matching.Matcher;
 import org.smartmastering.matching.content.ContentDocument;
+import org.smartmastering.matching.content.Json;
 import org.smartmastering.matching.content.Xml;
 import org.smartmastering.matching.options.MatchOptions;
 import org.smartmastering.matching.options.MatchOptionsService;
@@ -26,7 +27,7 @@ import org.w3c.dom.Element;
 @RestController
 @RequestMapping("/v1/resources/sm-match")
 public class SmMatchController {
-  private static final ObjectMapper JSON = new ObjectMapper();
+  private static final ObjectMapper JSON = Json.MAPPER;
 
   private final Matcher matcher;
   private final MatchOptionsService optionsService;

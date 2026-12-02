@@ -199,7 +199,8 @@ against a running MarkLogic server.
    The match query is an OR over every combination of rules that reaches the lowest threshold, as in the
    XQuery; options with many low-weight rules can produce more clauses than OpenSearch allows
    (`indices.query.bool.max_clause_count`, 1024 by default), and the request then fails. Raise that setting or
-   simplify the options.
+   simplify the options. Enumerating the combinations is exponential, as in the XQuery; options that need more
+   than 1,000,000 enumeration steps are rejected with 400.
 5. **Value query text matching.** `cts:element-value-query` / `cts:json-property-value-query` with
    `"case-insensitive"` are reproduced as: equal after lower-casing and collapsing whitespace. MarkLogic
    additionally tokenizes the value and, depending on the text and database settings, can ignore diacritics and
@@ -235,8 +236,9 @@ against a running MarkLogic server.
     thesaurus, so this path is not covered by them.
 13. **Custom algorithms and actions.** Algorithms defined by `at`/`namespace` pointing to XQuery or JavaScript
     modules cannot run. An algorithm is found by its `function` name among the `MatchAlgorithm` beans
-    (`double-metaphone`, `thesaurus`, `zip-match`, `standard-reduction-query`); an `expand` that refers to
-    anything else is rejected with 400. As in MarkLogic, a `reduce` whose algorithm does not resolve falls back
+    (`double-metaphone`, `thesaurus`, `zip-match`, `standard-reduction-query`), and only when the algorithm
+    has no `at` module; an `expand` that refers to anything else, or a `reduce` that refers to an `at` module,
+    is rejected with 400. As in MarkLogic, a `reduce` whose built-in function name does not resolve falls back
     to the standard reduction. Action definitions are stored and returned but never executed (`sm-match` only
     reports the action name).
 
@@ -244,7 +246,7 @@ against a running MarkLogic server.
 
 14. **Entity Services (`target-entity`).** Property resolution through an entity model is not migrated.
     Properties must be declared in `property-defs`; options that set `target-entity` and score a property
-    that is not declared there are rejected with 400.
+    that is not declared there (in `add`, `expand` or a standard reduction) are rejected with 400.
 15. **`match-query` in the response.** It is this service's JSON rendering of the query, not MarkLogic's
     serialized `cts:query`. Clients that parse it need to change.
 16. **Empty `matches`.** A result with `includeMatches=true` and no matched node is rendered as

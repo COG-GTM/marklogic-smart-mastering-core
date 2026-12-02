@@ -45,11 +45,7 @@ public class SupportController {
   @GetMapping("/v1/documents")
   public ResponseEntity<String> getDocument(@RequestParam String uri) {
     return documents.content(uri)
-        .map(c -> ResponseEntity.ok()
-            // Stored content is untrusted: never let a browser render or script it on this origin.
-            .header("X-Content-Type-Options", "nosniff")
-            .header("Content-Security-Policy", "sandbox; default-src 'none'")
-            .header("Content-Disposition", "attachment")
+        .map(c -> untrusted()
             .contentType(c.stripLeading().startsWith("<") ? MediaType.APPLICATION_XML : MediaType.APPLICATION_JSON)
             .body(c))
         .orElse(ResponseEntity.notFound().build());
@@ -75,7 +71,7 @@ public class SupportController {
 
   @GetMapping(value = "/v1/match-options/{name}", params = "format=xml", produces = MediaType.APPLICATION_XML_VALUE)
   public ResponseEntity<String> getOptionsAsXml(@PathVariable String name) {
-    return optionsService.getOptionsAsXml(name).map(e -> ResponseEntity.ok(Xml.serialize(e)))
+    return optionsService.getOptionsAsXml(name).map(e -> untrusted().body(Xml.serialize(e)))
         .orElse(ResponseEntity.notFound().build());
   }
 
@@ -98,5 +94,13 @@ public class SupportController {
   @DeleteMapping("/v1/match-blocks")
   public boolean allowMatch(@RequestParam String uri1, @RequestParam String uri2) {
     return blocks.allowMatch(uri1, uri2);
+  }
+
+  /** Stored content is untrusted: never let a browser render or script it on this origin. */
+  private static ResponseEntity.BodyBuilder untrusted() {
+    return ResponseEntity.ok()
+        .header("X-Content-Type-Options", "nosniff")
+        .header("Content-Security-Policy", "sandbox; default-src 'none'")
+        .header("Content-Disposition", "attachment");
   }
 }

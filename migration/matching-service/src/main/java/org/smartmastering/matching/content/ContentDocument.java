@@ -21,7 +21,7 @@ import org.xml.sax.InputSource;
 public final class ContentDocument {
   public static final String ES_NS = "http://marklogic.com/entity-services";
   private static final int MAX_XML_DEPTH = 256;
-  private static final ObjectMapper JSON = new ObjectMapper();
+  private static final ObjectMapper JSON = Json.MAPPER;
 
   /** type: 'x' XML element text; JSON scalars are 's' string, 'n' number, 'b' boolean. */
   public record Leaf(String name, String text, char type, boolean inInstance, String path) {}
@@ -147,8 +147,8 @@ public final class ContentDocument {
       named.add(new Named(name, jsonText(v)));
       walkJson(v, objectPath, inInstance);
     } else if (v.isNumber()) {
-      named.add(new Named(name, v.asText()));
-      leaves.add(new Leaf(name, v.asText(), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
+      named.add(new Named(name, Json.numberText(v)));
+      leaves.add(new Leaf(name, Json.numberText(v), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
     } else if (v.isBoolean()) {
       named.add(new Named(name, v.asText()));
       leaves.add(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")" + position));
@@ -161,7 +161,7 @@ public final class ContentDocument {
   }
 
   private static String jsonText(JsonNode v) {
-    if (v.isValueNode()) return v.isNull() ? "" : v.asText();
+    if (v.isValueNode()) return v.isNull() ? "" : v.isNumber() ? Json.numberText(v) : v.asText();
     StringBuilder sb = new StringBuilder();
     v.elements().forEachRemaining(c -> sb.append(jsonText(c)));
     return sb.toString();

@@ -24,10 +24,18 @@ public class AlgorithmRegistry {
   public Map<String, MatchAlgorithm> buildAlgorithmsMap(Element options) {
     Map<String, MatchAlgorithm> out = new HashMap<>();
     for (Element a : Xml.children(Xml.child(options, "algorithms"), "algorithm")) {
+      // algorithm/@at names an XQuery or JavaScript module; those cannot run here, whatever the function is called.
+      if (!a.getAttribute("at").isEmpty()) continue;
       MatchAlgorithm impl = byFunction.get(a.getAttribute("function"));
       if (impl != null) out.put(a.getAttribute("name"), impl);
     }
     return out;
+  }
+
+  /** True when the named algorithm is implemented by a module in the MarkLogic modules database. */
+  public static boolean isCustomModule(Element options, String algorithmName) {
+    return Xml.children(Xml.child(options, "algorithms"), "algorithm").stream()
+        .anyMatch(a -> algorithmName.equals(a.getAttribute("name")) && !a.getAttribute("at").isEmpty());
   }
 
   /** algorithms:setup-algorithms */

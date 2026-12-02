@@ -50,7 +50,11 @@ public class SearchIndex {
     if (ready) return;
     synchronized (this) {
       if (ready) return;
-      if (send("HEAD", "/" + index, null, true).statusCode() == 404) {
+      int status = send("HEAD", "/" + index, null, true).statusCode();
+      if (status != 200 && status != 404) {
+        throw new IllegalStateException("OpenSearch is not ready (HTTP " + status + " for index " + index + ")");
+      }
+      if (status == 404) {
         ObjectNode leafProps = JSON.createObjectNode();
         for (String f : List.of("n", "t", "raw", "lc", "lower", "s1", "num")) {
           leafProps.putObject(f).put("type", "keyword").put("ignore_above", MAX_TERM_CHARS);
@@ -112,7 +116,7 @@ public class SearchIndex {
     ensureIndex();
     ObjectNode body = JSON.createObjectNode();
     body.set("query", OpenSearchQueryBuilder.toDsl(query, scoped));
-    return json(send("POST", "/" + index + "/_count", body, false)).path("count").asLong();
+    return complete(json(send("POST", "/" + index + "/_count", body, false))).path("count").asLong();
   }
 
   /**
@@ -155,10 +159,18 @@ public class SearchIndex {
     body.put("size", size);
     body.putArray("_source").add("uri");
     List<String> uris = new ArrayList<>();
-    for (JsonNode hit : json(send("POST", "/" + index + "/_search", body, false)).path("hits").path("hits")) {
+    for (JsonNode hit : complete(json(send("POST", "/" + index + "/_search", body, false))).path("hits").path("hits")) {
       uris.add(hit.path("_source").path("uri").asText());
     }
     return uris;
+  }
+
+  /** A count or page computed from only some shards would be reported as if it were the whole answer. */
+  private static JsonNode complete(JsonNode response) {
+    if (response.path("timed_out").asBoolean() || response.path("_shards").path("failed").asInt() > 0) {
+      throw new IllegalStateException("OpenSearch returned a partial result: " + response.path("_shards"));
+    }
+    return response;
   }
 
   private static String id(String uri) {

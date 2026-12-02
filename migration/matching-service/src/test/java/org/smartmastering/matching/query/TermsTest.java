@@ -30,6 +30,8 @@ class TermsTest {
     assertTrue(Terms.wildcardMatch("18505-*", "18505-1234"));
     assertFalse(Terms.wildcardMatch("18505-*", "18505"));
     assertTrue(Terms.wildcardMatch("a?c*", "abcdef"));
+    // A stored value that itself contains wildcard characters.
+    assertTrue(Terms.wildcardMatch("18505-*", "18505-****"));
     assertFalse(Terms.wildcardMatch("a?c", "ac"));
     // Would take minutes with a backtracking regex.
     assertFalse(Terms.wildcardMatch("*a*a*a*a*a*a*a*a*a*a*a*a*a*a*b", "a".repeat(5000)));
@@ -48,6 +50,18 @@ class TermsTest {
   void deeplyNestedXmlIsRejected() {
     String xml = "<a>".repeat(5000) + "</a>".repeat(5000);
     assertThrows(IllegalArgumentException.class, () -> ContentDocument.parse("/deep.xml", xml));
+  }
+
+  @Test
+  void equalJsonNumbersHaveEqualKeysHoweverWritten() {
+    ContentDocument a = ContentDocument.parse("/a.json", "{\"id\": 9007199254740993.0}");
+    ContentDocument b = ContentDocument.parse("/b.json", "{\"id\": 9007199254740993}");
+    assertEquals(Terms.numberKey(a.leaves().get(0).text()), Terms.numberKey(b.leaves().get(0).text()));
+  }
+
+  @Test
+  void trailingJsonContentIsRejected() {
+    assertThrows(IllegalArgumentException.class, () -> ContentDocument.parse("/a.json", "{} {}"));
   }
 
   @Test

@@ -154,13 +154,7 @@ public class Matcher {
       String type = score.getLocalName();
       if (!type.equals("add") && !type.equals("expand")) continue;
       String propertyName = score.getAttribute("property-name");
-      if (!helper.hasQuery(propertyName)) {
-        if (Xml.child(options, "target-entity") != null) {
-          throw new IllegalArgumentException("Property " + propertyName + " is not declared in property-defs."
-              + " Resolving properties through target-entity (Entity Services) is not supported by this service");
-        }
-        continue;
-      }
+      if (!helper.hasQuery(propertyName)) continue;
       MatchAlgorithm algorithm = null;
       if (type.equals("expand")) {
         algorithm = algorithmMap.get(score.getAttribute("algorithm-ref"));
@@ -176,8 +170,12 @@ public class Matcher {
     queries.sort(Comparator.comparingDouble(QueryMap::weight).reversed());
     List<QueryMap> nonReduce = new ArrayList<>(queries);
     for (Element reduce : Xml.children(scoring, "reduce")) {
-      MatchAlgorithm algorithm = reduce.hasAttribute("algorithm-ref")
-          ? algorithmMap.get(reduce.getAttribute("algorithm-ref")) : null;
+      String reference = reduce.getAttribute("algorithm-ref");
+      if (AlgorithmRegistry.isCustomModule(options, reference)) {
+        throw new IllegalArgumentException("scoring/reduce refers to algorithm '" + reference
+            + "', a custom module that is not available in this service");
+      }
+      MatchAlgorithm algorithm = algorithmMap.get(reference);
       queries.add(new QueryMap("reduce", null, MatchOptions.parseNumber(Xml.attr(reduce, "weight")), null, reduce,
           algorithm));
     }
@@ -286,7 +284,7 @@ public class Matcher {
       if (q.weight() >= threshold) out.add(List.of(q));
       else if (q.weight() < threshold) below.add(q);
     }
-    out.addAll(filterForRequiredQueries(below, 0, threshold, List.of()));
+    filterForRequiredQueries(below, 0, threshold, List.of(), out, new int[] {MAX_COMBINATION_STEPS});
     return out;
   }
 
@@ -300,18 +298,35 @@ public class Matcher {
                                                                            double combinedWeight, double threshold,
                                                                            List<T> accumulatedQueries) {
     List<List<T>> out = new ArrayList<>();
+    filterForRequiredQueries(remainingQueries, combinedWeight, threshold, accumulatedQueries, out,
+        new int[] {MAX_COMBINATION_STEPS});
+    return out;
+  }
+
+  /**
+   * The search is exponential in the number of rules below the threshold. The XQuery has no bound; here options
+   * that need more than this many steps are rejected rather than left to occupy a CPU.
+   */
+  static final int MAX_COMBINATION_STEPS = 1_000_000;
+
+  private static <T extends Weighted> void filterForRequiredQueries(List<T> remainingQueries, double combinedWeight,
+                                                                    double threshold, List<T> accumulatedQueries,
+                                                                    List<List<T>> out, int[] stepsLeft) {
+    if (--stepsLeft[0] < 0) {
+      throw new IllegalArgumentException("Match options have too many scoring rules below the lowest threshold:"
+          + " the combinations that can reach it could not be enumerated within " + MAX_COMBINATION_STEPS + " steps");
+    }
     if (threshold == 0 || combinedWeight >= threshold) {
       if (!accumulatedQueries.isEmpty()) out.add(accumulatedQueries);
-      return out;
+      return;
     }
     for (int pos = 0; pos < remainingQueries.size(); pos++) {
       T query = remainingQueries.get(pos);
       double queryWeight = Double.isNaN(query.weight()) ? 1 : query.weight();
       List<T> accumulated = new ArrayList<>(accumulatedQueries);
       accumulated.add(query);
-      out.addAll(filterForRequiredQueries(remainingQueries.subList(pos + 1, remainingQueries.size()),
-          combinedWeight + queryWeight, threshold, accumulated));
+      filterForRequiredQueries(remainingQueries.subList(pos + 1, remainingQueries.size()),
+          combinedWeight + queryWeight, threshold, accumulated, out, stepsLeft);
     }
-    return out;
   }
 }
