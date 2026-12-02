@@ -313,6 +313,9 @@ public class Matcher {
    */
   static final int MAX_COMBINATION_STEPS = 1_000_000;
 
+  /** Each combination becomes a clause of the match query, so their number bounds the size of that query. */
+  static final int MAX_COMBINATIONS = 10_000;
+
   private static double weightOf(Weighted q) {
     return Double.isNaN(q.weight()) ? 1 : q.weight();
   }
@@ -325,7 +328,13 @@ public class Matcher {
           + " the combinations that can reach it could not be enumerated within " + MAX_COMBINATION_STEPS + " steps");
     }
     if (threshold == 0 || combinedWeight >= threshold) {
-      if (!accumulatedQueries.isEmpty()) out.add(accumulatedQueries);
+      if (!accumulatedQueries.isEmpty()) {
+        if (out.size() >= MAX_COMBINATIONS) {
+          throw new IllegalArgumentException("Match options have too many scoring rules below the lowest threshold:"
+              + " more than " + MAX_COMBINATIONS + " combinations of them reach it");
+        }
+        out.add(accumulatedQueries);
+      }
       return;
     }
     // Weights here are positive or NaN (counted as 1), so a branch that cannot reach the threshold with every

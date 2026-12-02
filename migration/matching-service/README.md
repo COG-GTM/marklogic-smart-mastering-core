@@ -105,7 +105,9 @@ mvn spring-boot:run           # service on 8080
 
 Configuration (environment variables, defaults in `application.properties`): `MATCHING_DB_URL`,
 `MATCHING_DB_USER`, `MATCHING_DB_PASSWORD`, `MATCHING_OPENSEARCH_URL`, `MATCHING_BIND_ADDRESS`. Request bodies are limited to 10 MB
-(`matching.max-request-bytes`) and must carry a `Content-Length`. The compose file
+(`matching.max-request-bytes`) and must carry a `Content-Length`. A document is also refused with 400 when its
+flattened form (element text repeated at each ancestor, plus one path per leaf) exceeds 64 million characters,
+which a very deep or very wide document can do below the body limit. The compose file
 and the defaults are for local development only: OpenSearch runs with its security plugin disabled and the
 service has no authentication of its own. For that reason the service and both compose ports listen on
 `127.0.0.1` only; set `MATCHING_BIND_ADDRESS` to expose the service once it sits behind access control.
@@ -202,7 +204,7 @@ against a running MarkLogic server.
    XQuery; options with many low-weight rules can produce more clauses than OpenSearch allows
    (`indices.query.bool.max_clause_count`, 1024 by default), and the request then fails. Raise that setting or
    simplify the options. Enumerating the combinations is exponential, as in the XQuery; options that need more
-   than 1,000,000 enumeration steps are rejected with 400.
+   than 1,000,000 enumeration steps, or that yield more than 10,000 combinations, are rejected with 400.
 5. **Value query text matching.** `cts:element-value-query` / `cts:json-property-value-query` with
    `"case-insensitive"` are reproduced as: equal after lower-casing and collapsing whitespace. MarkLogic
    additionally tokenizes the value and, depending on the text and database settings, can ignore diacritics and
