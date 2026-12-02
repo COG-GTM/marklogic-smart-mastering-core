@@ -112,10 +112,20 @@ public class Matcher {
     Map<QueryMap, List<Query>> cachedQueries = new IdentityHashMap<>();
 
     Set<Query> combinationQueries = new LinkedHashSet<>();
+    long terms = 0;
     for (List<QueryMap> combination : compiled.minimumThresholdCombinations()) {
       List<Query> queries = new ArrayList<>();
       for (QueryMap qm : combination) queries.addAll(queryMapToQuery(qm, valuesByName, cachedQueries, compiled));
       if (queries.isEmpty()) continue;
+      for (Query q : queries) {
+        for (Query leaf : Query.leaves(q)) {
+          terms += leaf instanceof Query.Value v ? v.texts().size() : ((Query.Range) leaf).values().size();
+        }
+      }
+      if (terms > MAX_MATCH_QUERY_TERMS) {
+        throw new IllegalArgumentException("The match query for this document and these options has more than "
+            + MAX_MATCH_QUERY_TERMS + " terms");
+      }
       combinationQueries.add(queries.size() > 1 ? new Query.And(queries) : queries.get(0));
     }
 
@@ -322,6 +332,9 @@ public class Matcher {
   static final int MAX_COMBINATIONS = 10_000;
 
   static final int MAX_RULES_BELOW_THRESHOLD = 1_000;
+
+  /** Values repeat in every combination that uses their rule, so the match query is bounded as a whole. */
+  static final int MAX_MATCH_QUERY_TERMS = 200_000;
 
   private static double weightOf(Weighted q) {
     return Double.isNaN(q.weight()) ? 1 : q.weight();
