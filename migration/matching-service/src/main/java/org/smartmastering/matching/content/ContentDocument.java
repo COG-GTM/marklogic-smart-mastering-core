@@ -94,18 +94,28 @@ public final class ContentDocument {
   }
 
   /**
-   * Every ancestor keeps a copy of its descendants' text, so a deep document retains depth times its text. The
+   * Every ancestor keeps a copy of its descendants' text and every leaf keeps its full path, so a deep or wide
+   * document retains far more than its own size. The
    * total is bounded so that one document cannot exhaust the heap.
    */
   private static final long MAX_RETAINED_CHARS = 64L * 1024 * 1024;
   private long retainedChars;
 
   private void retain(Named n) {
-    retainedChars += n.text().length();
+    charge(n.name().length() + n.text().length());
+    named.add(n);
+  }
+
+  private void keep(Leaf l) {
+    charge(l.name().length() + l.text().length() + l.path().length());
+    leaves.add(l);
+  }
+
+  private void charge(long chars) {
+    retainedChars += chars;
     if (retainedChars > MAX_RETAINED_CHARS) {
       throw new IllegalArgumentException("The document is too large or too deeply nested to be matched");
     }
-    named.add(n);
   }
 
   private void walkXml(Element e, String parentPath, boolean inInstance, int position, int sameNameSiblings) {
@@ -120,7 +130,7 @@ public final class ContentDocument {
       if (n instanceof Element c) children.add(c);
     }
     if (children.isEmpty()) {
-      if (!normalizeSpace(text).isEmpty()) leaves.add(new Leaf(name, text, 'x', inInstance, path + "/text()"));
+      if (!normalizeSpace(text).isEmpty()) keep(new Leaf(name, text, 'x', inInstance, path + "/text()"));
       return;
     }
     boolean childInInstance = inInstance || (ES_NS.equals(ns) && "instance".equals(e.getLocalName()));
@@ -163,14 +173,14 @@ public final class ContentDocument {
       walkJson(v, objectPath, inInstance);
     } else if (v.isNumber()) {
       retain(new Named(name, Json.numberText(v)));
-      leaves.add(new Leaf(name, Json.numberText(v), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
+      keep(new Leaf(name, Json.numberText(v), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
     } else if (v.isBoolean()) {
       retain(new Named(name, v.asText()));
-      leaves.add(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")" + position));
+      keep(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")" + position));
     } else {
       retain(new Named(name, v.asText()));
       if (!normalizeSpace(v.asText()).isEmpty()) {
-        leaves.add(new Leaf(name, v.asText(), 's', inInstance, parentPath + "/text(\"" + key + "\")" + position));
+        keep(new Leaf(name, v.asText(), 's', inInstance, parentPath + "/text(\"" + key + "\")" + position));
       }
     }
   }
