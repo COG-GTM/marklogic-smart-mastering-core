@@ -120,8 +120,8 @@ declare private function runner:mismatches($step as node()) as xs:string*
     let $copy := runner:on-target($id)
     return
       if (fn:empty($copy)) then $id || " is not in domain B"
-      else if ($copy/rec:marking ne $entry/marking) then $id || " in domain B has marking " || $copy/rec:marking
-      else if (fn:exists($copy/rec:internal-notes)) then $id || " crossed with its internal notes"
+      else if (fn:not($copy/rec:marking = $entry/marking)) then $id || " in domain B has marking " || $copy/rec:marking
+      else if (fn:exists($copy//*[fn:local-name(.) = "internal-notes"] | $copy//@internal-notes)) then $id || " crossed with its internal notes"
       else (),
     for $id in $step/absentOnTarget
     where fn:exists(runner:on-target($id))

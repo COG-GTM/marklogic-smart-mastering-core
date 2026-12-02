@@ -38,7 +38,8 @@ declare function xdr:decide($record as element(rec:record)?, $policy as element(
     if (fn:empty($policy) or fn:empty($ceiling)) then "no-policy"
     else if (fn:empty($record)) then "not-a-record"
     else if (fn:empty($marking)) then "unmarked"
-    else if ($record/rec:release-hold = "true") then "release-hold"
+    (: anything but an explicit "false" is a hold :)
+    else if (fn:exists($record/rec:release-hold[fn:not(fn:normalize-space(.) = "false")])) then "release-hold"
     else if ($marking gt $ceiling) then "above-ceiling"
     else ()
   return
@@ -51,12 +52,20 @@ declare function xdr:decide($record as element(rec:record)?, $policy as element(
 (: the copy that crosses: fields named by the policy are removed :)
 declare function xdr:redact($doc as document-node(), $policy as element(xdr:policy)) as document-node()
 {
-  document {
-    element { fn:node-name($doc/*) } {
-      $doc/*/@*,
-      $doc/*/node()[fn:not(fn:local-name(.) = $policy/xdr:redact)]
-    }
-  }
+  document { $doc/node() ! xdr:strip(., $policy/xdr:redact/fn:string()) }
+};
+
+(: removes the named elements and attributes at any depth :)
+declare private function xdr:strip($node as node(), $names as xs:string*) as node()?
+{
+  typeswitch ($node)
+    case element() return
+      if (fn:local-name($node) = $names) then ()
+      else element { fn:node-name($node) } {
+        $node/@*[fn:not(fn:local-name(.) = $names)],
+        $node/node() ! xdr:strip(., $names)
+      }
+    default return $node
 };
 
 (: last decision recorded for this document and target :)
