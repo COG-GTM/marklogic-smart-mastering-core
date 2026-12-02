@@ -1,0 +1,3861 @@
+{
+ "files": [
+  {
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+   "group": "auditing",
+   "format": "xml",
+   "bytes": 2268,
+   "sha256": "9ea2cb1077ca0673fe0e4b2493dcc75b25de6a41a7b26271b58542a08334a152",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc2.xml",
+   "group": "auditing",
+   "format": "xml",
+   "bytes": 2235,
+   "sha256": "b07916606b4aa2dfa05c864825fc97f981dabf02ed4482ee733be53c40d8e6d8",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc3.xml",
+   "group": "auditing",
+   "format": "xml",
+   "bytes": 2118,
+   "sha256": "d0273f244cfadb6f861b2ccf3cee61ea7d12902c2bab8eed305c24b50b8c8a04",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc4.xml",
+   "group": "auditing",
+   "format": "xml",
+   "bytes": 2120,
+   "sha256": "5be21f9d8ae901e967f76f0b1723b4e7a375ab78c024157a173dc6f24665296c",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/merge-options.xml",
+   "group": "auditing",
+   "format": "xml",
+   "bytes": 968,
+   "sha256": "bc4c38aabe3463149eb8ad65015929cbddb347793afaa4dd9faaf20e1b5cdf9b",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 1779,
+   "sha256": "8a65b71a1195897c7968ab405f5bacbf004b99228ebed84e8c6452b0723624f5",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "41f55a7ab235e9a9c91fad4d51035fd926847c46fa878ef33eb0625c7b63c443",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc2.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 1679,
+   "sha256": "019ed228cc8e33a2c02940a6333003f4f99b2886efe05f24604dff5483e0f1c2",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc2.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2241,
+   "sha256": "8fa24cd922f13fad4046c992eb1bc3ec9bc821b35765c50d5508b950ceef7335",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 2181,
+   "sha256": "44788412549b96545849c2398d335ba2aaee5d73355595754163c2baa6fbbe1d",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2156,
+   "sha256": "0691898dbbca7390bdb16cc7adc6b8e3392c116d910b12e6574228337a0a2ea6",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 2133,
+   "sha256": "0ffcc97c676eb7234b7bb7d58dafc2834aa15a54419bc8483f2931fac295979b",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2100,
+   "sha256": "58037e472ba79e8cef7b51dfa860516dac32a007e23a1e7565dbc6bd1a5952a5",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 2154,
+   "sha256": "0f6832286899dd41f48aa273904dd410f44911600167adb8167c467422461f87",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2109,
+   "sha256": "996f941f52c45ed3b32ba2bdefe18426e5b7cb54ddb1ddd0e082ef9f4cbc73a2",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 1725,
+   "sha256": "985c76210597cf7ac1e08742a82e066c56e38722de8b44517ed67a1c3cbb10a9",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 1926,
+   "sha256": "35007b90223454c05e1ce7f9418e9dcfdc5f175a8b14dbb2f02e2b6bb447a1e6",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 1411,
+   "sha256": "a3b89919880251a309b3677ba3aedb139e4fdb1fadd3a0196cd816a318ec9bef",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 1534,
+   "sha256": "f249c99a148cf28c4cf59780d3999d50ff1c6b3f73eca9c0d50b41a4159fbb8d",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 2256,
+   "sha256": "8ec0d4d8bbc194a2e3210dc1a952450cc8013e7c37e7b9dcc17fd0f765f37c04",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.xml",
+   "group": "customizing-collections",
+   "format": "xml",
+   "bytes": 2305,
+   "sha256": "00e262d9e08c7eb91d888dc5493396c77cc7a01c7d46d27ffaaf16d42cf1cbc4",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/no-match.json",
+   "group": "customizing-collections",
+   "format": "json",
+   "bytes": 3,
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "doc_type": "raw_record",
+   "root": ""
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/doc1.xml",
+   "group": "double-metaphone",
+   "format": "xml",
+   "bytes": 934,
+   "sha256": "551319fff26a31d3b2c435fa2fb7a9e78a96b7a926f1ad344e453dafedfdc43b",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/doc2.xml",
+   "group": "double-metaphone",
+   "format": "xml",
+   "bytes": 933,
+   "sha256": "a52542475b5a04b0fb1f7b24872f05389cc7624e9bb261422bcecb82de9ae716",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/match-options.xml",
+   "group": "double-metaphone",
+   "format": "xml",
+   "bytes": 1871,
+   "sha256": "52084504e6eaf237ba9374081dbca4bdbbac016c4f2957070a67f4d22ad1e868",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/entity-services/test-data/PersonNameType.entity.json",
+   "group": "entity-services",
+   "format": "json",
+   "bytes": 806,
+   "sha256": "f5d3f3c4a9558f56131639c535c905add57f407524590898726c4cb3eec0df00",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/match-options.json",
+   "group": "large-match-and-merge",
+   "format": "json",
+   "bytes": 1189,
+   "sha256": "5ea4e1f21e20f09bcc45c8eeae623470f6c6c6eb88dcba699c99d8a3fb8beceb",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/merge-options.json",
+   "group": "large-match-and-merge",
+   "format": "json",
+   "bytes": 807,
+   "sha256": "eb3974b24dc7f8b08a8dc08853b262bb4e9bf7a9c446dc48af22e882e9b08b1e",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/people.csv",
+   "group": "large-match-and-merge",
+   "format": "csv",
+   "bytes": 6042,
+   "sha256": "18e8ccc5c62b5d3002a721e7f899dff98266217423da1319acd20832fc1e01b1",
+   "doc_type": "raw_record",
+   "root": "csv",
+   "csv_columns": [
+    "id",
+    "first_name",
+    "last_name",
+    "email",
+    "gender",
+    "ip_address"
+   ],
+   "csv_rows": 100
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-1.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 946,
+   "sha256": "9f2bd2ad7cbcdab989511e2bdcf0d12279f02e85d4402aa26d5d7dd2e62a30a3",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-2.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 946,
+   "sha256": "65f1668634dddbc1f17c9c0b2197b932372f301ad847c73dcc5c050601d92921",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-3.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 946,
+   "sha256": "d82e57289c705286028a99fa1223b8189cf64b727751bcc5a2ee899d07635950",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-4.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 946,
+   "sha256": "02e14a46c677359c31f4d507d0375e0b4c7262a39169092ee2cb3a5e78d368f8",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-options.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 554,
+   "sha256": "933c149616d70035f97fe0233500b659ed8b2569b885406597561be107d42193",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-merge-options.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 422,
+   "sha256": "1130bcb82b59fc132184939835bae9dafcd5110babdac9ff884e7db1fa262825",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc1.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 2386,
+   "sha256": "560721c58cd47a0ba6478ec262c22e8350a1eb624549bec813add24626a8d48b",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc2.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 2353,
+   "sha256": "390659189361013c4d0edac89428f17f134e66b77a9c16ce7157db7ebeaf3f62",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc3.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 2353,
+   "sha256": "390659189361013c4d0edac89428f17f134e66b77a9c16ce7157db7ebeaf3f62",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc4.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 3240,
+   "sha256": "ca11d1d559ee284877eb631aa636078bb9ba9f1e4413367eec31bb338fc810f5",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/match-options.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 2031,
+   "sha256": "c001356c43a53c908933f22a2247ee27fe55b0a9d676c162d0d6809c07151675",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/merge-options.xml",
+   "group": "match-and-merge",
+   "format": "xml",
+   "bytes": 976,
+   "sha256": "e6e02f0c62979b19b4f33d9055446365517d211525bee7192650e862d58b7c9d",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc1.json",
+   "group": "matching-json",
+   "format": "json",
+   "bytes": 1611,
+   "sha256": "f4bb54a3d68aa9a1aceb1ba5ac4d806c4cf422d91f60ae4490723118e69f29ad",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc2.json",
+   "group": "matching-json",
+   "format": "json",
+   "bytes": 1572,
+   "sha256": "768dd948fc7b2c1ae77706ffffc21d6143cf4f3c564e446a47d4cfe839c866a8",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc3.json",
+   "group": "matching-json",
+   "format": "json",
+   "bytes": 1571,
+   "sha256": "3509177c17f5bda54121483681b7b9c54ad0d10f787c0d976bb836727fd0ca72",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.json",
+   "group": "matching-json",
+   "format": "json",
+   "bytes": 2816,
+   "sha256": "c6b15aff2b59ae2e4d21c1cd5a4a85e32f13a5a00d707f9030f24ecf3aa8e682",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.xml",
+   "group": "matching-json",
+   "format": "xml",
+   "bytes": 2671,
+   "sha256": "32093b3734a62bc18f3771615cf87a694e6c51e9533f988c6696559e7513b41d",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/no-match.json",
+   "group": "matching-json",
+   "format": "json",
+   "bytes": 3,
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+   "doc_type": "raw_record",
+   "root": ""
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options.xml",
+   "group": "matching-json",
+   "format": "xml",
+   "bytes": 1288,
+   "sha256": "6ffba64e35ca029d7c3ab143b6382a2e090fe13943e0b55669e34c987fe39ad0",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options2.xml",
+   "group": "matching-json",
+   "format": "xml",
+   "bytes": 1288,
+   "sha256": "cd514067327acb3ea7b6513f781add23e5f07bd7b5d1eb253bdca5ed57769fe0",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc1.json",
+   "group": "matching",
+   "format": "json",
+   "bytes": 1669,
+   "sha256": "82bd08cbf0ba5bcf1a9d3b3144adfeb57b280e6e9acf0171c9352c8e6d6c6c37",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc1.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2382,
+   "sha256": "d8304e92bd33cf752c38d1d0e99c6760535855f231be70eeb3baff8b662ae62e",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc2.json",
+   "group": "matching",
+   "format": "json",
+   "bytes": 1572,
+   "sha256": "768dd948fc7b2c1ae77706ffffc21d6143cf4f3c564e446a47d4cfe839c866a8",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc2.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc3.json",
+   "group": "matching",
+   "format": "json",
+   "bytes": 1572,
+   "sha256": "768dd948fc7b2c1ae77706ffffc21d6143cf4f3c564e446a47d4cfe839c866a8",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc3.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc4.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 1288,
+   "sha256": "8ac6820a910fd8c5b78b4dcde8f1dfd0fd52955b5213c5f29b272aad02914c79",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/match-options-with-defaults.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2671,
+   "sha256": "8fd284cef0654a3a51a9c8a0418e0fbcf8fb1780c95f084dc10227d07c3eb18f",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/match-options.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2671,
+   "sha256": "8fd284cef0654a3a51a9c8a0418e0fbcf8fb1780c95f084dc10227d07c3eb18f",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc1.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2418,
+   "sha256": "b2f3bfd92b9375a006c4a853a1650370170d428063bca2eb9c76fae3c75f3998",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc2.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2292,
+   "sha256": "08411f6ea98dec4329a12d46c3947a33f479b03bf20566682b62aee95779f536",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc3.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2292,
+   "sha256": "08411f6ea98dec4329a12d46c3947a33f479b03bf20566682b62aee95779f536",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc4.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 1306,
+   "sha256": "def041f439bd213d9db9dd7c4616f800954397d3393d86c21f0c855a09afc5dd",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-match-options.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 2157,
+   "sha256": "68bf3f9c6dbafe01004334cd859eeb4553fd7dd036ec895af0445fdc3fcc2719",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/no-match.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 8,
+   "sha256": "039be121b72365f5046faace3919ffbedb0f17715d26a09192aa4cef8a9e92cd",
+   "doc_type": "raw_record",
+   "root": "blah"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/scoring-options.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 1288,
+   "sha256": "6ffba64e35ca029d7c3ab143b6382a2e090fe13943e0b55669e34c987fe39ad0",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/scoring-options2.xml",
+   "group": "matching",
+   "format": "xml",
+   "bytes": 1288,
+   "sha256": "cd514067327acb3ea7b6513f781add23e5f07bd7b5d1eb253bdca5ed57769fe0",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/doc1.xml",
+   "group": "merge-double-notify",
+   "format": "xml",
+   "bytes": 1570,
+   "sha256": "dbb863293ac249f750894bf10d6f859d5cf3e136cc6a5fc82c5d1fcb0ae40023",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/doc2.xml",
+   "group": "merge-double-notify",
+   "format": "xml",
+   "bytes": 1559,
+   "sha256": "a0c63ca10a92b082bf3f1e9edc862a2b76a84e6d0b14cb94243f806187f25cc3",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/match-options.xml",
+   "group": "merge-double-notify",
+   "format": "xml",
+   "bytes": 1733,
+   "sha256": "359d83840120f9a756ec497d44fcae4936892ba4e8b44c6c8847946ea3dd84e1",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/merge-options.xml",
+   "group": "merge-double-notify",
+   "format": "xml",
+   "bytes": 1868,
+   "sha256": "5d7de0f927a8c9dc45a041a03ba1da3e82a8f8968e14d04358a6a9f823973204",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc1.xml",
+   "group": "merge-notify",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc2.xml",
+   "group": "merge-notify",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc3.xml",
+   "group": "merge-notify",
+   "format": "xml",
+   "bytes": 2307,
+   "sha256": "d5534a921fefbbb02df5dbe48525309f0e69f4362c1ed1695dc147531a19ae1f",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/match-options.xml",
+   "group": "merge-notify",
+   "format": "xml",
+   "bytes": 2031,
+   "sha256": "c001356c43a53c908933f22a2247ee27fe55b0a9d676c162d0d6809c07151675",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/merge-options.xml",
+   "group": "merge-notify",
+   "format": "xml",
+   "bytes": 976,
+   "sha256": "e6e02f0c62979b19b4f33d9055446365517d211525bee7192650e862d58b7c9d",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/custom-sjs-merge-options.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1298,
+   "sha256": "9dbc10458f5dd21c848c015fd96968dcce79828c316586aaaf9ce7a91f322c20",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/custom-xqy-merge-options.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1342,
+   "sha256": "158a741c6f1223570e5577b450cae4000f0d2ba0f7fd59683f7d37b7e4244e10",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 2755,
+   "sha256": "16f4d2e6ad39cec8e6f5c0985110fc4fb27cd7fcdbccb29fb676515cf437fbcf",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc2.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 2690,
+   "sha256": "c6e6a6159bb3d77a57599c24bdfc1f35f18be7b9525a12ec77fe1b204b57c2f9",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc3.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 2690,
+   "sha256": "9bfa053c7e995dfb7b9b842156b1eae1023e6850dfb2e0503835622b06794c30",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-complete.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 2183,
+   "sha256": "e5c137dc69435801043210685e49661f562badcdbc214142ce862ccee1419531",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-array-limit.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1885,
+   "sha256": "a5367c1e67a397e9547d9f1543aea6a1649ec206f79cc6c4098eb1fbd638f33f",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 1917,
+   "sha256": "5af9032d5287617c84f82b0744b1f255975bb67225d75f2028ee05cbba03e842",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1187,
+   "sha256": "314f2ca9cd55716aea582312d718be42854f44b16217e201f400fe8df71d6b79",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 2454,
+   "sha256": "7be529b3a5c59b9aed54757ac184732a0265d57fcacabbd4f7db2de2813a7cfb",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1990,
+   "sha256": "6c96d838bb3fb8d76b2dc1c45ed3e77cd97350332ac083c4e887b246e261d769",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested-merge-options.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 1566,
+   "sha256": "55c92f8e3f8cc98cf8fff2c16c5373df2bf872ca8225c8ae25f78c968fef3766",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested1.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 839,
+   "sha256": "e18c5481b64a5eee1530c47808f8317e1241f02fc4faedf1373e7fa0c5daa725",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested2.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 851,
+   "sha256": "392c2e40c1908a1bb2b3ad8bcedf7ea51a8cd20f8888c9d1fb164a4c0177b00b",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/path-merge-options.xml",
+   "group": "merging-json",
+   "format": "xml",
+   "bytes": 1605,
+   "sha256": "0bea4c65bbc6037b6db48eadebb499a10d3c5270b3524bf993dc386921246297",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/unsourced-doc-1.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 466,
+   "sha256": "c91857ba03c45ec7e038286b051cb342f6027c377e6dba72e79c07477e265948",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/unsourced-doc-2.json",
+   "group": "merging-json",
+   "format": "json",
+   "bytes": 466,
+   "sha256": "c91857ba03c45ec7e038286b051cb342f6027c377e6dba72e79c07477e265948",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-sjs-merge-options.xml",
+   "group": "merging-xml-non-person",
+   "format": "xml",
+   "bytes": 1285,
+   "sha256": "1681b8c0834b83cf6c3d75c89241e7be197aa68954b3bca0f291590e9349649f",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-xqy-merge-options.xml",
+   "group": "merging-xml-non-person",
+   "format": "xml",
+   "bytes": 1342,
+   "sha256": "158a741c6f1223570e5577b450cae4000f0d2ba0f7fd59683f7d37b7e4244e10",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc1.xml",
+   "group": "merging-xml-non-person",
+   "format": "xml",
+   "bytes": 2585,
+   "sha256": "ebb924cfab40c5a5627b7d09c17823a6bfb144647d451dbb5024495d0abaab03",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc2.xml",
+   "group": "merging-xml-non-person",
+   "format": "xml",
+   "bytes": 2584,
+   "sha256": "78f94da0de50db83e84324d808bbff33c10a794b953e7d4c872b0d3b3a4a8b1d",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/merge-options.xml",
+   "group": "merging-xml-non-person",
+   "format": "xml",
+   "bytes": 962,
+   "sha256": "bc978fd0e92c26e2ff473724431d04ee47fcfc6b5dfc85bf90fb9a37922840a8",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-match-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 2224,
+   "sha256": "11fc5f706add5d759b52ad608967e95c05c38c423ca923734f84fccf40024624",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 994,
+   "sha256": "343059d494ad21878ddaca0b27bdc9b05b88dbebc459fb2be67d57f4d63c2008",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1298,
+   "sha256": "9dbc10458f5dd21c848c015fd96968dcce79828c316586aaaf9ce7a91f322c20",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-triples-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1099,
+   "sha256": "5e6a82e7b5169b15cae9effcf792d9e004cbbc4bc9c4fd6f52693c1d8d450799",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-match-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 2268,
+   "sha256": "5f1bc39c65035d62ea30d92a647ccb03f0150ba6b710530e8c112e112050b96d",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 994,
+   "sha256": "18ee8a9c57fd3cb429be25c25dfeead2bbe9591093da07774e1f99402a9ac51b",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1342,
+   "sha256": "158a741c6f1223570e5577b450cae4000f0d2ba0f7fd59683f7d37b7e4244e10",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-triples-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1161,
+   "sha256": "66b05ffb533b50f405b0d3dc54b86513a4c99040601a744f3a56afa8fec90b6c",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 3945,
+   "sha256": "1bb7a882294e1e9bacc0d13c4c63381e9837afb852c68e44478111f7e00f4758",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc2.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 3833,
+   "sha256": "194fd69e98540b825ede186f2775da47fa118b3f6e7ece77a882f969614d7542",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc3.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 3833,
+   "sha256": "6b96cea2dcefa71017eec1c77170ab928d456ccbc289e203ff86be2064303a24",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-1.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1344,
+   "sha256": "5284a3bea3542d1340cab53e4d87caf271aaacbe5c0b0615036eaf24c7350745",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-2.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1344,
+   "sha256": "9195bede9379583f2b136302f9fe24179aabbcacb37c8753a7c1d9394bbfb829",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1258,
+   "sha256": "122d4f3e1e4756b381b84fa3ca32b3637a999ecc1b817f73a7757d555662e769",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1565,
+   "sha256": "53566d7e6de9f565795234217b3bcb849ae542e5343a33cf5305a621ec7f0f41",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested1.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1145,
+   "sha256": "4ee77b119dfc27290bd885870bc45bb341926a533c23c57ec55998300f3c0e7c",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested2.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1154,
+   "sha256": "22170a0b89b93ce489568e3ac03cc6637f4323491c8af94cab21aa6a878a8411",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/one-first-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1399,
+   "sha256": "9c181e64a5a1e61570a3c4ec59c4bfea6f7864694a3e6ea48eeea3590405ddf9",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/path-merge-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1834,
+   "sha256": "cf55f5843769a1d61e6d7dee68df43e8d4e73b908805c12cb086dd2882c49f00",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/two-first-options.xml",
+   "group": "merging-xml",
+   "format": "xml",
+   "bytes": 1399,
+   "sha256": "fc1b7698447ca0675e6407eacb815fb36a9ef6d2b0dc1132207d51ba997968d3",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content1.xml",
+   "group": "notifications",
+   "format": "xml",
+   "bytes": 2307,
+   "sha256": "d5534a921fefbbb02df5dbe48525309f0e69f4362c1ed1695dc147531a19ae1f",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content2.xml",
+   "group": "notifications",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content3.xml",
+   "group": "notifications",
+   "format": "xml",
+   "bytes": 2307,
+   "sha256": "d5534a921fefbbb02df5dbe48525309f0e69f4362c1ed1695dc147531a19ae1f",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content4.xml",
+   "group": "notifications",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content5.xml",
+   "group": "notifications",
+   "format": "xml",
+   "bytes": 2274,
+   "sha256": "e2eb75a28356cca7b86204f14fca4dc89fc8ac6cb1e9397ba753f1a5dc5ed436",
+   "doc_type": "content",
+   "root": "es:envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc1.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 406,
+   "sha256": "86cad53519be2932dec02915f0089a31a69030542d2ffb6ddbb4fd03fd0cedae",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc2.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 408,
+   "sha256": "709b9e58fed28b82b3418e004ac4431a8c36e407d2bf2e3063eec1634c9c1238",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc3.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 403,
+   "sha256": "2f7b4c47dd3a7acb3060a6d72089cbaf38267c9a5f02499a3fcaf91914b2b90c",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc4.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 408,
+   "sha256": "515bef5f224c78a8810772eedfebbf8301517c632fd83d22935723349951a7e4",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc5.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 406,
+   "sha256": "7d7b51a5dc433f44667575b30f6d03530696f79792fe2256a29c9ddcdea7e52c",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc6.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 406,
+   "sha256": "bf27f755a6e90258aa780267a98970c3e193589a8c1e67fc1b092120ebb709da",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc7.json",
+   "group": "sorting",
+   "format": "json",
+   "bytes": 396,
+   "sha256": "2d4d92ba82236b48d705df1f161c35dc87a76c961d523d55d88b70bcb9ea6c22",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/match-options.xml",
+   "group": "sorting",
+   "format": "xml",
+   "bytes": 774,
+   "sha256": "952363ed3ede3dab1ebc0187ada7bf74be08b6ebdc938c5abcc6f7df79195045",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/merge-options.xml",
+   "group": "sorting",
+   "format": "xml",
+   "bytes": 1341,
+   "sha256": "da96d2888d635799a1f28145d8266970fe64d3749019dfd966dbb80e100961bb",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/survivorship/test-data/sample-options.xml",
+   "group": "survivorship",
+   "format": "xml",
+   "bytes": 737,
+   "sha256": "89604a5504b40a9eec4b69a989dc9d16a0c8f8ccae9828650c232379f3556958",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/PersonType.entity.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 4219,
+   "sha256": "8045a2b02d2284c950cc2f405810bf945dc4dbae8994b4eb68745aa021dd8595",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/bad-entity-merge-options.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 1346,
+   "sha256": "9a657bb6c1845c5a282e91c654ed511b79d2c01daf8313cfb369605d0276fe3e",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/doc1.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 1502,
+   "sha256": "f5931cc875a8047f287b64596427c5fde9731711704f369746424b16732c23d4",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/doc2.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 1427,
+   "sha256": "9e623508283677712e7e40e64dac6ffd5ce4a04b332f5bfc3f3527ad0799ca39",
+   "doc_type": "content",
+   "root": "envelope"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/match-options.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 824,
+   "sha256": "d1203c6f41fa1e136d568f8d2b16af4e1df7a3b9192654221476a4756395f596",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/merge-options.json",
+   "group": "target-entity",
+   "format": "json",
+   "bytes": 1718,
+   "sha256": "7b38cf86b0b535aba4c4ab3413a235d2d2b860874bc8dee36bbb500780dec0f5",
+   "doc_type": "merge_options",
+   "root": "options"
+  },
+  {
+   "file": "src/test/ml-modules/root/test/suites/zip-match/test-data/match-options.json",
+   "group": "zip-match",
+   "format": "json",
+   "bytes": 856,
+   "sha256": "f70c9458feb582b24e82e9d3194ba7a91a4a704aaba037040a3d19bf1a81bb27",
+   "doc_type": "match_options",
+   "root": "options"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org1.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 968,
+   "sha256": "7b8b3f6641ea94095dca12925725acb788bb74afd6c8208dd1cd2470fe744024",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org10.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1162,
+   "sha256": "bf03a4f974960baa25cd8c81b47d6bc70e3850c78e468628fe0d9943fb123e0f",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org11.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1126,
+   "sha256": "69a9c384285d6ccd880ae6d94c8a68d765b43cff69c9e77f8476134cedd55c30",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org12.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1274,
+   "sha256": "18fd78615152c586336852dafb79b4b4797d69913e5a65c43a44f842394cc48b",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org13.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1365,
+   "sha256": "33bd36e390d4cb6cd5e4da52a1e6e86fe6a3971b42d33c148074b2c1ca57d24d",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org14.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 577,
+   "sha256": "8fb0dff8d3e0c1f06dd7b4a29ce93a90616389b9febfdb92a16e2565e40f67ec",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org15.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1041,
+   "sha256": "92996bf85cd53154f245757b78032c24772d29681906294b5a872ec93b5dc62b",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org16.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 869,
+   "sha256": "1579e599f68bf914bf8cdb9c705b083edf7a106baeb059c9f21128fdac2821a5",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org17.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 919,
+   "sha256": "bb2613fc693f71fe6b535b25158faee6a154c13d102cab68aa0059b6a726e893",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org18.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 949,
+   "sha256": "e9f1874cf1feec427380d80ee0ab1ab74bfb5213b5e9b731ab2ea0a21a9419da",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org19.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 771,
+   "sha256": "54f6f699bf652a7b3d90c53e6b667f2d7303a4773b917b1109fe023aefc983a2",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org2.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 924,
+   "sha256": "d7eee47d17d874bf4c7228761dc23c363df08e60d2c0a727c25c8d37113c3f6c",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org20.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1264,
+   "sha256": "fb4d748b93dfbc6dd5f1534f2270f97aa19ab3128995d23c35e50dacd98297e4",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org3.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 840,
+   "sha256": "7c380509c6999e6c5e363b9078178cfb0e22163b1fc424832445263446482df4",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org4.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1131,
+   "sha256": "6771a0f7006b0afa2504c4c23884b0cc57274f63f0dc7a39c3efd7758f32a28a",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org5.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1191,
+   "sha256": "ffb8983c43f12042522ec30a9521e6752c2172493c765b14c897b2d7fff4f3a5",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org6.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1177,
+   "sha256": "8c610df525f48032e2d461cc811c19ab71e0771ec3f516a5ff235dd53e328645",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org7.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 597,
+   "sha256": "994db7a1840a9b4d9a029a7a1daf51b11828422d33121c44a15f03d4c772cb64",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org8.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 690,
+   "sha256": "9586a901d96969ceee1ee9c3bca63f20b09c0157023613c288e1c965b7f4d82e",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source1/org9.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1227,
+   "sha256": "5478a4b6d5824cab0cbcd576503d087d7981c13c0f9d90bacbbc28cf25d73b28",
+   "doc_type": "raw_record",
+   "root": "organization"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgA.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 419,
+   "sha256": "09a88c716f4e9809856c8ee384cd47c6df55a94bdbfb515093592685241e0198",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgB.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 651,
+   "sha256": "b2b7a978de67c19b68cfe64425692c227f14c257f26e2c6e736c021ff5b6aa19",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgC.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 535,
+   "sha256": "ca06f522469e3538ac5ae18b07449f299cc9436a9056794fc08066d622b5a37a",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgD.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 442,
+   "sha256": "1ed4dee624e5bcc3f99c806b2daacac15f14fb1636f0a25181bf16fd1b46cfe4",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgE.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 414,
+   "sha256": "dc5e6ea7e1fe403cffab663481bbd674ada884fd5a5b182dda8e94bd9e284fa5",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgF.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 722,
+   "sha256": "5e3cb0cd39d73838255f545017c3ef121a94b162138571c1ad33702d62c4147f",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgG.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 584,
+   "sha256": "421f559b44049f0896ee8f0ab4113962d03a7da4ce79e6926da55b5069e020ee",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgH.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 427,
+   "sha256": "9703f2ff5e63bede228b842472856e1a778f7014fc9c7615f5e4534f94be294f",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgI.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 468,
+   "sha256": "822d7b8692d3e8a616dcd7e09def617025e983d12ebde9d31c030b6e75054b92",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgJ.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 385,
+   "sha256": "5305f93e71e530a517261d59f72343f28caade88a36f8ec926b551aed183d2dd",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgK.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 527,
+   "sha256": "55b642acba525db4052b854f5715b83fe301fc693abb522ecb69e37a0099a31b",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgL.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 435,
+   "sha256": "d42f0e2722a6256bfdcc9d9e2a1c6ced52a6ae341fb0c8a57752f50a5e4cc1fc",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgM.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 398,
+   "sha256": "9c6de7ce2d83fecadd10407cc596df61bb6babd7aae3949390485c03134e3ce0",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgN.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 779,
+   "sha256": "b1338a81522c3e54b4b6f3d263c681375e2fccec0900f223412e0f596e7f0519",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgO.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 637,
+   "sha256": "71b4f32fea0660f147cd90c2f34d19d93907f26f8acbbc98803b3f37339e7b3a",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgP.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 472,
+   "sha256": "6dce419250174325f1a170506bed51a7300d879f0e7d427472423688958cd6cf",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgQ.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 641,
+   "sha256": "acb431b397aba49efb7db6bc99813951c7a1546fc3e2f7f16324588932099b23",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgR.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 451,
+   "sha256": "0f27e2d12cd42330dac3d4842da424ed8247c8cf0402278ee7b13303cb80ee50",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgS.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 595,
+   "sha256": "2a561db72e02aed7d3cb01ae7eab33f722aa847f7f4b8ce2f14e02e890f74a42",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgT.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 746,
+   "sha256": "d8f7c8c717f2531578ef2652d9860f962c44bac5a543bda26e70640279202f21",
+   "doc_type": "raw_record",
+   "root": "org"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 896,
+   "sha256": "9bde9f6d969dfe987d15e4b1a96253f5801f11417150ca27c2c32f4bee335b8b",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/CRM/Person/9990936285.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 904,
+   "sha256": "68d7e0f0ea336de053fe0f0f89d0035e906a8c253302238c9f3153455698d517",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/199.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 661,
+   "sha256": "13ded777fb7feb9157785ffb48a858d90a75fe4ce191bee4cbcfd9ab0a346841",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/207.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 661,
+   "sha256": "9ae911b50668c639af4d440e9ee6c699d27a59f503d0716188a2536d2ae32949",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/208.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 664,
+   "sha256": "d569d07a181f6f1decc89734dead9fa0de00145ea542ed7652de8fe769d0ff2d",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/Oracle/Person/6270654339.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 882,
+   "sha256": "2fa80498bb65296953c2b0dce8d545f2df3e2e489401819fca046fb0986ba287",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/Persons/Oracle/Person/9996066006.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 907,
+   "sha256": "135d9e66dea6df0ad380e41ea5c0d70e6977510b0a1451fcb5a54da710f74029",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/dhf-flow/data/thesauri/first-name-synonyms.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 3849911,
+   "sha256": "d1f0b8ba92839ba0d60fa7f9e2da6c26bd0071d909c96179baf3406c47e62773",
+   "doc_type": "thesaurus",
+   "root": "thsr:thesaurus"
+  },
+  {
+   "file": "examples/dhf-flow/data/thesauri/names-across-languages.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 2487787,
+   "sha256": "eda28292d85324ce6088527b481f6f0c138be9bb8780477f6fd7b8308c1c61dc",
+   "doc_type": "thesaurus",
+   "root": "thsr:thesaurus"
+  },
+  {
+   "file": "examples/dhf-flow/smart-mastering-config/mdm-match-options.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 2558,
+   "sha256": "3f98fb3128a793a6e57b72a01ac0b044ee7238a19813101eae72f2052597c32a",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "examples/dhf-flow/smart-mastering-config/mdm-merge-options.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 1872,
+   "sha256": "646ee48c5e6f3f24ae2defdbfb0a20e8eec71d3891ba84521a36ca320151ebe6",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "examples/dhf-flow/smart-mastering-config/org-match-options.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 957,
+   "sha256": "e61b7eb91448c1d9bb191aeac840037d48c63e4ddefcc6eb55825849c0193fdb",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "examples/dhf-flow/smart-mastering-config/org-merge-options.xml",
+   "group": "examples/dhf-flow",
+   "format": "xml",
+   "bytes": 786,
+   "sha256": "9d43f7e3ded9eaa3a350a69b817956cfd141452bb9b53968a38f576045ea60f3",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/AddressType/AddressType.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 1909,
+   "sha256": "9509b5efa4ae43a5b2336692a0c5f7770bbd608dccc225f5daab28d3a2244430",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/MDM/MDM.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 563,
+   "sha256": "a911573db5b31fe09ae7520cfc911aea4e4d7fb9c1b248b6f928315bf1360046",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/Organization/Organization.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 523,
+   "sha256": "e6f43f431340dde3752c311680de370be9d35719edd5b5c51ac1b0d300e21d50",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 2054,
+   "sha256": "6174c84618329ed5934393462b35cf366e21247f01b7f9f3a783cc41b3b7f703",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 833,
+   "sha256": "ad2503accbd16de3c17923f29d88cb8ca1aa7c948c3882fe812ac85cf719b5be",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/dhf-flow/plugins/entities/PersonType/PersonType.entity.json",
+   "group": "examples/dhf-flow",
+   "format": "json",
+   "bytes": 2598,
+   "sha256": "f79565801a1836321678706ec0698210f2e99004e2a19b124db71144c923d723",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/triggers/data/Persons/CRM/Person/6986792174.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 896,
+   "sha256": "9bde9f6d969dfe987d15e4b1a96253f5801f11417150ca27c2c32f4bee335b8b",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/CRM/Person/9990936285.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 904,
+   "sha256": "68d7e0f0ea336de053fe0f0f89d0035e906a8c253302238c9f3153455698d517",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/199.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 661,
+   "sha256": "13ded777fb7feb9157785ffb48a858d90a75fe4ce191bee4cbcfd9ab0a346841",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/207.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 661,
+   "sha256": "9ae911b50668c639af4d440e9ee6c699d27a59f503d0716188a2536d2ae32949",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/208.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 664,
+   "sha256": "d569d07a181f6f1decc89734dead9fa0de00145ea542ed7652de8fe769d0ff2d",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/Oracle/Person/6270654339.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 882,
+   "sha256": "2fa80498bb65296953c2b0dce8d545f2df3e2e489401819fca046fb0986ba287",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/Persons/Oracle/Person/9996066006.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 907,
+   "sha256": "135d9e66dea6df0ad380e41ea5c0d70e6977510b0a1451fcb5a54da710f74029",
+   "doc_type": "raw_record",
+   "root": "MDM"
+  },
+  {
+   "file": "examples/triggers/data/thesauri/first-name-synonyms.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 3849957,
+   "sha256": "07b7ecc6f9f0056986818f9407f2145f8ff4417a7cfab765aa5304d2aa7b68d5",
+   "doc_type": "thesaurus",
+   "root": "thsr:thesaurus"
+  },
+  {
+   "file": "examples/triggers/data/thesauri/names-across-languages.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 2487787,
+   "sha256": "eda28292d85324ce6088527b481f6f0c138be9bb8780477f6fd7b8308c1c61dc",
+   "doc_type": "thesaurus",
+   "root": "thsr:thesaurus"
+  },
+  {
+   "file": "examples/triggers/smart-mastering-config/mdm-match-options.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 2479,
+   "sha256": "252b0dd45069eb5d50bfe484d5da588e2be7f0a710e372a71d72ede7129b16ce",
+   "doc_type": "match_options",
+   "root": "matcher:options"
+  },
+  {
+   "file": "examples/triggers/smart-mastering-config/mdm-merge-options.xml",
+   "group": "examples/triggers",
+   "format": "xml",
+   "bytes": 1872,
+   "sha256": "646ee48c5e6f3f24ae2defdbfb0a20e8eec71d3891ba84521a36ca320151ebe6",
+   "doc_type": "merge_options",
+   "root": "merging:options"
+  },
+  {
+   "file": "examples/triggers/plugins/entities/AddressType/AddressType.entity.json",
+   "group": "examples/triggers",
+   "format": "json",
+   "bytes": 1909,
+   "sha256": "9509b5efa4ae43a5b2336692a0c5f7770bbd608dccc225f5daab28d3a2244430",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/triggers/plugins/entities/MDM/MDM.entity.json",
+   "group": "examples/triggers",
+   "format": "json",
+   "bytes": 563,
+   "sha256": "a911573db5b31fe09ae7520cfc911aea4e4d7fb9c1b248b6f928315bf1360046",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/triggers/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "group": "examples/triggers",
+   "format": "json",
+   "bytes": 2054,
+   "sha256": "6174c84618329ed5934393462b35cf366e21247f01b7f9f3a783cc41b3b7f703",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/triggers/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "group": "examples/triggers",
+   "format": "json",
+   "bytes": 833,
+   "sha256": "ad2503accbd16de3c17923f29d88cb8ca1aa7c948c3882fe812ac85cf719b5be",
+   "doc_type": "entity_model",
+   "root": "info"
+  },
+  {
+   "file": "examples/triggers/plugins/entities/PersonType/PersonType.entity.json",
+   "group": "examples/triggers",
+   "format": "json",
+   "bytes": 2598,
+   "sha256": "f79565801a1836321678706ec0698210f2e99004e2a19b124db71144c923d723",
+   "doc_type": "entity_model",
+   "root": "info"
+  }
+ ],
+ "load_units": [
+  {
+   "uri": "/test/suites/auditing/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/auditing/lib/lib.xqy:18)",
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "auditing"
+  },
+  {
+   "uri": "/test/suites/auditing/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/auditing/lib/lib.xqy:19)",
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "auditing"
+  },
+  {
+   "uri": "/test/suites/auditing/source/1/doc3.xml",
+   "declared_uri": "/source/1/doc3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/auditing/lib/lib.xqy:20)",
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "auditing"
+  },
+  {
+   "uri": "/test/suites/auditing/source/2/doc4.xml",
+   "declared_uri": "/source/2/doc4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/auditing/lib/lib.xqy:21)",
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/doc4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "auditing"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/auditing/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/auditing/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "auditing"
+  },
+  {
+   "uri": "/test/suites/customizing-collections/source/1/doc1.json",
+   "declared_uri": "/source/1/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/customizing-collections/lib/lib.xqy:20)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/test/suites/customizing-collections/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/customizing-collections/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/test/suites/customizing-collections/source/2/doc2.json",
+   "declared_uri": "/source/2/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/customizing-collections/lib/lib.xqy:21)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/test/suites/customizing-collections/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/customizing-collections/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-mult-colls.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options-no-coll.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-mult-colls.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options-no-coll.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/test/suites/customizing-collections/source/3/no-match.json",
+   "declared_uri": "/source/3/no-match.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/customizing-collections/lib/lib.xqy:22)",
+   "file": "src/test/ml-modules/root/test/suites/customizing-collections/test-data/no-match.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "customizing-collections"
+  },
+  {
+   "uri": "/test/suites/double-metaphone/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/double-metaphone/lib/lib.xqy:10)",
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "double-metaphone"
+  },
+  {
+   "uri": "/test/suites/double-metaphone/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/double-metaphone/lib/lib.xqy:11)",
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "double-metaphone"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/double-metaphone/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/double-metaphone/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "double-metaphone"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/entity-services/test-data/PersonNameType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/entity-services/test-data/PersonNameType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "entity-services"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/match-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/match-options.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "large-match-and-merge"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/large-match-and-merge/test-data/merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "large-match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/1/cross-match-merge-doc-1.xml",
+   "declared_uri": "/source/1/cross-match-merge-doc-1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:21)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/2/cross-match-merge-doc-2.xml",
+   "declared_uri": "/source/2/cross-match-merge-doc-2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:22)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/3/cross-match-merge-doc-3.xml",
+   "declared_uri": "/source/3/cross-match-merge-doc-3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:23)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/4/cross-match-merge-doc-4.xml",
+   "declared_uri": "/source/4/cross-match-merge-doc-4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:24)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-merge-doc-4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/cross-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:17)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:18)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/3/doc3.xml",
+   "declared_uri": "/source/3/doc3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:19)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/match-and-merge/source/4/doc4.xml",
+   "declared_uri": "/source/4/doc4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/match-and-merge/lib/lib.xqy:20)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/doc4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/match-and-merge/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/match-and-merge/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/match-and-merge/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "match-and-merge"
+  },
+  {
+   "uri": "/test/suites/matching-json/source/1/doc1.json",
+   "declared_uri": "/source/1/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching-json/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/test/suites/matching-json/source/2/doc2.json",
+   "declared_uri": "/source/2/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching-json/lib/lib.xqy:14)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/test/suites/matching-json/source/3/doc3.json",
+   "declared_uri": "/source/3/doc3.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching-json/lib/lib.xqy:15)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/doc3.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/test/suites/matching-json/source/4/no-match.json",
+   "declared_uri": "/source/4/no-match.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching-json/lib/lib.xqy:16)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/no-match.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options2.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching-json/test-data/scoring-options2.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching-json"
+  },
+  {
+   "uri": "/test/suites/matching/source/1/doc1.json",
+   "declared_uri": "/source/1/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:29)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:21)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/2/doc2.json",
+   "declared_uri": "/source/2/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:30)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:22)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/3/doc3.json",
+   "declared_uri": "/source/3/doc3.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:31)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc3.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/3/doc3.xml",
+   "declared_uri": "/source/3/doc3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:23)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/3/doc4.xml",
+   "declared_uri": "/source/3/doc4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:32)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/no-match.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching/test-data/match-options-with-defaults.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/match-options-with-defaults.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/1/namespaced-doc1.xml",
+   "declared_uri": "/source/1/namespaced-doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:25)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/2/namespaced-doc2.xml",
+   "declared_uri": "/source/2/namespaced-doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:26)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/3/namespaced-doc3.xml",
+   "declared_uri": "/source/3/namespaced-doc3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:27)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/matching/source/3/namespaced-doc4.xml",
+   "declared_uri": "/source/3/namespaced-doc4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:28)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-doc4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching/test-data/namespaced-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/namespaced-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching/test-data/scoring-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/scoring-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/matching/test-data/scoring-options2.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/scoring-options2.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "matching"
+  },
+  {
+   "uri": "/test/suites/merge-double-notify/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merge-double-notify/lib/lib.xqy:10)",
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merge-double-notify"
+  },
+  {
+   "uri": "/test/suites/merge-double-notify/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merge-double-notify/lib/lib.xqy:11)",
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merge-double-notify"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merge-double-notify/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "merge-double-notify"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merge-double-notify/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merge-double-notify/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merge-double-notify"
+  },
+  {
+   "uri": "/test/suites/merge-notify/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merge-notify/lib/lib.xqy:11)",
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merge-notify"
+  },
+  {
+   "uri": "/test/suites/merge-notify/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merge-notify/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merge-notify"
+  },
+  {
+   "uri": "/test/suites/merge-notify/source/3/doc3.xml",
+   "declared_uri": "/source/3/doc3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merge-notify/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merge-notify"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merge-notify/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "merge-notify"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merge-notify/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merge-notify/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merge-notify"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/custom-sjs-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/custom-sjs-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/custom-xqy-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/custom-xqy-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/source/1/doc1.json",
+   "declared_uri": "/source/1/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/source/2/doc2.json",
+   "declared_uri": "/source/2/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/doc3.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/doc3.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-complete.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-complete.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-array-limit.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-array-limit.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options-with-strategies.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/nested-merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested-merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/nested/doc1.json",
+   "declared_uri": "/nested/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:18)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/nested/doc2.json",
+   "declared_uri": "/nested/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:19)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/nested2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-json/test-data/path-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/path-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/unsourced/doc1.json",
+   "declared_uri": "/unsourced/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:24)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/unsourced-doc-1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/test/suites/merging-json/unsourced/doc2.json",
+   "declared_uri": "/unsourced/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-json/lib/lib.xqy:25)",
+   "file": "src/test/ml-modules/root/test/suites/merging-json/test-data/unsourced-doc-2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "merging-json"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-sjs-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-sjs-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml-non-person"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-xqy-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/custom-xqy-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml-non-person"
+  },
+  {
+   "uri": "/test/suites/merging-xml-non-person/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml-non-person/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml-non-person"
+  },
+  {
+   "uri": "/test/suites/merging-xml-non-person/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml-non-person/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml-non-person"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml-non-person/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml-non-person"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-action-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-triples-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-sjs-triples-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-action-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-triples-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/custom-xqy-triples-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/test/suites/merging-xml/source/1/doc1.xml",
+   "declared_uri": "/source/1/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/test/suites/merging-xml/source/2/doc2.xml",
+   "declared_uri": "/source/2/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/doc3.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/doc3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-1.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-1.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-2.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options-with-default-2.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/nested-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/test/suites/merging-xml/nested/doc1.xml",
+   "declared_uri": "/nested/doc1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml/lib/lib.xqy:18)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/test/suites/merging-xml/nested/doc2.xml",
+   "declared_uri": "/nested/doc2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/merging-xml/lib/lib.xqy:19)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/nested2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/one-first-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/one-first-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/path-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/path-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/merging-xml/test-data/two-first-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/merging-xml/test-data/two-first-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "merging-xml"
+  },
+  {
+   "uri": "/test/suites/notifications/content1.xml",
+   "declared_uri": "/content1.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/notifications/lib/lib.xqy:29)",
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content1.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "notifications"
+  },
+  {
+   "uri": "/test/suites/notifications/content2.xml",
+   "declared_uri": "/content2.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/notifications/lib/lib.xqy:30)",
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content2.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "notifications"
+  },
+  {
+   "uri": "/test/suites/notifications/content3.xml",
+   "declared_uri": "/content3.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/notifications/lib/lib.xqy:31)",
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content3.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "notifications"
+  },
+  {
+   "uri": "/test/suites/notifications/content4.xml",
+   "declared_uri": "/content4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/notifications/lib/lib.xqy:32)",
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "notifications"
+  },
+  {
+   "uri": "/test/suites/notifications/content5.xml",
+   "declared_uri": "/content5.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/notifications/lib/lib.xqy:33)",
+   "file": "src/test/ml-modules/root/test/suites/notifications/test-data/content5.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "notifications"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc1.json",
+   "declared_uri": "/content/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:9)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc2.json",
+   "declared_uri": "/content/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:10)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc3.json",
+   "declared_uri": "/content/doc3.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:11)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc3.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc4.json",
+   "declared_uri": "/content/doc4.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc4.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc5.json",
+   "declared_uri": "/content/doc5.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc5.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc6.json",
+   "declared_uri": "/content/doc6.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:14)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc6.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/test/suites/sorting/content/doc7.json",
+   "declared_uri": "/content/doc7.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/sorting/lib/lib.xqy:15)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/doc7.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "sorting"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/sorting/test-data/match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "sorting"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/sorting/test-data/merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/sorting/test-data/merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "sorting"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/survivorship/test-data/sample-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/survivorship/test-data/sample-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "survivorship"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/target-entity/test-data/PersonType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/PersonType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/target-entity/test-data/bad-entity-merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/bad-entity-merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/test/suites/target-entity/source/1/doc1.json",
+   "declared_uri": "/source/1/doc1.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/target-entity/lib/lib.xqy:12)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/doc1.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/test/suites/target-entity/source/2/doc2.json",
+   "declared_uri": "/source/2/doc2.json",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/target-entity/lib/lib.xqy:13)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/doc2.json",
+   "doc_type": "content",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/target-entity/test-data/match-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/match-options.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/target-entity/test-data/merge-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/target-entity/test-data/merge-options.json",
+   "doc_type": "merge_options",
+   "format": "json",
+   "group": "target-entity"
+  },
+  {
+   "uri": "/repo/src/test/ml-modules/root/test/suites/zip-match/test-data/match-options.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "src/test/ml-modules/root/test/suites/zip-match/test-data/match-options.json",
+   "doc_type": "match_options",
+   "format": "json",
+   "group": "zip-match"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org1.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org1.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org10.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org10.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org11.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org11.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org12.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org12.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org13.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org13.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org14.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org14.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org15.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org15.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org16.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org16.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org17.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org17.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org18.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org18.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org19.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org19.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org2.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org2.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org20.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org20.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org3.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org3.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org4.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org4.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org5.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org5.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org6.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org6.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org7.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org7.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org8.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org8.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source1/org9.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source1/org9.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgA.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgA.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgB.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgB.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgC.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgC.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgD.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgD.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgE.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgE.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgF.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgF.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgG.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgG.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgH.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgH.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgI.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgI.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgJ.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgJ.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgK.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgK.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgL.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgL.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgM.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgM.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgN.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgN.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgO.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgO.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgP.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgP.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgQ.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgQ.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgR.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgR.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgS.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgS.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Organizations/Source2/orgT.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Organizations/Source2/orgT.json",
+   "doc_type": "raw_record",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/CRM/Person/6986792174.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/CRM/Person/9990936285.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/CRM/Person/9990936285.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/CSV_FILE/Person/199.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/199.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/CSV_FILE/Person/207.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/207.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/CSV_FILE/Person/208.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/CSV_FILE/Person/208.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/Oracle/Person/6270654339.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/Oracle/Person/6270654339.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/Persons/Oracle/Person/9996066006.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/Persons/Oracle/Person/9996066006.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/thesauri/first-name-synonyms.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/thesauri/first-name-synonyms.xml",
+   "doc_type": "thesaurus",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/data/thesauri/names-across-languages.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/data/thesauri/names-across-languages.xml",
+   "doc_type": "thesaurus",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/smart-mastering-config/mdm-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/smart-mastering-config/mdm-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/smart-mastering-config/mdm-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/smart-mastering-config/mdm-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/smart-mastering-config/org-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/smart-mastering-config/org-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/smart-mastering-config/org-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/smart-mastering-config/org-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/AddressType/AddressType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/AddressType/AddressType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/MDM/MDM.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/MDM/MDM.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/Organization/Organization.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/Organization/Organization.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/dhf-flow/plugins/entities/PersonType/PersonType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/dhf-flow/plugins/entities/PersonType/PersonType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/dhf-flow"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/CRM/Person/6986792174.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/CRM/Person/6986792174.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/CRM/Person/9990936285.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/CRM/Person/9990936285.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/CSV_FILE/Person/199.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/199.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/CSV_FILE/Person/207.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/207.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/CSV_FILE/Person/208.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/CSV_FILE/Person/208.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/Oracle/Person/6270654339.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/Oracle/Person/6270654339.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/Persons/Oracle/Person/9996066006.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/Persons/Oracle/Person/9996066006.xml",
+   "doc_type": "raw_record",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/thesauri/first-name-synonyms.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/thesauri/first-name-synonyms.xml",
+   "doc_type": "thesaurus",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/data/thesauri/names-across-languages.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/data/thesauri/names-across-languages.xml",
+   "doc_type": "thesaurus",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/smart-mastering-config/mdm-match-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/smart-mastering-config/mdm-match-options.xml",
+   "doc_type": "match_options",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/smart-mastering-config/mdm-merge-options.xml",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/smart-mastering-config/mdm-merge-options.xml",
+   "doc_type": "merge_options",
+   "format": "xml",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/plugins/entities/AddressType/AddressType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/plugins/entities/AddressType/AddressType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/plugins/entities/MDM/MDM.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/plugins/entities/MDM/MDM.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/plugins/entities/PersonNameType/PersonNameType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/plugins/entities/PersonSSNIdentificationType/PersonSSNIdentificationType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/triggers"
+  },
+  {
+   "uri": "/repo/examples/triggers/plugins/entities/PersonType/PersonType.entity.json",
+   "declared_uri": null,
+   "uri_source": "synthetic (repo path; no URI found in a suite lib)",
+   "file": "examples/triggers/plugins/entities/PersonType/PersonType.entity.json",
+   "doc_type": "entity_model",
+   "format": "json",
+   "group": "examples/triggers"
+  }
+ ],
+ "shadowed": [
+  {
+   "uri": "/test/suites/matching/source/3/doc4.xml",
+   "declared_uri": "/source/3/doc4.xml",
+   "uri_source": "suite lib (src/test/ml-modules/root/test/suites/matching/lib/lib.xqy:24)",
+   "file": "src/test/ml-modules/root/test/suites/matching/test-data/doc4.xml",
+   "doc_type": "content",
+   "format": "xml",
+   "group": "matching",
+   "shadowed_by": "src/test/ml-modules/root/test/suites/matching/test-data/no-match.xml"
+  }
+ ]
+}

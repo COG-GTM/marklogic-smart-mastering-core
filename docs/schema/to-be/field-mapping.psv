@@ -1,0 +1,84 @@
+doc_type|as_is_field|as_is_type|postgres|opensearch|transform|decision
+content|document URI|string, 1|document.uri|mdm-content.uri; mdm-content._id|unchanged; also the OpenSearch document id|OD-06
+content|(technical)|-|document.document_id; document.content_sha256; document.created_at; document.updated_at|mdm-content.updated_at|surrogate key, checksum of the source bytes and timestamps added by the target; none exists as-is|OD-06
+content|collection membership|string, 0..n|document_collection.document_id; document_collection.collection|mdm-content.collections|one row per collection|OD-05
+content|collection mdm-archived (archived state)|collection, 0..1|document.lifecycle|mdm-content.lifecycle|'archived' when the document is in the archived collection, else 'active'|OD-05
+content|permissions (role, capability)|pair, 0..n|document_permission.document_id; document_permission.role_name; document_permission.capability|-|one row per permission; no sample carries permissions|OD-04
+content|document format (XML or JSON)|-|document.source_format; document.source_xml|mdm-content.source_format|XML kept verbatim in source_xml and converted to canonical JSON for headers and instance|OD-01
+content|envelope/headers|object, 0..1|document.headers|mdm-content.headers|canonical JSON; flat_object in OpenSearch|OD-02
+content|envelope/headers/id|string, 0..n|document_header_id.document_id; document_header_id.ordinal; document_header_id.header_id|mdm-content.header_ids|one row per id, order kept|
+content|envelope/headers/sources/source/name|string, 0..1 per source|document_source.document_id; document_source.ordinal; document_source.name|mdm-content.sources.name|XML sources/source and JSON sources[] both become one row per source|OD-01
+content|envelope/headers/sources/source/import-id|string, 0..1 per source|document_source.import_id|mdm-content.sources.import_id|unchanged|
+content|envelope/headers/sources/source/user|string, 0..1 per source|document_source.source_user|mdm-content.sources.user|unchanged|
+content|envelope/headers/sources/source/dateTime|dateTime string, 0..1 per source|document_source.source_ts; document_source.source_ts_raw|mdm-content.sources.ts|parsed to timestamptz when ISO-8601; raw string always kept|OD-14
+content|envelope/headers/sources/source/* (other children)|variable|document_source.extra|-|kept as JSON; also present in document.headers|
+content|envelope/triples/sem:triple/sem:subject|IRI string, 1 per triple|document_triple.triple_id; document_triple.document_id; document_triple.ordinal; document_triple.subject|mdm-content.triples.subject|one row per embedded triple|OD-03
+content|envelope/triples/sem:triple/sem:predicate|IRI string, 1 per triple|document_triple.predicate|mdm-content.triples.predicate|unchanged|OD-03
+content|envelope/triples/sem:triple/sem:object|IRI or literal, 1 per triple|document_triple.object|mdm-content.triples.object|JSON object {value, datatype} is split into object and object_datatype|OD-03
+content|envelope/triples/sem:triple/sem:object/@datatype|IRI string, 0..1|document_triple.object_datatype|mdm-content.triples.datatype|unchanged|OD-03
+content|envelope/triples/sem:triple/sem:object/@xml:lang|string, 0..1|document_triple.object_lang|-|unchanged; not in samples|OD-03
+content|envelope/instance/info/title|string, 0..1|document.entity_title|mdm-content.entity_title|unchanged|OD-13
+content|envelope/instance/info/version|string, 0..1|document.entity_version|mdm-content.entity_version|kept as text|OD-14
+content|envelope/instance/* (entity body)|variable|document.instance|mdm-content.instance; mdm-content.all_text|canonical JSON in JSONB; flat_object plus a full-text field in OpenSearch|OD-13
+content|instance properties named by a match options property-def|scalar, 0..n|document.instance|mdm-content.match_values.*|every value of that property name copied to match_values.<localname>|OD-10
+content|envelope/attachments|variable, 0..1|document.attachments|-|canonical JSON when present|OD-02
+merged|merged document (same envelope as content)|-|document.kind|mdm-content.kind|'merged' when headers/merges is present|
+merged|envelope/headers/id|string, 1|merge.document_id; merge.merge_id|mdm-content.merge.id|also the URI stem|OD-06
+merged|envelope/headers/merges/document-uri|string (document URI), 1..n|merge_member.document_id; merge_member.source_uri; merge_member.source_document_id|mdm-content.merge.source_uris|one row per source; source_document_id resolved when the source still exists|
+merged|envelope/headers/merges/document-uri/@last-merge|dateTime, 1|merge_member.last_merge|mdm-content.merge.last_merge|XML attribute and JSON sibling property both map here|
+merged|envelope/headers/sources/source|object, 0..n|document_source.name|mdm-content.sources.name|same as content|
+merged|envelope/headers/merge-options/value|string, 1|merge.merge_options_uri; merge.merge_options_inline|-|URI when the options were stored; decoded bytes when the value is a hex-encoded zip|OD-07
+merged|envelope/headers/*|variable|document.headers|mdm-content.headers|same as content|OD-02
+merged|envelope/triples|sem:triple*|document_triple.subject|mdm-content.triples.subject|same as content|OD-03
+merged|envelope/instance/info|object, 0..1|document.entity_title; document.entity_version|mdm-content.entity_title; mdm-content.entity_version|same as content|
+merged|envelope/instance/*|variable|document.instance|mdm-content.instance|same as content|OD-13
+match_options|document URI and name|string, 1|match_options.uri; match_options.name|-|name = URI stem under /com.marklogic.smart-mastering/options/algorithms/|OD-06
+match_options|whole document|XML|match_options.options; match_options.source_xml; match_options.source_format; match_options.updated_at|-|canonical JSON plus verbatim XML|OD-07
+match_options|property-defs/property (@name, @namespace, @localname, @path)|attributes, 0..n|match_property.options_name; match_property.ordinal; match_property.name; match_property.namespace; match_property.localname; match_property.path|-|one row per property|
+match_options|property-defs/property/cts:*-reference|range index reference, 0..1|match_property.index_reference|mdm-content.match_values.*|kept as JSON; the index it names becomes a match_values field|OD-10
+match_options|thresholds/threshold (@label, @above, @action)|attributes or child elements, 0..n|match_threshold.options_name; match_threshold.ordinal; match_threshold.label; match_threshold.above; match_threshold.action|-|one row per threshold; above cast to numeric|
+match_options|target-entity|string, 0..1|match_options.target_entity|-|unchanged|OD-13
+match_options|tuning/max-scan|integer, 0..1|match_options.max_scan|-|cast to int|
+match_options|algorithms, scoring, actions, collections|variable|match_options.options|-|stay in the JSON document; custom algorithms name XQuery/JavaScript modules|OD-15
+merge_options|document URI and name|string, 1|merge_options.uri; merge_options.name|-|name = URI stem under /com.marklogic.smart-mastering/options/merging/|OD-06
+merge_options|whole document|XML|merge_options.options; merge_options.source_xml; merge_options.source_format; merge_options.updated_at|-|canonical JSON plus verbatim XML|OD-07
+merge_options|match-options|string (match options name), 0..1|merge_options.match_options_name|-|soft reference, not a foreign key|OD-07
+merge_options|property-defs/property (@name, @namespace, @localname, @path)|attributes, 0..n|merge_property.options_name; merge_property.ordinal; merge_property.name; merge_property.namespace; merge_property.localname; merge_property.path|-|one row per property|
+merge_options|algorithms, merging, triple-merge, collections|variable|merge_options.options|-|stay in the JSON document; custom algorithms name XQuery/JavaScript modules|OD-15
+notification|document URI|string, 1|notification.notification_id; notification.uri|mdm-notification.uri|unchanged|OD-06
+notification|sm:notification/sm:meta/sm:dateTime|dateTime, 1|notification.created_at|mdm-notification.created_at|unchanged|
+notification|sm:notification/sm:meta/sm:user|string, 1|notification.created_by|mdm-notification.created_by|MarkLogic user name|OD-04
+notification|sm:notification/sm:meta/sm:status|enum read or unread, 1|notification.status|mdm-notification.status|CHECK constraint|
+notification|sm:notification/sm:threshold-label|string, 1|notification.threshold_label|mdm-notification.threshold_label|unchanged|
+notification|sm:notification/sm:document-uris/sm:document-uri|string (document URI), 1..n|notification_document.notification_id; notification_document.document_uri; notification_document.document_id|mdm-notification.document_uris|one row per URI; document_id resolved when the document exists|
+notification|sm:notification/sm:extractions|derived, 0..n|-|-|not stored as-is; computed at read time from the referenced documents|
+notification|collection membership|string, 1..n|notification.collections|mdm-notification.collections|defaults to mdm-notification|OD-05
+audit|document URI|string, 1|audit_record.audit_id; audit_record.uri|mdm-audit.uri|unchanged|OD-06
+audit|prov:document (whole)|XML|audit_record.prov_xml|-|verbatim PROV-XML|OD-08
+audit|prov:document/auditing:new-uri|string (document URI), 1|audit_record.new_uri|mdm-audit.new_uri|unchanged|
+audit|prov:document/auditing:previous-uri|string (document URI), 0..n|audit_previous_uri.audit_id; audit_previous_uri.previous_uri|mdm-audit.previous_uris|one row per URI|
+audit|prov:document/prov:activity/@prov:id|IRI string, 1|audit_record.activity_id|mdm-audit.activity_id|unchanged|
+audit|prov:document/prov:activity/prov:type|enum merge or rollback, 1|audit_record.action|mdm-audit.action|CHECK constraint (also allows 'update', declared in code as UPDATE-ACTION)|
+audit|prov:document/prov:activity/prov:label|string, 1|audit_record.prov_xml|-|derivable from action and agent_user|OD-08
+audit|prov:document/prov:collection|object, 1..n|audit_record.prov_xml|-|duplicates new_uri and previous_uri|OD-08
+audit|prov:document/prov:wasDerivedFrom|object, 0..n|audit_record.prov_xml|-|derivable from the rows above|OD-08
+audit|prov:document/prov:agent|object, 1|audit_record.agent_user|mdm-audit.agent_user|foaf:accountName|OD-04
+audit|prov:document/prov:wasAttributedTo|object, 1|audit_record.prov_xml|-|derivable|OD-08
+audit|prov:document/prov:wasGeneratedBy/prov:time|dateTime, 1|audit_record.occurred_at|mdm-audit.occurred_at|unchanged|
+audit|prov:document/prov:hadMember/prov:entity|object, 0..n|audit_property_value.audit_id; audit_property_value.ordinal; audit_property_value.entity_id; audit_property_value.property_path; audit_property_value.source_name; audit_property_value.source_uri; audit_property_value.value|mdm-audit.property_values.property_path; mdm-audit.property_values.source_name; mdm-audit.property_values.source_uri; mdm-audit.property_values.value|one row per surviving property value per source|OD-08
+audit|prov:document/prov:wasInfluencedBy|object, 0..n|audit_property_value.algorithm_agent|mdm-audit.property_values.algorithm_agent|joined to the property value it refers to|OD-08
+audit|prov:document/prov:softwareAgent|object, 0..n|audit_property_value.algorithm_agent|mdm-audit.property_values.algorithm_agent|the agent id string carries name and options reference|OD-08
+block|triple(subject=uri1, predicate=match-block, object=uri2)|IRI, IRI, IRI; 2 per blocked pair|match_block.uri_a; match_block.uri_b; match_block.created_at|-|the two directed triples become one ordered row|OD-09
+triples|PROV-O managed triples in graph mdm-auditing|triple|rdf_triple.triple_id; rdf_triple.graph; rdf_triple.subject; rdf_triple.predicate; rdf_triple.object; rdf_triple.object_is_iri; rdf_triple.object_datatype|-|generic triple row; the code that builds them has no caller in the repo|OD-03
+dictionary|document URI|string, 1|dictionary.uri|-|unchanged|OD-11
+dictionary|dictionary/word|string, 0..n|dictionary_word.dictionary_uri; dictionary_word.word|-|one row per word|OD-11
+dictionary|collection membership|string, 2|dictionary.collections|-|defaults to mdm-options, mdm-dictionary|OD-05
+thesaurus|document URI and whole document|XML|thesaurus.uri; thesaurus.source_xml|-|verbatim XML|OD-11
+thesaurus|thsr:thesaurus/thsr:entry/thsr:term|string, 1 per entry|thesaurus_entry.thesaurus_uri; thesaurus_entry.entry_ordinal; thesaurus_entry.term; thesaurus_entry.part_of_speech|-|one row per entry|OD-11
+thesaurus|thsr:thesaurus/thsr:entry/thsr:synonym|object, 0..n per entry|thesaurus_synonym.thesaurus_uri; thesaurus_synonym.entry_ordinal; thesaurus_synonym.synonym_ordinal; thesaurus_synonym.term; thesaurus_synonym.part_of_speech|-|one row per synonym|OD-11
+entity_model|model descriptor|JSON|entity_model.uri; entity_model.title; entity_model.version; entity_model.definition|-|whole descriptor in JSONB|OD-13
+raw_record|raw source record|XML, JSON or CSV row|staging_record.uri; staging_record.source_format; staging_record.payload; staging_record.source_xml; staging_record.content_sha256|-|staging only; not an as-is application document|
+config|range-element-index PersonGivenName, PersonSurName (string, collation //S1)|database index|-|mdm-content.match_values.*|keyword with the collation_s1 normalizer (lowercase, asciifolding)|OD-10
+config|search option: in mdm-content and not in mdm-archived|REST search options|searchable_document (view)|mdm-content.collections; mdm-content.lifecycle|a view in PostgreSQL, a filter in OpenSearch|OD-05
+config|schema-database, schemas database search flags, REST API settings|server settings|-|-|no data-model equivalent; belongs to the service tier|
+locks|/com.marklogic.smart-mastering/query-lock/<values> and document URI locks|xdmp:lock-for-update|-|-|no table; transaction or advisory locks|OD-12

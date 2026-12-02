@@ -1,0 +1,49 @@
+# Throw-away stack used only to prove that the DDL and the index mappings load.
+# No ports are published; everything talks over the compose network.
+name: mdm-schema-validation
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mdm
+      POSTGRES_USER: mdm
+      POSTGRES_PASSWORD: mdm-local-validation-only
+    volumes:
+      - ../to-be/postgres:/ddl:ro
+      - ./sql:/sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mdm -d mdm"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 3s
+      timeout: 5s
+      retries: 60
+  loader:
+    image: python:3.12-slim
+    profiles: ["tools"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      opensearch: { condition: service_healthy }
+    environment:
+      PGHOST: postgres
+      PGDATABASE: mdm
+      PGUSER: mdm
+      PGPASSWORD: mdm-local-validation-only
+      OPENSEARCH_URL: http://opensearch:9200
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+      PIP_ROOT_USER_ACTION: ignore
+    volumes:
+      - ../../..:/repo:ro
+      - ./output:/out
+    working_dir: /repo
+    entrypoint: ["sh", "-c", "pip install -q -r docs/schema/validation/requirements.txt && exec python docs/schema/validation/\"$$0\" \"$$@\""]

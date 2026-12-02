@@ -1,0 +1,16 @@
+{
+  "settings": { "index": { "number_of_shards": 1, "number_of_replicas": 0 } },
+  "mappings": {
+    "dynamic": "strict",
+    "_meta": { "as_is": "sm:notification documents (collection mdm-notification)" },
+    "properties": {
+      "uri": { "type": "keyword" },
+      "threshold_label": { "type": "keyword" },
+      "status": { "type": "keyword" },
+      "created_at": { "type": "date" },
+      "created_by": { "type": "keyword" },
+      "document_uris": { "type": "keyword" },
+      "collections": { "type": "keyword" }
+    }
+  }
+}

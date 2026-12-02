@@ -1,0 +1,427 @@
+doc_type,field,class,values,max_chars,max_tokens,types,files,named_in_options_sample,example
+content,json: envelope | xml: es:envelope,container,0,0,0,,65,,
+content,json: envelope/headers | xml: es:envelope/es:headers,container,0,0,0,,65,,
+content,json: envelope/headers/id | xml: es:envelope/es:headers/sm:id,structured,94,36,1,json: string; xml: string,56,,bbc806e4-ff00-4585-9d46-877edbc3248e
+content,json: envelope/headers/sources | xml: es:envelope/es:headers/sm:sources,container,0,0,0,,63,,
+content,xml: es:envelope/es:headers/sm:sources/sm:source,container,0,0,0,,41,,
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:name,structured,41,7,1,xml: string,41,,SOURCE1
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:import-id,structured,35,47,1,xml: string,39,,mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:user,structured,39,14,1,xml: string,39,,mdm-rest-admin
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:dateTime,structured,39,32,1,xml: dateTime,39,yes,2018-06-27T12:39:03.122025-04:00
+content,json: envelope/triples | xml: es:envelope/es:triples,container,0,0,0,,47,,
+content,json: envelope/instance | xml: es:envelope/es:instance,container,0,0,0,,65,,
+content,json: envelope/instance/MDM | xml: es:envelope/es:instance/MDM,container,0,0,0,,48,,
+content,json: envelope/instance/MDM/Person | xml: es:envelope/es:instance/MDM/Person,container,0,0,0,,45,,
+content,json: envelope/instance/MDM/Person/PersonType | xml: es:envelope/es:instance/MDM/Person/PersonType,container,0,0,0,,45,,
+content,json: envelope/instance/MDM/Person/PersonType/PersonName | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonName,container,0,0,0,,43,yes,
+content,json: envelope/instance/MDM/Person/PersonType/PersonName/PersonNameType | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonName/PersonNameType,container,0,0,0,,43,,
+content,json: envelope/instance/MDM/Person/PersonType/PersonName/PersonNameType/PersonSurName | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonName/PersonNameType/PersonSurName,structured,43,5,1,json: string; xml: string,43,yes,JONES
+content,json: envelope/instance/MDM/Person/PersonType/PersonName/PersonNameType/PersonGivenName | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonName/PersonNameType/PersonGivenName,structured,43,7,1,json: string; xml: string,43,yes,LINDSEY
+content,json: envelope/instance/MDM/Person/PersonType/Address | xml: es:envelope/es:instance/MDM/Person/PersonType/Address,container,0,0,0,,41,yes,
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType,container,0,0,0,,41,,
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType/LocationState | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType/LocationState,structured,43,2,1,json: string; xml: string,41,yes,OH
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType/AddressPrivateMailboxText | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType/AddressPrivateMailboxText,structured,39,5,1,json: string(integer); xml: integer,39,yes,72980
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType/AddressSecondaryUnitText | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType/AddressSecondaryUnitText,structured,39,11,1,json: string; xml: string,39,,LONDONDERRY
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType/LocationPostalCode | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType/LocationPostalCode,structured,39,5,1,json: string(integer); xml: integer,39,yes,45505
+content,json: envelope/instance/MDM/Person/PersonType/Address/AddressType/LocationCityName | xml: es:envelope/es:instance/MDM/Person/PersonType/Address/AddressType/LocationCityName,structured,39,11,1,json: string; xml: string,39,,SPRINGFIELD
+content,json: envelope/instance/MDM/Person/PersonType/IncidentCategoryCodeDate | xml: es:envelope/es:instance/MDM/Person/PersonType/IncidentCategoryCodeDate,no value in samples,0,0,0,,39,yes,
+content,json: envelope/instance/MDM/Person/PersonType/id | xml: es:envelope/es:instance/MDM/Person/PersonType/id,structured,39,10,1,json: string(integer); xml: integer,39,,6986792174
+content,json: envelope/instance/MDM/Person/PersonType/PersonBirthDate | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonBirthDate,structured,39,8,1,json: string(integer); xml: integer,39,yes,19801001
+content,json: envelope/instance/MDM/Person/PersonType/PersonSex | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonSex,structured,17,1,1,json: string; xml: string,17,yes,F
+content,json: envelope/instance/MDM/Person/PersonType/CaseAmount | xml: es:envelope/es:instance/MDM/Person/PersonType/CaseAmount,structured,39,7,1,json: number; xml: decimal,39,,5547.12
+content,json: envelope/instance/MDM/Person/PersonType/PersonSSNIdentification | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonSSNIdentification,container,0,0,0,,39,,
+content,json: envelope/instance/MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType,container,0,0,0,,39,,
+content,json: envelope/instance/MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID | xml: es:envelope/es:instance/MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID,structured,39,9,1,json: string(integer); xml: integer,39,yes,393225353
+content,json: envelope/instance/MDM/Person/PersonType/Revenues | xml: es:envelope/es:instance/MDM/Person/PersonType/Revenues,container,0,0,0,,39,,
+content,json: envelope/instance/MDM/Person/PersonType/Revenues/RevenuesType | xml: es:envelope/es:instance/MDM/Person/PersonType/Revenues/RevenuesType,container,0,0,0,,39,,
+content,json: envelope/instance/MDM/Person/PersonType/Revenues/RevenuesType/Revenue | xml: es:envelope/es:instance/MDM/Person/PersonType/Revenues/RevenuesType/Revenue,structured,22,4,1,json: string(integer); xml: integer,39,yes,4332
+content,json: envelope/instance/MDM/Person/PersonType/CaseStartDate | xml: es:envelope/es:instance/MDM/Person/PersonType/CaseStartDate,structured,39,8,1,json: string(integer); xml: integer,39,yes,20110406
+content,json: envelope/attachments | xml: es:envelope/es:attachments,no value in samples,0,0,0,,58,,
+merge_options,json: options | xml: merging:options,container,0,0,0,,45,,
+merge_options,json: options/matchOptions | xml: merging:options/merging:match-options,structured,45,31,1,json: string; xml: string,45,,custom-sjs-action-match-options
+merge_options,json: options/propertyDefs | xml: merging:options/merging:property-defs,container,0,0,0,,45,,
+merge_options,xml: merging:options/merging:property-defs/merging:property,no value in samples,0,0,0,,36,,
+merge_options,xml: merging:options/merging:property-defs/merging:property/@namespace,structured,1,6,1,xml: string,36,,nested
+merge_options,xml: merging:options/merging:property-defs/merging:property/@localname,structured,129,24,1,xml: string,36,,IncidentCategoryCodeDate
+merge_options,xml: merging:options/merging:property-defs/merging:property/@name,structured,138,13,1,xml: string,36,,caseStartDate
+merge_options,json: options/merging | xml: merging:options/merging:merging,container,0,0,0,,45,,
+merge_options,xml: merging:options/merging:merging/merging:merge,container,0,0,0,,36,,
+merge_options,xml: merging:options/merging:merging/merging:merge/@property-name,structured,131,13,1,xml: string,36,,caseStartDate
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-ref,no value in samples,0,0,0,,32,,
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-ref/@document-uri,structured,32,4,1,xml: string,32,,docA
+merge_options,xml: merging:options/merging:merging/merging:merge/@max-values,structured,98,1,1,xml: integer,36,,1
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:double-metaphone,container,0,0,0,,31,,
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:double-metaphone/merging:distance-threshold,structured,45,2,1,xml: integer,31,,50
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:synonyms-support,structured,31,4,1,xml: boolean,31,,true
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:thesaurus,structured,31,44,1,xml: string,31,,/mdm/config/thesauri/first-name-synonyms.xml
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:length,no value in samples,0,0,0,,33,,
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:length/@weight,structured,53,2,1,xml: integer,33,,10
+content,json: envelope/headers/sources/name,structured,22,7,1,json: string,22,,SOURCE1
+content,json: envelope/headers/sources/import-id,structured,13,47,1,json: string,15,,mdm-import-8cf89514-fb1d-45f1-b95f-8b69f3126f04
+content,json: envelope/headers/sources/user,structured,15,14,1,json: string,15,,mdm-rest-admin
+content,json: envelope/headers/sources/dateTime,structured,15,32,1,json: string(dateTime),15,yes,2018-08-21T10:08:06.330137-04:00
+content,json: envelope/triple,container,0,0,0,,11,,
+content,json: envelope/instance/info | xml: es:envelope/es:instance/es:info,container,0,0,0,,28,,
+content,json: envelope/instance/info/title | xml: es:envelope/es:instance/es:info/es:title,structured,28,10,1,json: string; xml: string,28,,PersonType
+content,json: envelope/instance/info/version | xml: es:envelope/es:instance/es:info/es:version,structured,28,5,1,json: string; xml: decimal|string,28,,1.0.0
+content,json: envelope/instance/MDM/Person/PersonType/Blank,no value in samples,0,0,0,,1,,
+content,json: envelope/instance/MDM/Person/PersonType/CustomThing | xml: es:envelope/es:instance/MDM/Person/PersonType/CustomThing,structured,33,1,1,json: string(integer); xml: integer,33,yes,1
+content,json: envelope/instance/MDM/Person/PersonType/ArrayOfVariousThings,structured,9,6,1,json: boolean|number|string,5,yes,string
+content,xml: es:envelope/es:instance/MDM/Person/PersonType/OnlyOne,structured,5,1,1,xml: integer,5,yes,1
+match_options,json: options | xml: matcher:options,container,0,0,0,,29,,
+match_options,json: options/propertyDefs | xml: matcher:options/matcher:property-defs,container,0,0,0,,29,,
+match_options,json: options/propertyDefs/property | xml: matcher:options/matcher:property-defs/matcher:property,container,0,0,0,,27,,
+match_options,json: options/propertyDefs/property/namespace | xml: matcher:options/matcher:property-defs/matcher:property/@namespace,structured,7,18,1,xml: string,26,,document:namespace
+match_options,json: options/propertyDefs/property/localname | xml: matcher:options/matcher:property-defs/matcher:property/@localname,structured,163,25,1,json: string; xml: string,26,,AddressPrivateMailboxText
+match_options,json: options/propertyDefs/property/name | xml: matcher:options/matcher:property-defs/matcher:property/@name,structured,163,10,1,json: string; xml: string,26,,first-name
+match_options,json: options/algorithms | xml: matcher:options/matcher:algorithms,container,0,0,0,,29,,
+match_options,json: options/algorithms/algorithm | xml: matcher:options/matcher:algorithms/matcher:algorithm,container,0,0,0,,26,,
+match_options,json: options/algorithms/algorithm/name | xml: matcher:options/matcher:algorithms/matcher:algorithm/@name,structured,54,16,1,json: string; xml: string,24,,std-reduce-query
+match_options,json: options/algorithms/algorithm/function | xml: matcher:options/matcher:algorithms/matcher:algorithm/@function,structured,54,24,1,json: string; xml: string,24,,standard-reduction-query
+match_options,json: options/collections | xml: matcher:options/matcher:collections,container,0,0,0,,6,,
+match_options,json: options/collections/content | xml: matcher:options/matcher:collections/matcher:content,structured,6,23,1,json: string; xml: string,6,,my-content-collection-2
+match_options,json: options/scoring | xml: matcher:options/matcher:scoring,container,0,0,0,,29,,
+match_options,json: options/scoring/add | xml: matcher:options/matcher:scoring/matcher:add,container,0,0,0,,29,,
+match_options,json: options/scoring/add/propertyName | xml: matcher:options/matcher:scoring/matcher:add/@property-name,structured,147,44,1,json: string; xml: string,29,,PersonSSNIdentificationType.IdentificationID
+match_options,json: options/scoring/add/weight | xml: matcher:options/matcher:scoring/matcher:add/@weight,structured,147,2,1,json: string(integer); xml: integer,29,,50
+match_options,json: options/scoring/expand | xml: matcher:options/matcher:scoring/matcher:expand,container,0,0,0,,22,,
+match_options,json: options/scoring/expand/propertyName | xml: matcher:options/matcher:scoring/matcher:expand/@property-name,structured,38,10,1,json: string; xml: string,20,,first-name
+match_options,json: options/scoring/expand/algorithmRef | xml: matcher:options/matcher:scoring/matcher:expand/@algorithm-ref,structured,38,13,1,json: string; xml: string,20,,dbl-metaphone
+match_options,json: options/scoring/expand/weight | xml: matcher:options/matcher:scoring/matcher:expand/@weight,structured,37,2,1,json: string(integer); xml: integer,19,,12
+match_options,json: options/scoring/expand/dictionary | xml: matcher:options/matcher:scoring/matcher:expand/matcher:dictionary,structured,33,25,1,json: string; xml: string,18,,first-name-dictionary.xml
+match_options,json: options/scoring/reduce | xml: matcher:options/matcher:scoring/matcher:reduce,container,0,0,0,,20,,
+match_options,json: options/scoring/reduce/algorithmRef | xml: matcher:options/matcher:scoring/matcher:reduce/@algorithm-ref,structured,18,10,1,json: string; xml: string,18,,std-reduce
+match_options,json: options/scoring/reduce/weight | xml: matcher:options/matcher:scoring/matcher:reduce/@weight,structured,18,1,1,json: string(integer); xml: integer,18,,4
+match_options,json: options/scoring/reduce/allMatch | xml: matcher:options/matcher:scoring/matcher:reduce/matcher:all-match,container,0,0,0,,18,,
+match_options,json: options/scoring/reduce/allMatch/property | xml: matcher:options/matcher:scoring/matcher:reduce/matcher:all-match/matcher:property,structured,36,9,1,json: string; xml: string,18,,last-name
+match_options,json: options/thresholds | xml: matcher:options/matcher:thresholds,container,0,0,0,,29,,
+match_options,json: options/thresholds/threshold | xml: matcher:options/matcher:thresholds/matcher:threshold,container,0,0,0,,27,,
+match_options,json: options/thresholds/threshold/above | xml: matcher:options/matcher:thresholds/matcher:threshold/@above,structured,78,2,1,json: string(integer); xml: integer,27,,30
+match_options,json: options/thresholds/threshold/label | xml: matcher:options/matcher:thresholds/matcher:threshold/@label,structured,78,16,2,json: string; xml: string,27,,Definitive Match
+match_options,json: options/thresholds/threshold/action | xml: matcher:options/matcher:thresholds/matcher:threshold/@action,structured,54,13,1,json: string; xml: string,27,,custom-action
+match_options,json: options/tuning | xml: matcher:options/matcher:tuning,container,0,0,0,,28,,
+match_options,json: options/tuning/maxScan | xml: matcher:options/matcher:tuning/matcher:max-scan,structured,28,3,1,json: string(integer); xml: integer,28,,200
+match_options,json: options/scoring/expand/distanceThreshold | xml: matcher:options/matcher:scoring/matcher:expand/matcher:distance-threshold,structured,16,3,1,json: string(integer); xml: integer,16,,100
+match_options,xml: matcher:options/matcher:collections/matcher:content/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,json: options/propertyDefs/properties,container,0,0,0,,9,,
+merge_options,json: options/propertyDefs/properties/namespace,no value in samples,0,0,0,,7,,
+merge_options,json: options/propertyDefs/properties/localname,structured,20,16,1,json: string,7,,IdentificationID
+merge_options,json: options/propertyDefs/properties/name,structured,23,9,1,json: string,7,,firstName
+merge_options,json: options/algorithms | xml: merging:options/merging:algorithms,container,0,0,0,,31,,
+merge_options,json: options/algorithms/stdAlgorithm | xml: merging:options/merging:algorithms/merging:std-algorithm,container,0,0,0,,23,,
+merge_options,json: options/algorithms/stdAlgorithm/namespaces,container,0,0,0,,7,,
+merge_options,json: options/algorithms/stdAlgorithm/namespaces/sm,structured,6,36,1,json: string,6,,http://marklogic.com/smart-mastering
+merge_options,json: options/algorithms/stdAlgorithm/namespaces/es,structured,6,36,1,json: string,6,,http://marklogic.com/entity-services
+merge_options,json: options/algorithms/stdAlgorithm/timestamp | xml: merging:options/merging:algorithms/merging:std-algorithm/merging:timestamp,container,0,0,0,,21,,
+merge_options,json: options/algorithms/stdAlgorithm/timestamp/path | xml: merging:options/merging:algorithms/merging:std-algorithm/merging:timestamp/@path,structured,20,57,1,json: string; xml: string,21,yes,/es:envelope/es:headers/sm:sources/sm:source/sm:one-first
+merge_options,json: options/collections | xml: merging:options/merging:collections,container,0,0,0,,6,,
+merge_options,json: options/collections/dictionary | xml: merging:options/merging:collections/merging:dictionary,structured,6,26,1,json: string; xml: string,6,,my-dictionary-collection-2
+merge_options,json: options/collections/merged | xml: merging:options/merging:collections/merging:merged,structured,6,22,1,json: string; xml: string,6,,my-merged-collection-2
+merge_options,json: options/collections/modelMapper | xml: merging:options/merging:collections/merging:model-mapper,structured,6,28,1,json: string; xml: string,6,,my-model-mapper-collection-2
+merge_options,json: options/collections/notification | xml: merging:options/merging:collections/merging:notification,structured,6,28,1,json: string; xml: string,6,,my-notification-collection-2
+merge_options,json: options/collections/archived | xml: merging:options/merging:collections/merging:archived,structured,6,24,1,json: string; xml: string,6,,my-archived-collection-2
+merge_options,json: options/collections/auditing | xml: merging:options/merging:collections/merging:auditing,structured,6,24,1,json: string; xml: string,6,,my-auditing-collection-2
+merge_options,json: options/merging/propertyName,structured,23,30,1,json: string,8,,PersonNameType.PersonGivenName
+merge_options,json: options/merging/sourceWeights,container,0,0,0,,8,,
+merge_options,json: options/merging/sourceWeights/source,container,0,0,0,,8,,
+merge_options,json: options/merging/sourceWeights/source/name,structured,21,7,1,json: string,8,,SOURCE1
+merge_options,json: options/merging/sourceWeights/source/weight,structured,21,2,1,json: string(integer),8,,10
+merge_options,json: options/merging/maxValues,structured,21,1,1,json: string(integer),8,,1
+merge_options,json: options/merging/doubleMetaphone,container,0,0,0,,6,,
+merge_options,json: options/merging/doubleMetaphone/distanceThreshold,structured,6,2,1,json: string(integer),6,,50
+merge_options,json: options/merging/synonymsSupport,structured,6,4,1,json: string(boolean),6,,true
+merge_options,json: options/merging/thesaurus,structured,6,44,1,json: string,6,,/mdm/config/thesauri/first-name-synonyms.xml
+merge_options,json: options/merging/length,container,0,0,0,,6,,
+merge_options,json: options/merging/length/weight,structured,6,1,1,json: string(integer),6,,8
+merge_options,xml: merging:options/merging:merging/merging:merge/@algorithm-ref,structured,42,12,1,xml: string,23,,user-defined
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-weights,container,0,0,0,,18,,
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-weights/merging:source,no value in samples,0,0,0,,18,,
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-weights/merging:source/@name,structured,31,7,1,xml: string,18,,SOURCE2
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:source-weights/merging:source/@weight,structured,31,2,1,xml: integer,18,,10
+merge_options,xml: merging:options/merging:collections/merging:dictionary/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,xml: merging:options/merging:collections/merging:merged/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,xml: merging:options/merging:collections/merging:model-mapper/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,xml: merging:options/merging:collections/merging:notification/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,xml: merging:options/merging:collections/merging:archived/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,xml: merging:options/merging:collections/merging:auditing/@none,structured,1,4,1,xml: boolean,1,,true
+merge_options,json: options/algorithms/collections | xml: merging:options/merging:algorithms/merging:collections,container,0,0,0,,4,,
+merge_options,json: options/algorithms/collections/onMerge | xml: merging:options/merging:algorithms/merging:collections/merging:on-merge,container,0,0,0,,4,,
+merge_options,json: options/algorithms/collections/onMerge/function | xml: merging:options/merging:algorithms/merging:collections/merging:on-merge/@function,structured,2,11,1,json: string; xml: string,2,,collections
+merge_options,json: options/algorithms/collections/onMerge/namespace | xml: merging:options/merging:algorithms/merging:collections/merging:on-merge/@namespace,structured,2,31,1,json: string; xml: string,2,,test/merge-collection-algorithm
+merge_options,json: options/algorithms/collections/onMerge/at | xml: merging:options/merging:algorithms/merging:collections/merging:on-merge/@at,structured,2,63,1,json: string; xml: string,2,,/test/suites/customizing-collections/lib/merged-collections.
+merge_options,json: options/algorithms/collections/onArchive | xml: merging:options/merging:algorithms/merging:collections/merging:on-archive,container,0,0,0,,4,,
+merge_options,json: options/algorithms/collections/onArchive/remove | xml: merging:options/merging:algorithms/merging:collections/merging:on-archive/merging:remove,container,0,0,0,,2,,
+merge_options,json: options/algorithms/collections/onArchive/remove/collection | xml: merging:options/merging:algorithms/merging:collections/merging:on-archive/merging:remove/merging:collection,structured,2,6,1,json: string; xml: string,2,,Entity
+merge_options,json: options/algorithms/collections/onArchive/add | xml: merging:options/merging:algorithms/merging:collections/merging:on-archive/merging:add,container,0,0,0,,2,,
+merge_options,json: options/algorithms/collections/onArchive/add/collection | xml: merging:options/merging:algorithms/merging:collections/merging:on-archive/merging:add/merging:collection,structured,2,15,1,json: string; xml: string,2,,custom-archived
+merge_options,json: options/algorithms/collections/onNoMatch | xml: merging:options/merging:algorithms/merging:collections/merging:on-no-match,container,0,0,0,,4,,
+merge_options,json: options/algorithms/collections/onNoMatch/function | xml: merging:options/merging:algorithms/merging:collections/merging:on-no-match/@function,structured,2,18,1,json: string; xml: string,2,,noMatchCollections
+merge_options,json: options/algorithms/collections/onNoMatch/at | xml: merging:options/merging:algorithms/merging:collections/merging:on-no-match/@at,structured,2,63,1,json: string; xml: string,2,,/test/suites/customizing-collections/lib/noMatchCollections.
+merge_options,json: options/algorithms/collections/onNotification | xml: merging:options/merging:algorithms/merging:collections/merging:on-notification,container,0,0,0,,4,,
+merge_options,json: options/algorithms/collections/onNotification/set | xml: merging:options/merging:algorithms/merging:collections/merging:on-notification/merging:set,container,0,0,0,,2,,
+merge_options,json: options/algorithms/collections/onNotification/set/collection | xml: merging:options/merging:algorithms/merging:collections/merging:on-notification/merging:set/merging:collection,structured,2,12,1,json: string; xml: string,2,,notification
+raw_record,json: $,container,0,0,0,,2,,
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:element-reference,container,0,0,0,,3,,
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:namespace-uri,no value in samples,0,0,0,,3,,
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:localname,structured,6,15,1,xml: string,3,,PersonGivenName
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:scalar-type,structured,6,6,1,xml: string,3,,string
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:collation,structured,6,34,1,xml: string,3,,http://marklogic.com/collation//S1
+entity_model,json: $,container,0,0,0,,13,,
+entity_model,json: $/info,container,0,0,0,,13,,
+entity_model,json: $/info/title,structured,13,23,1,json: string,13,,PersonSSNIdentification
+entity_model,json: $/info/version,structured,13,5,1,json: string,13,,0.0.1
+entity_model,json: $/definitions,container,0,0,0,,13,,
+entity_model,json: $/definitions/*,container,0,0,0,,13,,
+entity_model,json: $/definitions/*/required,structured,3,15,1,json: string,13,,PersonGivenName
+entity_model,json: $/definitions/*/rangeIndex,no value in samples,0,0,0,,13,,
+entity_model,json: $/definitions/*/wordLexicon,no value in samples,0,0,0,,13,,
+entity_model,json: $/definitions/*/properties,container,0,0,0,,13,,
+entity_model,json: $/definitions/*/properties/*,container,0,0,0,,13,,
+entity_model,json: $/definitions/*/properties/*/datatype,structured,127,6,1,json: string,13,,string
+entity_model,json: $/definitions/*/properties/*/items,container,0,0,0,,10,,
+entity_model,json: $/definitions/*/properties/*/items/datatype,structured,107,6,1,json: string,10,,string
+match_options,json: options/dataFormat | xml: matcher:options/matcher:data-format,structured,4,4,1,json: string; xml: string,4,,json
+merge_options,json: options/merging/default,structured,2,4,1,json: string(boolean),2,,true
+merge_options,json: options/merging/maxSources,structured,1,1,1,json: string(integer),1,,1
+content,xml: es:envelope/es:instance/test,container,0,0,0,,4,,
+content,xml: es:envelope/es:instance/test/id1,structured,4,1,1,xml: integer,4,yes,1
+content,xml: es:envelope/es:instance/test/id2,structured,4,1,1,xml: string,4,yes,A
+content,xml: es:envelope/es:triples/sem:triple,container,0,0,0,,6,,
+content,xml: es:envelope/es:triples/sem:triple/sem:subject,structured,18,42,1,xml: string,6,,http://marklogic.com/sm-core/lindsey-jones
+content,xml: es:envelope/es:triples/sem:triple/sem:predicate,structured,18,45,1,xml: string,6,,http://marklogic.com/sm-core/headquartered-in
+content,xml: es:envelope/es:triples/sem:triple/sem:object,structured,18,50,1,xml: integer|string,6,,"http://dbpedia.org/resource/Scranton,_Pennsylvania"
+content,xml: es:envelope/es:triples/sem:triple/sem:object/@datatype,structured,12,39,1,xml: string,6,,http://www.w3.org/2001/XMLSchema#string
+content,xml: es:envelope/es:instance/MDM/Manager,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerName,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerName/ManagerNameType,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerName/ManagerNameType/ManagerSurName,structured,1,5,1,xml: string,1,,JONES
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerName/ManagerNameType/ManagerGivenName,structured,1,7,1,xml: string,1,,LINDSEY
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address,container,0,0,0,,1,yes,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType/LocationState,structured,1,2,1,xml: string,1,yes,PA
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType/AddressPrivateMailboxText,structured,1,2,1,xml: integer,1,yes,45
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType/AddressSecondaryUnitText,structured,1,4,1,xml: string,1,,JANA
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType/LocationPostalCode,structured,1,5,1,xml: integer,1,yes,18505
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Address/AddressType/LocationCityName,structured,1,8,1,xml: string,1,,SCRANTON
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/IncidentCategoryCodeDate,no value in samples,0,0,0,,1,yes,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/id,structured,1,10,1,xml: integer,1,,6270654339
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerBirthDate,structured,1,8,1,xml: integer,1,,19801001
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/CaseAmount,structured,1,6,1,xml: decimal,1,,1287.9
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/CustomThing,structured,1,1,1,xml: integer,1,yes,2
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerSSNIdentification,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerSSNIdentification/ManagerSSNIdentificationType,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/ManagerSSNIdentification/ManagerSSNIdentificationType/IdentificationID,structured,1,9,1,xml: integer,1,yes,393225353
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Revenues,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Revenues/RevenuesType,container,0,0,0,,1,,
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/Revenues/RevenuesType/Revenue,structured,1,4,1,xml: integer,1,yes,4332
+content,xml: es:envelope/es:instance/MDM/Manager/ManagerType/CaseStartDate,structured,1,8,1,xml: integer,1,yes,20110406
+match_options,json: options/propertyDefs/properties,container,0,0,0,,2,,
+match_options,json: options/propertyDefs/properties/namespace,no value in samples,0,0,0,,2,,
+match_options,json: options/propertyDefs/properties/localname,structured,8,25,1,json: string,2,,AddressPrivateMailboxText
+match_options,json: options/propertyDefs/properties/name,structured,8,10,1,json: string,2,,first-name
+match_options,json: options/propertyDefs/properties/indexReferences,container,0,0,0,,1,,
+match_options,json: options/propertyDefs/properties/indexReferences/jsonPropertyReference,container,0,0,0,,1,,
+match_options,json: options/propertyDefs/properties/indexReferences/jsonPropertyReference/property,structured,2,15,1,json: string,1,,PersonGivenName
+match_options,json: options/propertyDefs/properties/indexReferences/jsonPropertyReference/scalarType,structured,2,6,1,json: string,1,,string
+match_options,json: options/propertyDefs/properties/indexReferences/jsonPropertyReference/collation,structured,2,34,1,json: string,1,,http://marklogic.com/collation//S1
+match_options,json: options/propertyDefs/properties/indexReferences/jsonPropertyReference/nullable,structured,2,5,1,json: boolean,1,,false
+match_options,json: options/algorithms/name,structured,4,13,1,json: string,2,,dbl-metaphone
+match_options,json: options/algorithms/function,structured,4,18,1,json: string,2,,standard-reduction
+match_options,json: options/scoring/expand/thesaurus | xml: matcher:options/matcher:scoring/matcher:expand/matcher:thesaurus,structured,3,44,1,json: string; xml: string,3,,/mdm/config/thesauri/first-name-synonyms.xml
+match_options,json: options/actions | xml: matcher:options/matcher:actions,container,0,0,0,,4,,
+match_options,json: options/actions/name,structured,1,16,1,json: string,1,,my-custom-action
+match_options,json: options/actions/function,structured,1,13,1,json: string,1,,custom-action
+match_options,json: options/actions/namespace,structured,1,43,1,json: string,1,,http://marklogic.com/smart-mastering/action
+match_options,json: options/actions/at,structured,1,18,1,json: string,1,,/custom-action.xqy
+match_options,json: options/thresholds/above,structured,7,2,1,json: string(integer),2,,30
+match_options,json: options/thresholds/label,structured,7,16,2,json: string,2,,Definitive Match
+match_options,json: options/thresholds/action,structured,5,16,1,json: string,2,,my-custom-action
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:json-property-reference,container,0,0,0,,1,,
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:json-property-reference/cts:property,structured,2,15,1,xml: string,1,,PersonGivenName
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:json-property-reference/cts:scalar-type,structured,2,6,1,xml: string,1,,string
+match_options,xml: matcher:options/matcher:property-defs/matcher:property/cts:json-property-reference/cts:collation,structured,2,34,1,xml: string,1,,http://marklogic.com/collation//S1
+content,json: envelope/headers/meta | xml: es:envelope/es:headers/meta,container,0,0,0,,3,,
+content,json: envelope/headers/meta/PersonSurName | xml: es:envelope/es:headers/meta/PersonSurName,structured,3,5,1,json: string; xml: string,3,yes,JONES
+raw_record,xml: blah,no value in samples,0,0,0,,1,,
+merge_options,xml: merging:options/merging:algorithms/merging:algorithm,no value in samples,0,0,0,,11,,
+merge_options,xml: merging:options/merging:algorithms/merging:algorithm/@name,structured,14,11,1,xml: string,11,,customThing
+merge_options,xml: merging:options/merging:algorithms/merging:algorithm/@function,structured,14,11,1,xml: string,11,,customThing
+merge_options,xml: merging:options/merging:algorithms/merging:algorithm/@namespace,structured,8,44,1,xml: string,11,,http://marklogic.com/smart-mastering/merging
+merge_options,xml: merging:options/merging:algorithms/merging:algorithm/@at,structured,11,21,1,xml: string,11,,/custom-merge-sjs.sjs
+merge_options,xml: merging:options/merging:merging/merging:merge/merging:go-high,structured,6,4,1,xml: boolean,6,,true
+content,json: envelope/headers/unconfigured | xml: es:envelope/es:headers/es:unconfigured,structured,6,21,3,json: string; xml: string,6,,unconfigured value 1a
+content,json: envelope/headers/shallow | xml: es:envelope/es:headers/shallow,structured,6,15,3,json: string; xml: string,6,yes,shallow value 1
+content,json: envelope/headers/custom | xml: es:envelope/es:headers/custom,container,0,0,0,,6,,
+content,json: envelope/headers/custom/this | xml: es:envelope/es:headers/custom/this,container,0,0,0,,6,,
+content,json: envelope/headers/custom/this/has,container,0,0,0,,3,,
+content,json: envelope/headers/custom/this/has/a,container,0,0,0,,3,,
+content,json: envelope/headers/custom/this/has/a/deep,container,0,0,0,,3,,
+content,json: envelope/headers/custom/this/has/a/deep/path,structured,3,12,3,json: string,3,yes,deep value 1
+content,json: envelope/headers/custom/unconfigured | xml: es:envelope/es:headers/custom/unconfigured,structured,6,21,3,json: string; xml: string,6,,unconfigured value 1b
+content,json: envelope/triple/subject,structured,9,42,1,json: string,3,,http://marklogic.com/sm-core/lindsey-jones
+content,json: envelope/triple/predicate,structured,9,37,1,json: string,3,,http://marklogic.com/sm-core/lives-in
+content,json: envelope/triple/object,structured,3,50,1,json: string,3,,"http://dbpedia.org/resource/Scranton,_Pennsylvania"
+content,json: envelope/triple/object/value,structured,6,12,1,json: string|string(integer),3,,Pennsylvania
+content,json: envelope/triple/object/datatype,structured,6,9,1,json: string,3,,xs:string
+merge_options,xml: merging:options/merging:property-defs/merging:property/@path,structured,9,92,1,xml: string,5,yes,/es:envelope/es:instance/TopProperty/nested:LowerProperty1/E
+merge_options,json: options/tripleMerge | xml: merging:options/merging:triple-merge,container,0,0,0,,4,,
+merge_options,json: options/tripleMerge/function | xml: merging:options/merging:triple-merge/@function,structured,4,12,1,json: string; xml: string,4,,custom-trips
+merge_options,json: options/tripleMerge/namespace | xml: merging:options/merging:triple-merge/@namespace,structured,3,44,1,json: string; xml: string,3,,http://marklogic.com/smart-mastering/merging
+merge_options,json: options/tripleMerge/at | xml: merging:options/merging:triple-merge/@at,structured,4,28,1,json: string; xml: string,4,,/custom-triple-merge-xqy.xqy
+merge_options,json: options/tripleMerge/someParam | xml: merging:options/merging:triple-merge/merging:some-param,structured,4,1,1,json: string(integer); xml: integer,4,,3
+merge_options,json: options/merging/algorithmRef,structured,7,12,1,json: string,4,,user-defined
+merge_options,json: options/merging/sourceRef,container,0,0,0,,2,,
+merge_options,json: options/merging/sourceRef/documentUri,structured,2,4,1,json: string,2,,docA
+merge_options,json: options/merging/strategy,structured,1,16,1,json: string,1,,default-standard
+merge_options,json: options/mergeStrategies,container,0,0,0,,1,,
+merge_options,json: options/mergeStrategies/name,structured,1,16,1,json: string,1,,default-standard
+merge_options,json: options/mergeStrategies/algorithmRef,structured,1,8,1,json: string,1,,standard
+merge_options,json: options/mergeStrategies/maxValues,structured,1,1,1,json: string(integer),1,,1
+merge_options,json: options/mergeStrategies/sourceWeights,container,0,0,0,,1,,
+merge_options,json: options/mergeStrategies/sourceWeights/source,container,0,0,0,,1,,
+merge_options,json: options/mergeStrategies/sourceWeights/source/name,structured,1,7,1,json: string,1,,SOURCE1
+merge_options,json: options/mergeStrategies/sourceWeights/source/weight,structured,1,2,1,json: string(integer),1,,10
+merge_options,json: options/algorithms/custom,container,0,0,0,,4,,
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy,container,0,0,0,,3,,
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/@name,structured,3,16,1,xml: string,3,,default-standard
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/@algorithm-ref,structured,3,8,1,xml: string,3,,standard
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/@max-values,structured,3,1,1,xml: integer,3,,1
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/merging:source-weights,container,0,0,0,,3,,
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source,no value in samples,0,0,0,,3,,
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source/@name,structured,3,7,1,xml: string,3,,SOURCE1
+merge_options,xml: merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source/@weight,structured,3,2,1,xml: integer,3,,10
+merge_options,xml: merging:options/merging:merging/merging:merge/@default,structured,3,4,1,xml: boolean,3,,true
+merge_options,xml: merging:options/merging:merging/merging:merge/@strategy,structured,3,16,1,xml: string,3,,default-standard
+merge_options,json: options/propertyDefs/properties/path,structured,3,79,1,json: string,2,yes,/envelope/instance/TopProperty/LowerProperty1/EvenLowerPrope
+merge_options,json: options/propertyDefs/namespaces,container,0,0,0,,4,,
+merge_options,json: options/propertyDefs/namespaces/es,structured,3,36,1,json: string,3,,http://marklogic.com/entity-services
+merge_options,json: options/propertyDefs/namespaces/sm,structured,3,36,1,json: string,3,,http://marklogic.com/smart-mastering
+merge_options,json: options/propertyDefs/namespaces/has,structured,3,3,1,json: string,3,,has
+merge_options,json: options/algorithms/custom/name,structured,2,11,1,json: string,1,,customThing
+merge_options,json: options/algorithms/custom/function,structured,2,11,1,json: string,1,,customThing
+merge_options,json: options/algorithms/custom/at,structured,1,21,1,json: string,1,,/custom-merge-xqy.xqy
+content,json: envelope/instance/TopProperty | xml: es:envelope/es:instance/TopProperty,container,0,0,0,,4,,
+content,json: envelope/instance/TopProperty/LowerProperty1 | xml: es:envelope/es:instance/TopProperty/ns12:LowerProperty1,container,0,0,0,,4,yes,
+content,json: envelope/instance/TopProperty/LowerProperty1/EvenLowerProperty | xml: es:envelope/es:instance/TopProperty/ns12:LowerProperty1/EvenLowerProperty,container,0,0,0,,4,,
+content,json: envelope/instance/TopProperty/LowerProperty1/EvenLowerProperty/LowestProperty1 | xml: es:envelope/es:instance/TopProperty/ns12:LowerProperty1/EvenLowerProperty/LowestProperty1,structured,4,14,2,json: string; xml: string,4,yes,another string
+content,json: envelope/instance/TopProperty/LowerProperty1/EvenLowerProperty/LowestProperty2 | xml: es:envelope/es:instance/TopProperty/ns12:LowerProperty1/EvenLowerProperty/LowestProperty2,structured,4,14,2,json: string; xml: string,4,,another string
+content,json: envelope/instance/TopProperty/LowerProperty1/EvenLowerProperty/LowestProperty3 | xml: es:envelope/es:instance/TopProperty/ns12:LowerProperty1/EvenLowerProperty/LowestProperty3,structured,6,16,3,json: string; xml: string,4,yes,another string 1
+content,json: envelope/instance/TopProperty/EntityReference | xml: es:envelope/es:instance/TopProperty/EntityReference,container,0,0,0,,4,yes,
+content,json: envelope/instance/TopProperty/EntityReference/PropValue | xml: es:envelope/es:instance/TopProperty/EntityReference/PropValue,structured,4,3,1,json: number; xml: integer,4,,123
+content,xml: es:envelope/es:instance/MDM/Organization,container,0,0,0,,2,,
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType,container,0,0,0,,2,,
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/OrgName,structured,2,11,2,xml: string,2,yes,Global Corp
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address,container,0,0,0,,2,yes,
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType,container,0,0,0,,2,,
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType/LocationState,structured,2,2,1,xml: string,2,yes,OH
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType/AddressPrivateMailboxText,structured,2,5,1,xml: integer,2,yes,72980
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType/AddressSecondaryUnitText,structured,2,11,1,xml: string,2,,LONDONDERRY
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType/LocationPostalCode,structured,2,5,1,xml: integer,2,yes,45505
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/Address/AddressType/LocationCityName,structured,2,11,1,xml: string,2,,SPRINGFIELD
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/id,structured,2,10,1,xml: integer,2,,6986792174
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/IncorporationDate,structured,2,8,1,xml: integer,2,,19801001
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/AnnualRevenue,structured,2,6,1,xml: decimal,2,,1287.9
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/CustomThing,structured,2,1,1,xml: integer,2,yes,1
+content,xml: es:envelope/es:instance/MDM/Organization/OrgType/OrgEIN,structured,2,9,1,xml: integer,2,yes,393225353
+match_options,xml: matcher:options/matcher:actions/matcher:action,no value in samples,0,0,0,,2,,
+match_options,xml: matcher:options/matcher:actions/matcher:action/@name,structured,2,13,1,xml: string,2,,custom-action
+match_options,xml: matcher:options/matcher:actions/matcher:action/@function,structured,2,13,1,xml: string,2,,custom-action
+match_options,xml: matcher:options/matcher:actions/matcher:action/@namespace,structured,1,43,1,xml: string,2,,http://marklogic.com/smart-mastering/action
+match_options,xml: matcher:options/matcher:actions/matcher:action/@at,structured,2,18,1,xml: string,2,,/custom-action.sjs
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:one-first,structured,4,25,1,xml: dateTime,3,yes,2018-04-26T16:40:02.1386Z
+content,xml: es:envelope/es:headers/sm:sources/sm:source/sm:two-first,structured,3,25,1,xml: dateTime,3,yes,2017-04-26T16:40:02.1386Z
+content,xml: es:envelope/es:headers/custom/this/ns10:a,container,0,0,0,,3,,
+content,xml: es:envelope/es:headers/custom/this/ns10:a/deep,container,0,0,0,,3,,
+content,xml: es:envelope/es:headers/custom/this/ns10:a/deep/path,structured,3,12,3,xml: string,3,yes,deep value 1
+content,xml: es:envelope/es:headers/custom/this/ns10:a/deep/ns11:ns,structured,3,16,3,xml: string,3,yes,endswith value 1
+content,json: envelope/instance/Person,container,0,0,0,,7,,
+content,json: envelope/instance/Person/ids,structured,7,36,1,json: string,7,yes,53762077-bf06-4933-be9f-4bf3fb3ad0b0
+content,json: envelope/instance/Person/first_name,structured,7,9,1,json: string,7,yes,Stephanus
+content,json: envelope/instance/Person/last_name,structured,7,7,1,json: string,7,yes,Knutsen
+content,json: envelope/instance/Person/email,structured,7,26,1,json: string,7,yes,hboldry0@ezinearticles.com
+content,json: envelope/instance/Person/gender,structured,7,6,1,json: string,7,yes,Female
+content,json: envelope/instance/Person/lastModified,structured,7,20,1,json: string(dateTime),7,yes,2018-05-25T14:24:36Z
+entity_model,json: $/definitions/*/primaryKey,structured,1,2,1,json: string,1,,ID
+entity_model,json: $/definitions/*/description,unstructured,6,30,7,json: string,6,,A data type for a human being.
+entity_model,json: $/definitions/*/properties/*/items/$ref,structured,9,41,1,json: string,3,,#/definitions/PersonSSNIdentificationType
+merge_options,json: options/targetEntity,structured,2,18,1,json: string,2,,EntityDoesNotExist
+content,json: envelope/instance/PersonType,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/PersonName,container,0,0,0,,2,yes,
+content,json: envelope/instance/PersonType/PersonName/PersonNameType,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/PersonName/PersonNameType/PersonSurName,structured,2,5,1,json: string,2,yes,JONES
+content,json: envelope/instance/PersonType/PersonName/PersonNameType/PersonGivenName,structured,2,7,1,json: string,2,yes,LINDSEY
+content,json: envelope/instance/PersonType/Address,container,0,0,0,,2,yes,
+content,json: envelope/instance/PersonType/Address/AddressType,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/Address/AddressType/LocationState,structured,2,2,1,json: string,2,yes,OH
+content,json: envelope/instance/PersonType/Address/AddressType/AddressPrivateMailboxText,structured,2,5,1,json: string(integer),2,yes,72980
+content,json: envelope/instance/PersonType/Address/AddressType/AddressSecondaryUnitText,structured,2,11,1,json: string,2,,LONDONDERRY
+content,json: envelope/instance/PersonType/Address/AddressType/LocationPostalCode,structured,2,5,1,json: string(integer),2,yes,45505
+content,json: envelope/instance/PersonType/Address/AddressType/LocationCityName,structured,2,11,1,json: string,2,,SPRINGFIELD
+content,json: envelope/instance/PersonType/IncidentCategoryCodeDate,no value in samples,0,0,0,,1,yes,
+content,json: envelope/instance/PersonType/ID,structured,2,10,1,json: string(integer),2,,6986792174
+content,json: envelope/instance/PersonType/PersonBirthDate,structured,2,8,1,json: string(integer),2,yes,19801001
+content,json: envelope/instance/PersonType/PersonSex,structured,1,1,1,json: string,1,yes,F
+content,json: envelope/instance/PersonType/Case_Amount,structured,2,6,1,json: number,2,,1287.9
+content,json: envelope/instance/PersonType/PersonSSNIdentification,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/PersonSSNIdentification/PersonSSNIdentificationType,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID,structured,2,9,1,json: string(integer),2,yes,393225353
+content,json: envelope/instance/PersonType/Revenues,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/Revenues/RevenuesType,container,0,0,0,,2,,
+content,json: envelope/instance/PersonType/Revenues/RevenuesType/Revenue,structured,1,4,1,json: string(integer),2,yes,4332
+content,json: envelope/instance/PersonType/CaseStartDate,structured,2,8,1,json: string(integer),2,yes,20110406
+match_options,json: options/targetEntity,structured,1,10,1,json: string,1,,PersonType
+match_options,json: options/scoring/expand/zip,container,0,0,0,,1,,
+match_options,json: options/scoring/expand/zip/origin,structured,2,1,1,json: number,1,,5
+match_options,json: options/scoring/expand/zip/weight,structured,2,1,1,json: number,1,,3
+raw_record,json: organization,container,0,0,0,,20,,
+raw_record,json: organization/orgName,structured,20,9,1,json: string,20,yes,Housedown
+raw_record,json: organization/type,structured,20,14,3,json: string,20,,Not For Profit
+raw_record,json: organization/form,structured,20,15,2,json: string,20,,Sole Proprietor
+raw_record,json: organization/mission,unstructured,20,474,69,json: string,20,,Cillum reprehenderit irure incididunt amet. Ea esse magna ma
+raw_record,json: organization/offices,container,0,0,0,,20,,
+raw_record,json: organization/offices/officeName,structured,74,13,1,json: string,20,,Reprehenderit
+raw_record,json: organization/offices/phone,structured,74,17,3,json: string,20,,+1 (893) 576-2744
+raw_record,json: organization/offices/address,unstructured,74,63,9,json: string,20,yes,"489 Beach Place, Mulberry, Federated States Of Micronesia, 3"
+raw_record,json: org,container,0,0,0,,20,,
+raw_record,json: org/companyName,structured,20,9,1,json: string,20,,Supportal
+raw_record,json: org/intent,structured,20,14,3,json: string,20,,Not For Profit
+raw_record,json: org/taxStructure,structured,20,25,3,json: string,20,,limited liability company
+raw_record,json: org/missionStatement,unstructured,20,584,91,json: string,20,,Deserunt deserunt duis sint voluptate sit id est velit sunt 
+raw_record,json: org/primaryPhone,structured,20,17,3,json: string,20,,+1 (922) 599-3216
+raw_record,xml: MDM,container,0,0,0,,14,,
+raw_record,xml: MDM/Person,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType/PersonName,container,0,0,0,,14,yes,
+raw_record,xml: MDM/Person/PersonType/PersonName/PersonNameType,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType/PersonName/PersonNameType/PersonSurName,structured,14,8,1,xml: string,14,yes,SWINDLEY
+raw_record,xml: MDM/Person/PersonType/PersonName/PersonNameType/PersonGivenName,structured,14,8,1,xml: string,14,yes,FANECHKA
+raw_record,xml: MDM/Person/PersonType/Address,container,0,0,0,,14,yes,
+raw_record,xml: MDM/Person/PersonType/Address/AddressType,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType/Address/AddressType/LocationState,structured,14,2,1,xml: string,14,yes,OH
+raw_record,xml: MDM/Person/PersonType/Address/AddressType/AddressPrivateMailboxText,structured,14,5,1,xml: integer,14,yes,72980
+raw_record,xml: MDM/Person/PersonType/Address/AddressType/AddressSecondaryUnitText,structured,14,11,1,xml: string,14,,LONDONDERRY
+raw_record,xml: MDM/Person/PersonType/Address/AddressType/LocationPostalCode,structured,14,9,1,xml: integer,14,yes,215020000
+raw_record,xml: MDM/Person/PersonType/Address/AddressType/LocationCityName,structured,14,11,1,xml: string,14,,SPRINGFIELD
+raw_record,xml: MDM/Person/PersonType/IncidentCategoryCodeDate,no value in samples,0,0,0,,8,yes,
+raw_record,xml: MDM/Person/PersonType/id,structured,14,10,1,xml: integer,14,,6986792174
+raw_record,xml: MDM/Person/PersonType/PersonBirthDate,structured,8,8,1,xml: integer,8,yes,19801001
+raw_record,xml: MDM/Person/PersonType/PersonSex,structured,8,1,1,xml: string,8,yes,F
+raw_record,xml: MDM/Person/PersonType/CaseAmount,structured,8,7,1,xml: decimal,8,,4364.83
+raw_record,xml: MDM/Person/PersonType/PersonSSNIdentification,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType,container,0,0,0,,14,,
+raw_record,xml: MDM/Person/PersonType/PersonSSNIdentification/PersonSSNIdentificationType/IdentificationID,structured,14,9,1,xml: integer,14,yes,393225353
+raw_record,xml: MDM/Person/PersonType/Revenues,container,0,0,0,,8,,
+raw_record,xml: MDM/Person/PersonType/Revenues/RevenuesType,container,0,0,0,,8,,
+raw_record,xml: MDM/Person/PersonType/Revenues/RevenuesType/Revenue,structured,4,8,1,xml: decimal,8,yes,15870.02
+raw_record,xml: MDM/Person/PersonType/CaseStartDate,structured,8,8,1,xml: integer,8,yes,20110406
+thesaurus,xml: thsr:thesaurus,container,0,0,0,,4,,
+thesaurus,xml: thsr:thesaurus/thsr:entry,container,0,0,0,,4,,
+thesaurus,xml: thsr:thesaurus/thsr:entry/thsr:term,structured,22236,20,2,xml: boolean|string,4,,tareva-chine(shanay)
+thesaurus,xml: thsr:thesaurus/thsr:entry/thsr:synonym,container,0,0,0,,4,,
+thesaurus,xml: thsr:thesaurus/thsr:entry/thsr:synonym/thsr:term,structured,193225,20,2,xml: boolean|string,4,,tareva-chine(shanay)
+thesaurus,xml: thsr:thesaurus/thsr:entry/thsr:synonym/thsr:part-of-speech,structured,46400,4,1,xml: string,2,,noun
+entity_model,json: $/info/baseUri,structured,3,43,1,json: string,3,,http://release.niem.gov/niem/niem-core/3.0/
+entity_model,json: $/info/description,structured,3,22,3,json: string,3,,An Organization Entity
+entity_model,json: $/definitions/*/properties/*/$ref,structured,2,20,1,json: string,2,,#/definitions/Person
+entity_model,json: $/definitions/*/properties/*/collation,structured,2,40,1,json: string,2,,http://marklogic.com/collation/codepoint

@@ -1,0 +1,79 @@
+erDiagram
+  CONTENT {
+    string uri PK
+    string_array collections
+    json_or_xml headers
+    triple_array triples
+    json_or_xml instance
+  }
+  ARCHIVED {
+    string uri PK
+    string collection_mdm_archived
+  }
+  MERGED {
+    string uri PK
+    string headers_id
+    string_array headers_merges_document_uri FK
+    string headers_merge_options_value FK
+    json_or_xml instance
+  }
+  MATCH_OPTIONS {
+    string uri PK
+    string name
+    xml property_defs
+    xml scoring
+    xml thresholds
+  }
+  MERGE_OPTIONS {
+    string uri PK
+    string name
+    string match_options FK
+    xml property_defs
+    xml merging
+  }
+  NOTIFICATION {
+    string uri PK
+    dateTime meta_dateTime
+    string meta_user
+    string meta_status
+    string threshold_label
+    string_array document_uris FK
+  }
+  AUDIT {
+    string uri PK
+    string new_uri FK
+    string_array previous_uri FK
+    string activity_type
+    dateTime wasGeneratedBy_time
+    xml hadMember_entities
+  }
+  BLOCK {
+    iri subject_uri FK
+    iri predicate_match_block
+    iri object_uri FK
+  }
+  DICTIONARY {
+    string uri PK
+    string_array words
+  }
+  THESAURUS {
+    string uri PK
+    xml entries
+  }
+  ENTITY_MODEL {
+    string title
+    string version
+    json definitions
+  }
+  MERGED }o--|{ CONTENT : "headers/merges/document-uri"
+  MERGED }o--|| MERGE_OPTIONS : "headers/merge-options/value (URI or inline zip)"
+  MERGE_OPTIONS }o--o| MATCH_OPTIONS : "match-options (name)"
+  NOTIFICATION }o--|{ CONTENT : "document-uris/document-uri"
+  NOTIFICATION }o--|| MATCH_OPTIONS : "threshold-label (thresholds/threshold/@label)"
+  AUDIT }o--|| MERGED : "new-uri"
+  AUDIT }o--o{ CONTENT : "previous-uri, hadMember/entity/location"
+  BLOCK }o--|| CONTENT : "subject and object IRIs are document URIs"
+  MATCH_OPTIONS }o--o{ DICTIONARY : "scoring/expand/dictionary (URI)"
+  MATCH_OPTIONS }o--o{ THESAURUS : "scoring/expand/thesaurus (URI)"
+  MATCH_OPTIONS }o--o| ENTITY_MODEL : "target-entity (entity title or IRI)"
+  CONTENT ||--o| ARCHIVED : "collection change on merge"

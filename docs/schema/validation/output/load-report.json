@@ -1,0 +1,222 @@
+{
+ "generated_at": "2026-12-02T18:29:09Z",
+ "versions": {
+  "postgresql": "16.16 (Debian 16.16-1.pgdg13+1)",
+  "opensearch": "2.19.1"
+ },
+ "loader_rules": [
+  "collections: the sample files carry no collection membership; every envelope document is given 'mdm-content' (the application default), plus 'mdm-merged' when headers/merges is present",
+  "permissions: the sample files carry no permissions; document_permission is left empty",
+  "options name: '<group>/<file name>' because the same file stem is reused across suites; the as-is name is the URI stem chosen at save time",
+  "XML to JSON: local names, '@attr', repeated siblings as arrays, empty elements as null; verbatim XML kept in source_xml"
+ ],
+ "load_units": {
+  "content/json": 24,
+  "content/xml": 40,
+  "entity_model/json": 13,
+  "match_options/json": 7,
+  "match_options/xml": 22,
+  "merge_options/json": 9,
+  "merge_options/xml": 36,
+  "raw_record/json": 42,
+  "raw_record/xml": 15,
+  "thesaurus/xml": 4
+ },
+ "load_units_total": 212,
+ "csv_rows": 100,
+ "loaded": {
+  "content/json": 24,
+  "content/xml": 40,
+  "entity_model/json": 13,
+  "match_options/json": 7,
+  "match_options/xml": 22,
+  "merge_options/json": 9,
+  "merge_options/xml": 36,
+  "raw_record/json": 42,
+  "raw_record/xml": 15,
+  "thesaurus/xml": 4
+ },
+ "loaded_total": 212,
+ "failed": [],
+ "postgres_row_counts": {
+  "audit_previous_uri": 0,
+  "audit_property_value": 0,
+  "audit_record": 0,
+  "dictionary": 0,
+  "dictionary_word": 0,
+  "document": 64,
+  "document_collection": 64,
+  "document_header_id": 92,
+  "document_permission": 0,
+  "document_source": 62,
+  "document_triple": 27,
+  "entity_model": 13,
+  "match_block": 0,
+  "match_options": 29,
+  "match_property": 171,
+  "match_threshold": 85,
+  "merge": 0,
+  "merge_member": 0,
+  "merge_options": 45,
+  "merge_property": 161,
+  "notification": 0,
+  "notification_document": 0,
+  "rdf_triple": 0,
+  "staging_record": 157,
+  "thesaurus": 4,
+  "thesaurus_entry": 22236,
+  "thesaurus_synonym": 193225
+ },
+ "postgres_tables": 27,
+ "postgres_tables_with_rows": 15,
+ "postgres_tables_without_sample_data": [
+  "audit_previous_uri",
+  "audit_property_value",
+  "audit_record",
+  "dictionary",
+  "dictionary_word",
+  "document_permission",
+  "match_block",
+  "merge",
+  "merge_member",
+  "notification",
+  "notification_document",
+  "rdf_triple"
+ ],
+ "opensearch_doc_counts": {
+  "mdm-content": 64,
+  "mdm-notification": 0,
+  "mdm-audit": 0
+ },
+ "opensearch_indexed": 64,
+ "opensearch_failed": [],
+ "opensearch_match_value_fields": [
+  "AddressPrivateMailboxText",
+  "email",
+  "firstName",
+  "gender",
+  "id1",
+  "id2",
+  "IdentificationID",
+  "ids",
+  "lastName",
+  "LocationCity",
+  "LocationPostalCode",
+  "LocationState",
+  "orgName",
+  "PersonGivenName",
+  "PersonSurName",
+  "purpose",
+  "Revenue",
+  "structure"
+ ],
+ "documents_by_format": {
+  "json": 24,
+  "xml": 40
+ },
+ "documents_by_entity_title": {
+  "Example": 7,
+  "MDM": 11,
+  "Nested": 4,
+  "(none)": 36,
+  "PersonType": 2,
+  "test": 4
+ },
+ "source_timestamps": {
+  "rows": 62,
+  "parsed": 53,
+  "raw_only": 0
+ },
+ "merge_options_match_reference": {
+  "with_reference": 45,
+  "reference_resolves_to_a_loaded_match_options_name": 0
+ },
+ "checks": [
+  {
+   "check": "load units that failed to load into PostgreSQL",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "check": "mdm.document rows = content load units",
+   "expected": 64,
+   "actual": 64,
+   "pass": true
+  },
+  {
+   "check": "mdm.match_options rows = match_options load units",
+   "expected": 29,
+   "actual": 29,
+   "pass": true
+  },
+  {
+   "check": "mdm.merge_options rows = merge_options load units",
+   "expected": 45,
+   "actual": 45,
+   "pass": true
+  },
+  {
+   "check": "mdm.thesaurus rows = thesaurus load units",
+   "expected": 4,
+   "actual": 4,
+   "pass": true
+  },
+  {
+   "check": "mdm.entity_model rows = entity_model load units",
+   "expected": 13,
+   "actual": 13,
+   "pass": true
+  },
+  {
+   "check": "mdm.staging_record rows = raw_record load units + CSV rows",
+   "expected": 157,
+   "actual": 157,
+   "pass": true
+  },
+  {
+   "check": "documents whose stored sha256 differs from the scanner's sha256 of the source file",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "check": "mdm.document_triple rows = predicate occurrences in the source text",
+   "expected": 27,
+   "actual": 27,
+   "pass": true
+  },
+  {
+   "check": "XML documents whose source_xml is not canonically equal to the source file",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "check": "documents rejected by OpenSearch bulk indexing",
+   "expected": 0,
+   "actual": 0,
+   "pass": true
+  },
+  {
+   "check": "mdm-content documents in OpenSearch = mdm.document rows",
+   "expected": 64,
+   "actual": 64,
+   "pass": true
+  },
+  {
+   "check": "documents with PersonSurName = 'jones' ignoring case: OpenSearch term query on match_values.PersonSurName = PostgreSQL jsonpath",
+   "expected": 39,
+   "actual": 39,
+   "pass": true
+  },
+  {
+   "check": "documents with a lives-in triple: OpenSearch nested query = PostgreSQL",
+   "expected": 7,
+   "actual": 7,
+   "pass": true
+  }
+ ],
+ "checks_passed": 14,
+ "checks_total": 14
+}

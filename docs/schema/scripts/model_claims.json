@@ -1,0 +1,1143 @@
+{
+ "_comment": "Hand-written claims about document types that have no sample file in the repo, or whose collections/URIs/permissions are only visible in code. Every claim carries evidence = [file relative to the module root src/main/ml-modules, literal substring]. scan_as_is.py resolves each to a line number and FAILS if the substring is no longer in the file, so nothing here can drift silently.",
+ "module_root": "src/main/ml-modules",
+ "doc_types": [
+  {
+   "id": "content",
+   "name": "Content / entity document",
+   "format": "XML or JSON (Entity Services envelope)",
+   "markers": [
+    "$const:CONTENT-COLL",
+    "coll:content-collections",
+    "$const:XML-INSTANCE",
+    "$const:JSON-INSTANCE",
+    "es:instance-from-document",
+    "es.instanceFromDocument"
+   ],
+   "collections": [
+    [
+     "mdm-content (default; overridable per options via collections/content)",
+     [
+      "root/com.marklogic.smart-mastering/impl/collections.xqy",
+      "coll:get-collections($options/*:collections/*:content, $const:CONTENT-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "Not set by this application: content URIs are chosen by whatever loads the data. Test suites use /source/<n>/<file>.",
+     [
+      "root/com.marklogic.smart-mastering/collector.xqy",
+      "coll:content-collections($matching-options) ! cts:collection-query(.)"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "Not set by this application on content documents; existing permissions are read and copied onto merged documents.",
+     [
+      "root/com.marklogic.smart-mastering/impl/process.xqy",
+      "map:entry(\"permissions\", xdmp:node-permissions($doc, \"objects\"))"
+     ]
+    ]
+   ],
+   "fields_source": "samples"
+  },
+  {
+   "id": "archived",
+   "name": "Archived state of a content or merged document",
+   "format": "collection membership only (no separate document)",
+   "markers": [
+    "$const:ARCHIVED-COLL",
+    "coll:archived-collections",
+    "merge-impl:archive-document",
+    "coll-impl:on-archive"
+   ],
+   "collections": [
+    [
+     "on archive: add mdm-archived, remove the content collection(s); other collections kept",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy",
+      "case $const:ON-ARCHIVE-EVENT return\n            coll:content-collections($content-collection-options)"
+     ]
+    ],
+    [
+     "archived collection name overridable via merge options collections/archived",
+     [
+      "root/com.marklogic.smart-mastering/impl/collections.xqy",
+      "coll:get-collections($options/*:collections/*:archived, $const:ARCHIVED-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "Unchanged: the document keeps its URI, only its collections change",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "xdmp:document-set-collections(\n          $uri,\n          coll-impl:on-archive("
+     ]
+    ]
+   ],
+   "permissions": [],
+   "fields_source": "none"
+  },
+  {
+   "id": "merged",
+   "name": "Merged (mastered) document",
+   "format": "XML or JSON envelope, same format as its sources",
+   "markers": [
+    "$const:MERGED-COLL",
+    "coll:merged-collections",
+    "$MERGED-DIR",
+    "$merge-impl:MERGED-DIR",
+    "merge-impl:build-merge-uri",
+    "coll-impl:on-merge",
+    "*:merges/*:document-uri"
+   ],
+   "collections": [
+    [
+     "on merge: union of the source documents' collections (minus mdm-archived) plus mdm-merged plus the content collection(s); add/remove/set overridable in merge options algorithms/collections/on-merge",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy",
+      "(coll:merged-collections($merge-options),coll:content-collections($content-collection-options))"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "/com.marklogic.smart-mastering/merged/<id>.<xml|json>",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "declare variable $MERGED-DIR := \"/com.marklogic.smart-mastering/merged/\";"
+     ]
+    ],
+    [
+     "<id> = md5 of the sorted source URIs joined by '##' (or the id of an existing merged doc among the sources); a random UUID when saved through save-merge-models-by-uri without an id",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "xdmp:md5(fn:string-join(for $uri in $uris order by $uri return $uri, \"##\"))"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the current user plus the permissions of every source document",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "xdmp:default-permissions(),\n            fn:map(xdmp:document-get-permissions#1, $uris)"
+     ]
+    ]
+   ],
+   "fields_source": "code",
+   "fields": [
+    {
+     "path": "envelope/headers/id",
+     "type": "string",
+     "card": "1",
+     "note": "merge id (also the URI stem)",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "<sm:id>{$id}</sm:id>"
+     ]
+    },
+    {
+     "path": "envelope/headers/merges/document-uri",
+     "type": "string (document URI)",
+     "card": "1..n",
+     "note": "every source URI ever merged into this document",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "element sm:document-uri {\n              attribute last-merge {"
+     ]
+    },
+    {
+     "path": "envelope/headers/merges/document-uri/@last-merge",
+     "type": "dateTime",
+     "card": "1",
+     "note": "XML: attribute; JSON: sibling property last-merge",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "object-node { \"document-uri\": $uri, \"last-merge\":"
+     ]
+    },
+    {
+     "path": "envelope/headers/sources/source",
+     "type": "object (copied from sources, de-duplicated)",
+     "card": "0..n",
+     "note": "",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "merge-impl:distinct-node-values($docs/es:envelope/es:headers/sm:sources/sm:source)"
+     ]
+    },
+    {
+     "path": "envelope/headers/merge-options/value",
+     "type": "string",
+     "card": "1",
+     "note": "URI of the merge options document, or a hex-encoded zip of the options when they were passed in memory",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "<sm:merge-options xml:lang=\"zxx\">"
+     ]
+    },
+    {
+     "path": "envelope/headers/*",
+     "type": "variable",
+     "card": "0..n",
+     "note": "all other source headers pass through or are merged per property-defs paths",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "merge-impl:map-to-xml($headers-ns-map, $combined)"
+     ]
+    },
+    {
+     "path": "envelope/triples",
+     "type": "sem:triple*",
+     "card": "0..n",
+     "note": "all triples of the source documents (standard-triples) or a custom triple-merge function",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy",
+      "sem:store((), cts:document-query($uris))"
+     ]
+    },
+    {
+     "path": "envelope/instance/info",
+     "type": "object",
+     "card": "0..1",
+     "note": "copied from the first source document (XML path)",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "fn:head($docs)/es:envelope/es:instance/es:info,"
+     ]
+    },
+    {
+     "path": "envelope/instance/*",
+     "type": "variable",
+     "card": "1",
+     "note": "entity body rebuilt from surviving property values",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "merge-impl:build-instance-body-by-final-properties("
+     ]
+    }
+   ]
+  },
+  {
+   "id": "match_options",
+   "name": "Match options",
+   "format": "XML (JSON input is converted to XML before saving)",
+   "markers": [
+    "$const:MATCH-OPTIONS-COLL",
+    "$ALGORITHM-OPTIONS-DIR",
+    "$const:ALGORITHM-COLL"
+   ],
+   "collections": [
+    [
+     "mdm-options, mdm-match-options, mdm-algorithm",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/options-impl.xqy",
+      "($const:OPTIONS-COLL, $const:MATCH-OPTIONS-COLL, $const:ALGORITHM-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "/com.marklogic.smart-mastering/options/algorithms/<name>.xml",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/options-impl.xqy",
+      "declare variable $ALGORITHM-OPTIONS-DIR := \"/com.marklogic.smart-mastering/options/algorithms/\";"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the saving user",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/options-impl.xqy",
+      "$ALGORITHM-OPTIONS-DIR||$name||\".xml\",\n      $options,\n      xdmp:default-permissions(),"
+     ]
+    ]
+   ],
+   "fields_source": "samples"
+  },
+  {
+   "id": "merge_options",
+   "name": "Merge options",
+   "format": "XML (JSON input is converted to XML before saving)",
+   "markers": [
+    "$const:MERGE-OPTIONS-COLL",
+    "$MERGING-OPTIONS-DIR",
+    "fn:doc($merge-options-ref)"
+   ],
+   "collections": [
+    [
+     "mdm-options, mdm-merge-options (reads also accept the legacy collection mdm-merge)",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/options.xqy",
+      "($const:OPTIONS-COLL, $const:MERGE-OPTIONS-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "/com.marklogic.smart-mastering/options/merging/<name>.xml",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/options.xqy",
+      "declare variable $MERGING-OPTIONS-DIR := \"/com.marklogic.smart-mastering/options/merging/\";"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the saving user",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/options.xqy",
+      "$MERGING-OPTIONS-DIR||$name||\".xml\",\n      $options,\n      xdmp:default-permissions(),"
+     ]
+    ]
+   ],
+   "fields_source": "samples"
+  },
+  {
+   "id": "notification",
+   "name": "Match notification",
+   "format": "XML only",
+   "markers": [
+    "$const:NOTIFICATION-COLL",
+    "sm:notification",
+    "coll:notification-collections",
+    "coll-impl:on-notification"
+   ],
+   "collections": [
+    [
+     "mdm-notification (overridable via merge options collections/notification and algorithms/collections/on-notification)",
+     [
+      "root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy",
+      "case $const:ON-NOTIFICATION-EVENT return\n              coll:notification-collections($merge-options)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "/com.marklogic.smart-mastering/matcher/notifications/<md5(threshold-label|uri1|uri2...)>.xml; an existing notification for the same label and URIs keeps its URI and is replaced",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "\"/com.marklogic.smart-mastering/matcher/notifications/\" || xdmp:md5(fn:string-join(($threshold-label, $doc-uris ! fn:string(.)), \"|\")) || \".xml\""
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the current user for that URI",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "map:entry(\"permissions\", xdmp:default-permissions($notification-uri, \"objects\"))"
+     ]
+    ]
+   ],
+   "fields_source": "code",
+   "fields": [
+    {
+     "path": "sm:notification/sm:meta/sm:dateTime",
+     "type": "dateTime",
+     "card": "1",
+     "note": "fn:current-dateTime() at creation",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:dateTime {fn:current-dateTime()}"
+     ]
+    },
+    {
+     "path": "sm:notification/sm:meta/sm:user",
+     "type": "string",
+     "card": "1",
+     "note": "MarkLogic user name",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:user {xdmp:get-current-user()}"
+     ]
+    },
+    {
+     "path": "sm:notification/sm:meta/sm:status",
+     "type": "enum read|unread",
+     "card": "1",
+     "note": "created unread; updated in place by update-notification-status",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:status { $const:STATUS-UNREAD }"
+     ]
+    },
+    {
+     "path": "sm:notification/sm:threshold-label",
+     "type": "string",
+     "card": "1",
+     "note": "label of the match threshold that fired",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:threshold-label {$threshold-label}"
+     ]
+    },
+    {
+     "path": "sm:notification/sm:document-uris/sm:document-uri",
+     "type": "string (document URI)",
+     "card": "1..n",
+     "note": "sorted, distinct; a URI already merged is replaced by its merged document's URI",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:document-uris {\n        $doc-uris"
+     ]
+    },
+    {
+     "path": "sm:notification/sm:extractions",
+     "type": "derived",
+     "card": "0..n",
+     "note": "NOT stored: added at read time from the referenced documents",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+      "element sm:extractions {"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audit",
+   "name": "Audit / provenance record (PROV-XML)",
+   "format": "XML only",
+   "markers": [
+    "$const:AUDITING-COLL",
+    "prov:document",
+    "auditing:audit-trace",
+    "auditing:build-audit-trace",
+    "auditing:auditing-receipts-for-doc",
+    "$audit-trace => map:get(\"uri\")",
+    "$audit-trace-def => map:get(\"uri\")"
+   ],
+   "collections": [
+    [
+     "mdm-auditing (fixed; merge options collections/auditing is parsed by coll:auditing-collections but not applied when the audit document is written)",
+     [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "=> map:with(\"collections\",$const:AUDITING-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "/com.marklogic.smart-mastering/auditing/<action>/<uuid>.xml, action = merge | rollback",
+     [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "\"/com.marklogic.smart-mastering/auditing/\"|| $action ||\"/\"||sem:uuid-string()||\".xml\""
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the current user",
+     [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "=> map:with(\"permissions\",xdmp:default-permissions())"
+     ]
+    ]
+   ],
+   "fields_source": "code",
+   "fields": [
+    {
+     "path": "prov:document/auditing:new-uri",
+     "type": "string (document URI)",
+     "card": "1",
+     "note": "merge: merged document URI; rollback: restored source URI",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "element auditing:new-uri { $new-uri }"
+     ]
+    },
+    {
+     "path": "prov:document/auditing:previous-uri",
+     "type": "string (document URI)",
+     "card": "0..n",
+     "note": "merge: source URIs; rollback: merged document URI",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "$previous-uris ! element auditing:previous-uri { . }"
+     ]
+    },
+    {
+     "path": "prov:document/prov:activity/@prov:id",
+     "type": "IRI string",
+     "card": "1",
+     "note": "<sm-prefix><action>-<new-uri>-<request id>",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "let $activity-id := ($sm-prefix||$action||\"-\"||$new-uri || \"-\" || xdmp:request())"
+     ]
+    },
+    {
+     "path": "prov:document/prov:activity/prov:type",
+     "type": "enum merge|rollback",
+     "card": "1",
+     "note": "",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "declare variable $auditing:ROLLBACK-ACTION := \"rollback\";"
+     ]
+    },
+    {
+     "path": "prov:document/prov:activity/prov:label",
+     "type": "string",
+     "card": "1",
+     "note": "'<action> by <user>'",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "$action || \" by \" || $username"
+     ]
+    },
+    {
+     "path": "prov:document/prov:collection",
+     "type": "object (@prov:id, prov:type, prov:label = URI)",
+     "card": "1..n",
+     "note": "one per contributing record plus one for the result",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "\"contributing record for \" || $action"
+     ]
+    },
+    {
+     "path": "prov:document/prov:wasDerivedFrom",
+     "type": "object (generatedEntity/@ref, usedEntity/@ref, activity/@ref)",
+     "card": "0..n",
+     "note": "one per contributing record, plus one per property value attachment",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "element {fn:QName($prov-prefix, \"wasDerivedFrom\")} {"
+     ]
+    },
+    {
+     "path": "prov:document/prov:agent",
+     "type": "object (@prov:id, prov:type, foaf:accountName)",
+     "card": "1",
+     "note": "the acting MarkLogic user",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "element {fn:QName($foaf-prefix, \"accountName\")} {$username}"
+     ]
+    },
+    {
+     "path": "prov:document/prov:wasAttributedTo",
+     "type": "object (entity/@ref, agent/@ref)",
+     "card": "1",
+     "note": "",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "element {fn:QName($prov-prefix, \"wasAttributedTo\")} {"
+     ]
+    },
+    {
+     "path": "prov:document/prov:wasGeneratedBy/prov:time",
+     "type": "dateTime",
+     "card": "1",
+     "note": "the audit timestamp; used to find the latest receipt on rollback",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/auditing/base.xqy",
+      "element {fn:QName($prov-prefix, \"time\")} {\n          $dateTime"
+     ]
+    },
+    {
+     "path": "prov:document/prov:hadMember/prov:entity",
+     "type": "object (@prov:id, prov:type = property path, prov:label, prov:location = source URI, prov:value)",
+     "card": "0..n",
+     "note": "merge only: one per surviving property value per source; this is the property-level history",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "element prov:value { $value-text }"
+     ]
+    },
+    {
+     "path": "prov:document/prov:wasInfluencedBy",
+     "type": "object (influencee/@ref, influencer/@ref)",
+     "card": "0..n",
+     "note": "merge only: links a property value to the algorithm that selected it",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "element prov:influencer { attribute prov:ref { $algorithm-agent }}"
+     ]
+    },
+    {
+     "path": "prov:document/prov:softwareAgent",
+     "type": "object (@prov:id = 'algorithm:<name>;options:<ref>', prov:label, prov:location)",
+     "card": "0..n",
+     "note": "merge only: one per distinct algorithm",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+      "return element prov:softwareAgent {"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "block",
+   "name": "Match block",
+   "format": "RDF triples (managed triples, no application document)",
+   "markers": [
+    "$const:PRED-MATCH-BLOCK"
+   ],
+   "collections": [
+    [
+     "none passed: sem:rdf-insert is called with triples only, so MarkLogic's default graph applies",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy",
+      "sem:rdf-insert(\n      (\n        sem:triple(sem:iri($uri1), $const:PRED-MATCH-BLOCK, sem:iri($uri2)),"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "Chosen by sem:rdf-insert (not controlled by this application)",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy",
+      "(: Suppress sem:rdf-insert's return value :)"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "none passed to sem:rdf-insert (server defaults apply)",
+     [
+      "root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy",
+      "(: Suppress sem:rdf-insert's return value :)"
+     ]
+    ]
+   ],
+   "fields_source": "code",
+   "fields": [
+    {
+     "path": "triple(subject=uri1, predicate=match-block, object=uri2)",
+     "type": "IRI, IRI, IRI",
+     "card": "2 per blocked pair",
+     "note": "written in both directions; n URIs produce every pair",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy",
+      "sem:triple(sem:iri($uri2), $const:PRED-MATCH-BLOCK, sem:iri($uri1))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dictionary",
+   "name": "Spelling dictionary (double metaphone)",
+   "format": "XML (spell:make-dictionary output)",
+   "markers": [
+    "$const:DICTIONARY-COLL",
+    "spell:make-dictionary",
+    "spell:suggest",
+    "'/mdm/config/dictionaries/'"
+   ],
+   "collections": [
+    [
+     "mdm-options, mdm-dictionary",
+     [
+      "root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy",
+      "($const:OPTIONS-COLL, $const:DICTIONARY-COLL)"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "the <dictionary> value in the match options expand element (free text chosen by the options author); generated only when no document exists at that URI",
+     [
+      "root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy",
+      "where fn:not(fn:doc-available($dictionary))"
+     ]
+    ],
+    [
+     "the REST listing service looks only under /mdm/config/dictionaries/",
+     [
+      "services/sm-dictionaries.sjs",
+      "const dictionaryDirectory = '/mdm/config/dictionaries/';"
+     ]
+    ]
+   ],
+   "permissions": [
+    [
+     "default permissions of the user running the spawned task",
+     [
+      "root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy",
+      "xdmp:default-permissions(),\n          ($const:OPTIONS-COLL, $const:DICTIONARY-COLL)"
+     ]
+    ]
+   ],
+   "fields_source": "code",
+   "fields": [
+    {
+     "path": "dictionary/word",
+     "type": "string",
+     "card": "0..n",
+     "note": "every distinct value of the property's range index (cts:values); the exact XML layout is MarkLogic's spell dictionary format and is not constructed by this repo",
+     "evidence": [
+      "root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy",
+      "cts:values($reference)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thesaurus",
+   "name": "Thesaurus",
+   "format": "XML (MarkLogic thesaurus schema)",
+   "markers": [
+    "thsr:lookup",
+    "thsr:expand",
+    "'/mdm/config/thesauri/'"
+   ],
+   "collections": [
+    [
+     "not determined: no module in src/main writes thesaurus documents",
+     [
+      "root/com.marklogic.smart-mastering/algorithms/thesaurus.xqy",
+      "let $entries := thsr:lookup($thesaurus, fn:lower-case($value))"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "the <thesaurus> value in the match options expand element; the REST listing service looks only under /mdm/config/thesauri/",
+     [
+      "services/sm-thesauri.sjs",
+      "const thesaurusDirectory = '/mdm/config/thesauri/';"
+     ]
+    ]
+   ],
+   "permissions": [],
+   "fields_source": "samples"
+  },
+  {
+   "id": "entity_model",
+   "name": "Entity Services model descriptor",
+   "format": "JSON or XML, plus the triples MarkLogic derives from it",
+   "markers": [
+    "http://marklogic.com/entity-services/models",
+    "entity-services#EntityType"
+   ],
+   "collections": [
+    [
+     "http://marklogic.com/entity-services/models (read only)",
+     [
+      "root/com.marklogic.smart-mastering/impl/sm-es-impl.xqy",
+      "fn:collection(\"http://marklogic.com/entity-services/models\")"
+     ]
+    ]
+   ],
+   "uri": [
+    [
+     "not determined: models are deployed by the host project, not by these modules",
+     [
+      "root/com.marklogic.smart-mastering/impl/sm-es-impl.xqy",
+      "fn:collection(\"http://marklogic.com/entity-services/models\")"
+     ]
+    ]
+   ],
+   "permissions": [],
+   "fields_source": "samples"
+  }
+ ],
+ "relationships": [
+  {
+   "from": "merged",
+   "to": "content",
+   "card": "}o--|{",
+   "label": "headers/merges/document-uri",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+    "fn:doc($uri)/*:envelope/*:headers/*:merges/*:document-uri ! fn:string(.)"
+   ]
+  },
+  {
+   "from": "merged",
+   "to": "merge_options",
+   "card": "}o--||",
+   "label": "headers/merge-options/value (URI or inline zip)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+    "let $merge-options-ref := $merge-doc-headers/*:merge-options/*:value ! fn:string(.)"
+   ]
+  },
+  {
+   "from": "merge_options",
+   "to": "match_options",
+   "card": "}o--o|",
+   "label": "match-options (name)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/collector.xqy",
+    "matcher:get-options(fn:string($merge-options/merging:match-options), $const:FORMAT-XML)"
+   ]
+  },
+  {
+   "from": "notification",
+   "to": "content",
+   "card": "}o--|{",
+   "label": "document-uris/document-uri",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+    "for $uri in $notification/sm:document-uris/sm:document-uri"
+   ]
+  },
+  {
+   "from": "notification",
+   "to": "match_options",
+   "card": "}o--||",
+   "label": "threshold-label (thresholds/threshold/@label)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+    "element sm:threshold-label {$threshold-label}"
+   ]
+  },
+  {
+   "from": "audit",
+   "to": "merged",
+   "card": "}o--||",
+   "label": "new-uri",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/auditing/base.xqy",
+    "(xs:QName(\"auditing:new-uri\"),xs:QName(\"new-uri\")),"
+   ]
+  },
+  {
+   "from": "audit",
+   "to": "content",
+   "card": "}o--o{",
+   "label": "previous-uri, hadMember/entity/location",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+    "element prov:location {fn:string($source/documentUri)},"
+   ]
+  },
+  {
+   "from": "block",
+   "to": "content",
+   "card": "}o--||",
+   "label": "subject and object IRIs are document URIs",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/matcher-impl/blocks-impl.xqy",
+    "map:entry(\"target\", sem:iri($uri)),"
+   ]
+  },
+  {
+   "from": "match_options",
+   "to": "dictionary",
+   "card": "}o--o{",
+   "label": "scoring/expand/dictionary (URI)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/algorithms/double-metaphone.xqy",
+    "for $dictionary in $expand-xml/*:dictionary ! fn:string(.)"
+   ]
+  },
+  {
+   "from": "match_options",
+   "to": "thesaurus",
+   "card": "}o--o{",
+   "label": "scoring/expand/thesaurus (URI)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/algorithms/thesaurus.xqy",
+    "let $thesaurus := $expand-xml/*:thesaurus"
+   ]
+  },
+  {
+   "from": "match_options",
+   "to": "entity_model",
+   "card": "}o--o|",
+   "label": "target-entity (entity title or IRI)",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/matcher-impl/helper-impl.xqy",
+    "es-helper:get-entity-def($options/matcher:target-entity)"
+   ]
+  },
+  {
+   "from": "content",
+   "to": "archived",
+   "card": "||--o|",
+   "label": "collection change on merge",
+   "evidence": [
+    "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+    "let $_archive := $distinct-uris ! merge-impl:archive-document(., $merge-options)"
+   ]
+  }
+ ],
+ "_call_labels_comment": "Hand labels for database calls whose own arguments do not name a document type. Applied to every call on a source line of that module containing line_contains. scan_as_is.py fails if a label matches no call.",
+ "call_labels": [
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "for $doc in cts:search(fn:doc(), cts:and-not-query(cts:document-query($input)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "loads the input URIs that are not archived"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "xdmp:eager($uris ! xdmp:lock-for-update(.))",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "locks every input URI"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "xdmp:lock-for-update($uri)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "locks URIs taking part in a merge or notification"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "xdmp:lock-for-update($key)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "locks matched URIs"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "xdmp:lock-for-update($key-uri)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "locks matched URIs"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "xdmp:lock-for-update(map:get(., \"uri\"))",
+   "types": [
+    "notification"
+   ],
+   "why": "locks the notification URI about to be written"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "        xdmp:document-insert(",
+   "types": [
+    "merged",
+    "audit",
+    "notification",
+    "archived",
+    "content"
+   ],
+   "why": "single generic insert of every action built by process-match-and-merge: merged document, audit record, notification, archived sources (new collections) and no-match documents (on-no-match collections)"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "map:entry(\"collections\", xdmp:node-collections($doc))",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "captures collections of an input document"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "map:entry(\"permissions\", xdmp:node-permissions($doc, \"objects\"))",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "captures permissions of an input document"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/impl/process.xqy",
+   "line_contains": "proc-impl:build-write-object-for-doc(fn:doc($uri))",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "loads a document taking part in a merge"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy",
+   "line_contains": "let $estimate := xdmp:estimate(cts:search(fn:collection(), match-impl:instance-query-wrapper",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "candidate search; the content collection filter is ANDed into the query"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy",
+   "line_contains": "for $result at $pos in cts:search(",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "candidate search"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy",
+   "line_contains": "    fn:collection(),",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "candidate search"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/matcher-impl/matcher-impl.xqy",
+   "line_contains": "fn:function-lookup(xs:QName(\"xdmp:lock-for-update\"),1)($lock-uri)",
+   "types": [],
+   "why": "locks a synthetic URI /com.marklogic.smart-mastering/query-lock/<values>; no document is stored there"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/matcher-impl/notification-impl.xqy",
+   "line_contains": "  xdmp:document-delete($uri)",
+   "types": [
+    "notification"
+   ],
+   "why": "delete-notification"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "[fn:doc-available(.)][fn:not(. = $merge-uri)]",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "source documents of a merge"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "return map:entry($uri, xdmp:document-get-collections($uri)[fn:not(. = $const:ARCHIVED-COLL)])",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "collections of the source documents"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "let $merge-doc-headers := fn:doc($merged-doc-uri)/*:envelope/*:headers",
+   "types": [
+    "merged"
+   ],
+   "why": "rollback reads the merged document headers"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "map:entry($previous-doc-uri, xdmp:document-get-collections($previous-doc-uri)",
+   "types": [
+    "content",
+    "archived"
+   ],
+   "why": "rollback reads collections of the archived sources"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "xdmp:document-set-collections($previous-doc-uri, $new-collections)",
+   "types": [
+    "content",
+    "archived"
+   ],
+   "why": "rollback un-archives the sources"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "let $doc-available := fn:doc-available($merge-options-ref)",
+   "types": [
+    "merge_options"
+   ],
+   "why": "rollback checks the referenced merge options"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "xdmp:document-delete($merged-doc-uri)",
+   "types": [
+    "merged"
+   ],
+   "why": "rollback without retained history deletes the merged document"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "$latest-auditing-receipt-for-doc ! xdmp:document-delete(xdmp:node-uri(.))",
+   "types": [
+    "audit"
+   ],
+   "why": "rollback without retained history deletes the audit record"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "xdmp:exists(cts:search(fn:collection(),",
+   "types": [
+    "merged",
+    "archived"
+   ],
+   "why": "is this URI a source of another archived merged document"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "fn:doc($uri)/*:envelope/*:headers/*:merges/*:document-uri ! fn:string(.)",
+   "types": [
+    "merged"
+   ],
+   "why": "expands a merged document into its source URIs"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/base.xqy",
+   "line_contains": "      fn:doc($uri)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "loads the documents to merge"
+  },
+  {
+   "module": "root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy",
+   "line_contains": "    sem:sparql(",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "reads the triples embedded in the documents being merged"
+  },
+  {
+   "module": "services/sm-match.xqy",
+   "line_contains": "      fn:doc($uri)",
+   "types": [
+    "content",
+    "merged"
+   ],
+   "why": "loads the document to match"
+  },
+  {
+   "module": "services/sm-notifications.xqy",
+   "line_contains": "if (fn:doc-available($uri)) then",
+   "types": [
+    "notification"
+   ],
+   "why": "checks the notification exists"
+  },
+  {
+   "module": "services/mastering-stats.xqy",
+   "line_contains": "cts:values(cts:collection-reference()",
+   "types": [],
+   "why": "collection lexicon: frequency of every collection, not one document type"
+  },
+  {
+   "module": "services/mastering-stats.xqy",
+   "line_contains": "cts:collection-match(\"mdm-import://*\")",
+   "types": [
+    "content"
+   ],
+   "why": "counts documents in collections named mdm-import://*; no module in src/main writes such a collection"
+  },
+  {
+   "module": "services/mastering-stats.xqy",
+   "line_contains": "\"mergeCount\"",
+   "types": [
+    "merged",
+    "archived"
+   ],
+   "why": "counts merged documents that are not archived"
+  }
+ ]
+}

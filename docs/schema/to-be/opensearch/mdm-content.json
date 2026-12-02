@@ -1,0 +1,76 @@
+{
+  "settings": {
+    "index": { "number_of_shards": 1, "number_of_replicas": 0 },
+    "analysis": {
+      "normalizer": {
+        "collation_s1": { "type": "custom", "filter": ["lowercase", "asciifolding"] }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "date_detection": false,
+    "numeric_detection": false,
+    "_meta": {
+      "as_is": "content and merged envelope documents (collections mdm-content, mdm-merged, mdm-archived)",
+      "notes": [
+        "instance is flat_object: any entity body is accepted without a per-entity mapping and every leaf is exact-match searchable (OD-13)",
+        "match_values.<localname> holds every value of the elements/properties that a match options document names, the equivalent of the as-is element-value queries; collation_s1 stands in for the MarkLogic collation http://marklogic.com/collation//S1 used by the two range indexes (OD-10)",
+        "phonetic (double metaphone) and synonym expansion are not mapped here (OD-11)"
+      ]
+    },
+    "dynamic_templates": [
+      {
+        "match_values": {
+          "path_match": "match_values.*",
+          "mapping": {
+            "type": "keyword",
+            "normalizer": "collation_s1",
+            "ignore_above": 1024,
+            "fields": { "text": { "type": "text" }, "raw": { "type": "keyword", "ignore_above": 1024 } }
+          }
+        }
+      }
+    ],
+    "properties": {
+      "uri": { "type": "keyword" },
+      "kind": { "type": "keyword" },
+      "lifecycle": { "type": "keyword" },
+      "source_format": { "type": "keyword" },
+      "collections": { "type": "keyword" },
+      "entity_title": { "type": "keyword" },
+      "entity_version": { "type": "keyword" },
+      "header_ids": { "type": "keyword" },
+      "sources": {
+        "type": "nested",
+        "properties": {
+          "name": { "type": "keyword" },
+          "import_id": { "type": "keyword" },
+          "user": { "type": "keyword" },
+          "ts": { "type": "date" }
+        }
+      },
+      "merge": {
+        "properties": {
+          "id": { "type": "keyword" },
+          "source_uris": { "type": "keyword" },
+          "last_merge": { "type": "date" }
+        }
+      },
+      "triples": {
+        "type": "nested",
+        "properties": {
+          "subject": { "type": "keyword" },
+          "predicate": { "type": "keyword" },
+          "object": { "type": "keyword", "ignore_above": 8191 },
+          "datatype": { "type": "keyword" }
+        }
+      },
+      "headers": { "type": "flat_object" },
+      "instance": { "type": "flat_object" },
+      "match_values": { "type": "object", "dynamic": true },
+      "all_text": { "type": "text" },
+      "updated_at": { "type": "date" }
+    }
+  }
+}

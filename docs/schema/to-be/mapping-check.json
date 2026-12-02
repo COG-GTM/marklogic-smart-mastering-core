@@ -1,0 +1,12 @@
+{
+ "mapping_rows": 83,
+ "ddl_columns": 141,
+ "ddl_columns_mapped": 141,
+ "ddl_views": 1,
+ "opensearch_fields": 43,
+ "opensearch_fields_mapped": 43,
+ "rows_with_open_decision": 58,
+ "open_decisions": 18,
+ "open_decisions_referenced_by_mapping": 15,
+ "errors": 0
+}
