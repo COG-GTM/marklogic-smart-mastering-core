@@ -138,7 +138,7 @@ public class Matcher {
     List<MatchResults.Result> results = List.of();
     if (estimate > 0) {
       List<Query> boostQueries = buildBoostQuery(document, valuesByName, compiled, cachedQueries);
-      spend(boostQueries, new long[2]);
+      if (pageLength > 0) spend(boostQueries, new long[2]);
       results = search(matchQuery, boostQueries, minimumThreshold, start, pageLength, compiled, includeMatches);
     }
     return new MatchResults(estimate, pageLength, start, matchQuery, results);
