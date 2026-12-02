@@ -62,7 +62,7 @@ Also:
 | Filter turns an update into a delete to recall a copy | Relay calls `TargetGateway.delete` |
 | Audit documents written in their own transaction | `release_audit` rows, written on their own connection and committed before the delivery is attempted |
 | Retry state in document properties (`tries`, `next-try`, `last-error`) | `attempts`, `next_attempt_at`, `last_error` on the outbox row |
-| Apply endpoint in domain B (stock Flexible Replication apply) | `applied_change` receipt per outbox sequence number: a redelivery changes nothing, a change older than the newest one applied is ignored, and deliveries for one record are serialised |
+| Apply endpoint in domain B (stock Flexible Replication apply) | `applied_change` receipt per outbox sequence number: an identical redelivery changes nothing, a retry that carries a newer decision under the same number replaces the earlier one, a change older than the newest one applied is ignored, and deliveries for one record are serialised |
 
 There is no transaction across the two databases on either platform. The relay commits in
 domain B first and in domain A second; a crash in between causes a redelivery, which the
@@ -125,7 +125,7 @@ Both sides were run on the same scenario files:
 | Side | Runtime | Result |
 |---|---|---|
 | MarkLogic | MarkLogic 12.1 in Docker, real Flexible Replication push between two databases | 10 test modules, 0 failures |
-| Java | Two PostgreSQL 16 servers through Testcontainers | 18 tests, 0 failures |
+| Java | Two PostgreSQL 16 servers through Testcontainers | 19 tests, 0 failures |
 
 ## Differences to know about
 
