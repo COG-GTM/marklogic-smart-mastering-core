@@ -117,16 +117,18 @@ public class Matcher {
       List<Query> queries = new ArrayList<>();
       for (QueryMap qm : combination) queries.addAll(queryMapToQuery(qm, valuesByName, cachedQueries, compiled));
       if (queries.isEmpty()) continue;
+      if (!combinationQueries.add(queries.size() > 1 ? new Query.And(queries) : queries.get(0))) continue;
       for (Query q : queries) {
         for (Query leaf : Query.leaves(q)) {
-          terms += leaf instanceof Query.Value v ? v.texts().size() : ((Query.Range) leaf).values().size();
+          terms += leaf instanceof Query.Value v
+              ? v.texts().size()
+              : (long) ((Query.Range) leaf).values().size() * ((Query.Range) leaf).references().size();
         }
       }
       if (terms > MAX_MATCH_QUERY_TERMS) {
         throw new IllegalArgumentException("The match query for this document and these options has more than "
             + MAX_MATCH_QUERY_TERMS + " terms");
       }
-      combinationQueries.add(queries.size() > 1 ? new Query.And(queries) : queries.get(0));
     }
 
     List<String> excludedUris = new ArrayList<>();
