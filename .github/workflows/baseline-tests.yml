@@ -29,6 +29,8 @@ jobs:
 
       # Fails when any test fails. BASELINE.md lists the failures that are expected on this MarkLogic version.
       - name: Run marklogic-unit-test suites
+        # "shell: bash" enables pipefail, so a failing mlUnitTest is not masked by tee
+        shell: bash
         run: ./gradlew mlUnitTest 2>&1 | tee mlUnitTest-output.txt
 
       - name: Summarize results per suite
