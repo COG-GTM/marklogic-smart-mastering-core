@@ -431,8 +431,8 @@
       ],
       "tier": "Java",
       "replacement": "`java.util.zip`, `java.util.Base64`, `MessageDigest`, `SecureRandom`.",
-      "verdict": "clean",
-      "note": "Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve."
+      "verdict": "rework",
+      "note": "Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve. Merged documents written with inline options store those options in their headers as a hex-encoded zip, and rollback tells that apart from an options URI by testing whether the value is hex. The Java rollback has to read that persisted format for merges that already exist."
     },
     {
       "id": "logging",

@@ -7,8 +7,8 @@ Each row is one MarkLogic feature found in `src/main` and what replaces it in a 
 | Verdict | Features | Uses in code |
 |---|---|---|
 | RISK: no clean equivalent | 11 | 178 |
-| Rework | 15 | 387 |
-| Direct | 12 | 1353 |
+| Rework | 16 | 398 |
+| Direct | 11 | 1342 |
 
 - **Direct**: a like-for-like library or SQL feature exists.
 - **Rework**: an equivalent exists, but behaviour has to be rebuilt and proven with tests.
@@ -154,7 +154,7 @@ Each row is one MarkLogic feature found in `src/main` and what replaces it in a 
 | Spelling dictionary (`spell:make-dictionary`, `spell:suggest`) | 3 | 1 | OpenSearch or Java | OpenSearch phonetic analysis (`double_metaphone` token filter) or term suggester; or Apache Commons Codec `DoubleMetaphone` in Java over a dictionary table. | **RISK** | Suggestions depend on MarkLogic's dictionary format and distance threshold. A different implementation returns a different candidate list, which changes match results. |
 | Thesaurus (`thsr:lookup`, `thsr:expand`) | 3 | 1 | Java or OpenSearch | Thesaurus entries in a PostgreSQL table expanded in Java into extra query clauses, or an OpenSearch synonym token filter. | Rework |  |
 | Entity Services (`es:instance-from-document`, envelope convention) | 4 | 2 | Java | A Java envelope reader and a model registry loaded from the entity descriptors. | Rework |  |
-| Zip, binary-to-text encoding, hashes, random (`xdmp:zip-create`, `xdmp:zip-get`, `xdmp:base64-encode`, `xdmp:md5`, `xdmp:sha512`, `xdmp:random`) | 11 | 4 | Java | `java.util.zip`, `java.util.Base64`, `MessageDigest`, `SecureRandom`. | Direct | Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve. |
+| Zip, binary-to-text encoding, hashes, random (`xdmp:zip-create`, `xdmp:zip-get`, `xdmp:base64-encode`, `xdmp:md5`, `xdmp:sha512`, `xdmp:random`) | 11 | 4 | Java | `java.util.zip`, `java.util.Base64`, `MessageDigest`, `SecureRandom`. | Rework | Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve. Merged documents written with inline options store those options in their headers as a hex-encoded zip, and rollback tells that apart from an options URI by testing whether the value is hex. The Java rollback has to read that persisted format for merges that already exist. |
 | Logging, trace events, timing (`xdmp:log`, `xdmp:trace`, `xdmp:trace-enabled`, `xdmp:describe`, `xdmp:quote`, `xdmp:elapsed-time`) | 91 | 8 | Java | SLF4J loggers named after the trace events; Micrometer timers. | Direct |  |
 | MarkLogic feature metrics (`xdmp:feature-metric-*`) | 3 | 1 | Java | A Micrometer counter, or drop it. | Direct | This reports usage to MarkLogic telemetry; it has no purpose off MarkLogic. |
 | Error handling (`xdmp:rethrow`, 1.0-ml `try/catch`) | 3 | 2 | Java | Java exceptions. | Direct |  |

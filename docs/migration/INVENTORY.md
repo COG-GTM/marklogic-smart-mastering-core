@@ -1114,7 +1114,7 @@ How to read it: *callers* and *callees* are modules of this repo linked by a res
   - `declare option xdmp:*` ×1
   - JSON node constructors/tests (`object-node`, `array-node`, `number-node`, `boolean-node`, `null-node`) ×5
   - `map:map` used as a type ×8
-- **Tests (direct):** `end-to-end` (calls it over REST); `matching` (calls it over REST); `matching-json` (calls it over REST)
+- **Tests (direct):** `end-to-end` (calls it over REST without parameters to check the error message); `matching` (calls it over REST); `matching-json` (calls it over REST)
 
 ### `services/sm-merge-option-names.xqy`
 

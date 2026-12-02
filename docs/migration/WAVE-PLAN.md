@@ -139,7 +139,7 @@ RISK features used by the modules first needed here: Document permissions (`xdmp
 
 | Entry point | Kind | Methods | Lines | Modules it reaches | Suites that call it over REST | Suites that only check its missing-parameter error |
 |---|---|---|---|---|---|---|
-| `sm-match` | rest-resource | GET, POST, PUT | 102 | 16 | `end-to-end`, `matching`, `matching-json` | - |
+| `sm-match` | rest-resource | GET, POST, PUT | 102 | 16 | `matching`, `matching-json` | `end-to-end` |
 
 Modules first needed in this wave:
 
@@ -309,7 +309,7 @@ The suites are `marklogic-unit-test` suites that run inside MarkLogic. The scrip
 | `services/sm-match-and-merge.xqy` | W6 | REST error path only | `end-to-end` (rest-error-path) | - |
 | `services/sm-match-option-names.xqy` | W2 | none | - | - |
 | `services/sm-match-options.xqy` | W2 | REST error path only | `end-to-end` (rest-error-path) | - |
-| `services/sm-match.xqy` | W4 | direct | `end-to-end` (rest); `matching` (rest); `matching-json` (rest) | - |
+| `services/sm-match.xqy` | W4 | direct | `end-to-end` (rest-error-path); `matching` (rest); `matching-json` (rest) | - |
 | `services/sm-merge-option-names.xqy` | W2 | none | - | - |
 | `services/sm-merge-options.xqy` | W2 | REST error path only | `end-to-end` (rest-error-path) | - |
 | `services/sm-merge.xqy` | W5 | direct | `end-to-end` (rest-error-path); `merging-xml` (rest) | - |

@@ -285,6 +285,17 @@ Entry points (REST resources, transforms, the trigger module) have no caller by 
 - `root/com.marklogic.smart-mastering/algorithms/zip.xqy`: Match algorithm that lets 5-digit and 9-digit US ZIP codes match each other.
 - `root/com.marklogic.smart-mastering/survivorship/merging/name.xqy`: A `name` survivorship algorithm that delegates to the standard algorithm. No caller found in src/main.
 
+## In-process callers outside `src/main`
+
+4 files under `examples/` load 2 modules of this repo directly (an XQuery import or a JavaScript `require`), not over REST. They show the library is also used as an in-process API. Callers like these have no entry point in the wave plan: each one has to switch to the REST endpoints or be ported with the module it calls. Applications outside this checkout that do the same cannot be seen from here.
+
+| File | Modules it loads |
+|---|---|
+| `examples/dhf-flow/plugins/entities/MDM/harmonize/MDMHarmonize/collector.xqy` | `root/com.marklogic.smart-mastering/constants.xqy` |
+| `examples/dhf-flow/plugins/entities/Organization/harmonize/SmartMaster/collector.sjs` | `root/com.marklogic.smart-mastering/constants.xqy` |
+| `examples/dhf-flow/plugins/entities/Organization/harmonize/SmartMaster/writer.sjs` | `root/com.marklogic.smart-mastering/constants.xqy`, `root/com.marklogic.smart-mastering/process-records.xqy` |
+| `examples/triggers/plugins/entities/MDM/harmonize/MDMHarmonize/collector.xqy` | `root/com.marklogic.smart-mastering/constants.xqy` |
+
 ## Unresolved
 
 Imports the script could not resolve to a file: 0. Prefixed calls it could not resolve: 0.

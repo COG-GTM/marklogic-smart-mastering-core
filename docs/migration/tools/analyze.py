@@ -590,9 +590,12 @@ def analyze_tests(modules, rest_metadata):
       for uri, p in uris.items():
         if uri in raw:
           info["paths"].add(p)
+    # A file that lists the deployed resources to probe them is a parameter-error test, so its
+    # literal requests are error-path checks too.
+    probe = is_code and not in_data and "v1/config/resources" in raw
     for name in re.findall(r"v1/resources/([\w-]+)", raw):
       if name in services:
-        info["rest"].add(services[name])
+        info["rest_enumerated" if probe else "rest"].add(services[name])
     if is_code and not in_data and "v1/config/resources" in raw and re.search(r"v1/resources/\$\{", raw):
       # The test lists the deployed resources at run time and calls each method that declares a
       # required parameter, without parameters. Resolve that list from the metadata files.
@@ -627,7 +630,7 @@ def analyze_tests(modules, rest_metadata):
         coverage[mpath][suite]["rest"].add(path)
       for mpath in ri["paths"]:
         coverage[mpath][suite]["path"].add(path)
-      for mpath in ri["rest_enumerated"] - ri["rest"]:
+      for mpath in ri["rest_enumerated"]:
         coverage[mpath][suite]["rest-error-path"].add(path)
       for mpath, fns in ri["calls"].items():
         for fn in fns:
@@ -721,5 +724,12 @@ def analyze():
         m["rest_methods"] = sorted(e.upper() for e in m.get("exports", []))
         m["rest_methods_405"] = []
         m["rest_params_read"] = sorted(set(re.findall(r"\bparams\.([A-Za-z_][\w]*)", m["_text"])))
-  return {"modules": modules, "config": config, "suites": suites, "graph": graph,
+  # Code outside src/main that loads these modules in-process (not over REST).
+  uris = {module_uri(p): p for p in graph if module_uri(p)}
+  external = []
+  for path in walk(EXAMPLES, (".xqy", ".sjs")) if os.path.isdir(EXAMPLES) else []:
+    hits = sorted({uris[a or b] for a, b in RE_STRING.findall(read(path)) if (a or b) in uris})
+    if hits:
+      external.append({"file": path, "modules": hits})
+  return {"modules": modules, "config": config, "suites": suites, "graph": graph, "external_importers": external,
       "cycles": strongly_connected(graph)}

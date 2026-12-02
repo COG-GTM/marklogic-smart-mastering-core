@@ -24,6 +24,8 @@
     "n_entry_error_path": 6,
     "n_entry_points": 18,
     "n_entry_untested": 9,
+    "n_example_imported_modules": 2,
+    "n_example_importers": 4,
     "n_functions": 391,
     "n_library": 31,
     "n_library_public_called": 52,
@@ -42,8 +44,8 @@
     "n_rest_resource": 15,
     "n_rest_transform": 2,
     "n_rules": 38,
-    "n_rules_clean": 12,
-    "n_rules_rework": 15,
+    "n_rules_clean": 11,
+    "n_rules_rework": 16,
     "n_rules_risk": 11,
     "n_search_options": 1,
     "n_sjs": 4,
@@ -56,8 +58,8 @@
     "n_unassigned_modules": 3,
     "n_unresolved_calls": 0,
     "n_unresolved_imports": 0,
-    "n_uses_clean": 1353,
-    "n_uses_rework": 387,
+    "n_uses_clean": 1342,
+    "n_uses_rework": 398,
     "n_uses_risk": 178,
     "n_vendored_library": 3,
     "n_vendored_lines": 1394,
@@ -14490,7 +14492,7 @@
         "level": "direct",
         "suites": {
           "end-to-end": {
-            "rest": [
+            "rest-error-path": [
               "src/test/ml-modules/root/test/suites/end-to-end/parameter-errors.sjs"
             ]
           },
@@ -17349,8 +17351,8 @@
       "feature": "Zip, binary-to-text encoding, hashes, random (`xdmp:zip-create`, `xdmp:zip-get`, `xdmp:base64-encode`, `xdmp:md5`, `xdmp:sha512`, `xdmp:random`)",
       "target": "Java",
       "replacement": "`java.util.zip`, `java.util.Base64`, `MessageDigest`, `SecureRandom`.",
-      "verdict": "clean",
-      "note": "Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve.",
+      "verdict": "rework",
+      "note": "Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve. Merged documents written with inline options store those options in their headers as a hex-encoded zip, and rollback tells that apart from an options URI by testing whether the value is hex. The Java rollback has to read that persisted format for merges that already exist.",
       "uses": 11,
       "named_only": 0,
       "config": {},
@@ -17808,6 +17810,33 @@
       "src/main/ml-modules/root/com.marklogic.smart-mastering/survivorship/merging/collections.xqy",
       "src/main/ml-modules/root/com.marklogic.smart-mastering/survivorship/merging/standard.xqy"
     ]
+  ],
+  "in_process_callers_outside_src_main": [
+    {
+      "file": "examples/dhf-flow/plugins/entities/MDM/harmonize/MDMHarmonize/collector.xqy",
+      "modules": [
+        "src/main/ml-modules/root/com.marklogic.smart-mastering/constants.xqy"
+      ]
+    },
+    {
+      "file": "examples/dhf-flow/plugins/entities/Organization/harmonize/SmartMaster/collector.sjs",
+      "modules": [
+        "src/main/ml-modules/root/com.marklogic.smart-mastering/constants.xqy"
+      ]
+    },
+    {
+      "file": "examples/dhf-flow/plugins/entities/Organization/harmonize/SmartMaster/writer.sjs",
+      "modules": [
+        "src/main/ml-modules/root/com.marklogic.smart-mastering/constants.xqy",
+        "src/main/ml-modules/root/com.marklogic.smart-mastering/process-records.xqy"
+      ]
+    },
+    {
+      "file": "examples/triggers/plugins/entities/MDM/harmonize/MDMHarmonize/collector.xqy",
+      "modules": [
+        "src/main/ml-modules/root/com.marklogic.smart-mastering/constants.xqy"
+      ]
+    }
   ],
   "suites": [
     {

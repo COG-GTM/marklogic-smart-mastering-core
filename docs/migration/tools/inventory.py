@@ -231,7 +231,7 @@ def build():
     w["modules_first_needed"] = sorted(p for p, wid in module_wave.items() if wid == w["id"])
     w["functions_first_needed"] = sorted("%s :: %s" % (p, f) for (p, f), wid in function_wave.items() if wid == w["id"])
   return {"modules": modules, "by_path": by_path, "config": cfg, "config_tokens": config_tokens,
-      "suites": data["suites"], "cycles": data["cycles"], "rules": rules, "usage": usage,
+      "suites": data["suites"], "cycles": data["cycles"], "external_importers": data["external_importers"], "rules": rules, "usage": usage,
       "token_rule": token_rule, "waves": waves, "entries": entries, "reach": reach_by_entry}
 
 
@@ -296,6 +296,8 @@ def facts(model):
     f["n_rules_" + v] = sum(r["verdict"] == v for r in model["rules"])
     f["n_uses_" + v] = sum(model["usage"][r["id"]]["uses"] for r in model["rules"] if r["verdict"] == v)
   f["n_waves"] = len(model["waves"])
+  f["n_example_importers"] = len(model["external_importers"])
+  f["n_example_imported_modules"] = len({p for e in model["external_importers"] for p in e["modules"]})
   f["n_unassigned_modules"] = sum(m["wave"] is None for m in ms)
   cfg = model["config"]
   f["n_range_indexes"] = len(cfg["range_element_indexes"])
@@ -645,6 +647,12 @@ def render_dependencies(model, f):
   o.append("Entry points (REST resources, transforms, the trigger module) have no caller by design. These %s are not entry points and still have no caller:\n" % plural(len(lone), "library module"))
   for m in lone:
     o.append("- %s: %s" % (code(m["path"]), m["purpose"]))
+  o.append("\n## In-process callers outside `src/main`\n")
+  o.append("%s under `examples/` load %s of this repo directly (an XQuery import or a JavaScript `require`), not over REST. "
+       "They show the library is also used as an in-process API. Callers like these have no entry point in the wave plan: "
+       "each one has to switch to the REST endpoints or be ported with the module it calls. Applications outside this checkout "
+       "that do the same cannot be seen from here.\n" % (plural(f["n_example_importers"], "file"), plural(f["n_example_imported_modules"], "module")))
+  o.append(table(["File", "Modules it loads"], [["`%s`" % e["file"], ", ".join(code(p) for p in e["modules"])] for e in model["external_importers"]]))
   o.append("\n## Unresolved\n")
   o.append("Imports the script could not resolve to a file: %d. Prefixed calls it could not resolve: %d.\n" % (f["n_unresolved_imports"], f["n_unresolved_calls"]))
   for m in ms:
@@ -863,6 +871,7 @@ def export_json(model, f):
     "feature_mapping": rules,
     "token_to_mapping_row": model["token_rule"],
     "import_cycles": model["cycles"],
+    "in_process_callers_outside_src_main": model["external_importers"],
     "suites": list(model["suites"].values()),
     "waves": model["waves"],
     "entry_point_reach": model["reach"],
