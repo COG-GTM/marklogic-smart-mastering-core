@@ -76,6 +76,9 @@ public final class MlAssert {
       String e = i < expectedText.size() ? expectedText.get(i) : "";
       assertEquals(Xml.normalizeSpace(e), Xml.normalizeSpace(actualText.get(i)), "mismatched element text (" + path(actual) + ")");
     }
+    // Stricter than test:assert-equal-xml, which only walks the text nodes of the actual element.
+    assertEquals(Xml.normalizeSpace(String.join("", expectedText)), Xml.normalizeSpace(String.join("", actualText)),
+        "mismatched element text (" + path(actual) + ")");
     List<Element> expectedChildren = Xml.children(expected);
     List<Element> actualChildren = Xml.children(actual);
     assertEquals(expectedChildren.size(), actualChildren.size(), "mismatched element count (" + path(actual) + ")");
