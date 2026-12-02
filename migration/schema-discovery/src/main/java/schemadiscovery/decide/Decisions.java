@@ -101,6 +101,10 @@ public record Decisions(String corpus, List<Entity> entities) {
         if (f.role().equals(COLUMN) && !TYPES.contains(f.type())) {
           throw new IllegalArgumentException(e.entity() + "." + f.name() + ": unknown column type " + f.type());
         }
+        if (!f.role().equals(COLUMN) && f.isRequired()) {
+          // only columns are checked for presence; a required flag elsewhere would be an unkept promise
+          throw new IllegalArgumentException(e.entity() + "." + f.name() + ": only a column can be required");
+        }
         if (f.paths() == null || f.paths().isEmpty()) {
           throw new IllegalArgumentException(e.entity() + "." + f.name() + ": no source path");
         }

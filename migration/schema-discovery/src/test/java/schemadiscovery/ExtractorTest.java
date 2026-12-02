@@ -166,6 +166,13 @@ class ExtractorTest {
   }
 
   @Test
+  void requiredIsRefusedOnFieldsThatAreNotColumns() {
+    Decisions d = new Decisions("c", List.of(entity(
+        new Decisions.Field("extra", List.of("extra"), Decisions.JSONB, null, true, null, null))));
+    org.assertj.core.api.Assertions.assertThatThrownBy(d::validate).hasMessageContaining("only a column can be required");
+  }
+
+  @Test
   void reservedFieldNamesAreRefused() {
     Decisions d = new Decisions("c", List.of(entity(column("doc_id", Decisions.TEXT, false, "id"))));
     org.assertj.core.api.Assertions.assertThatThrownBy(d::validate).hasMessageContaining("doc_id");
