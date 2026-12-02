@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "name": "09-deleted-during-outage",
+  "description": "A delete made while the link is down is retried until the copy in domain B is gone.",
+  "steps": [
+    {"op": "put", "id": "J-1", "marking": "LEVEL-1"},
+    {"op": "expect", "onTarget": {"J-1": {"marking": "LEVEL-1"}}},
+    {"op": "link", "up": false},
+    {"op": "delete", "id": "J-1"},
+    {"op": "expect", "onTarget": {"J-1": {"marking": "LEVEL-1"}}, "lastAudit": {"J-1": {"outcome": "RECALLED", "rule": "deleted-at-source"}}, "auditAtLeast": {"J-1": 3}},
+    {"op": "link", "up": true},
+    {"op": "expect", "absentOnTarget": ["J-1"], "lastAudit": {"J-1": {"outcome": "RECALLED", "rule": "deleted-at-source"}}}
+  ]
+}

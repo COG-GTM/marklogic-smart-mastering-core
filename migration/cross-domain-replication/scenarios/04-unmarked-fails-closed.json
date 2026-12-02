@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "name": "04-unmarked-fails-closed",
+  "description": "A record with no marking or an unknown marking is withheld.",
+  "steps": [
+    {"op": "put", "id": "D-NONE", "marking": null},
+    {"op": "put", "id": "D-BAD", "marking": "LEVEL-9"},
+    {"op": "put", "id": "D-CASE", "marking": "level-1"},
+    {"op": "expect", "absentOnTarget": ["D-NONE", "D-BAD", "D-CASE"], "lastAudit": {"D-NONE": {"outcome": "WITHHELD", "rule": "unmarked"}, "D-BAD": {"outcome": "WITHHELD", "rule": "unmarked"}, "D-CASE": {"outcome": "WITHHELD", "rule": "unmarked"}}}
+  ]
+}

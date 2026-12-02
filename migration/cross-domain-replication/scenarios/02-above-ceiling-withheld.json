@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "name": "02-above-ceiling-withheld",
+  "description": "Records above the ceiling stay in domain A; the decision is audited.",
+  "steps": [
+    {"op": "put", "id": "B-3", "marking": "LEVEL-3"},
+    {"op": "put", "id": "B-4", "marking": "LEVEL-4"},
+    {"op": "put", "id": "B-1", "marking": "LEVEL-1"},
+    {"op": "expect", "onTarget": {"B-1": {"marking": "LEVEL-1"}}, "absentOnTarget": ["B-3", "B-4"], "lastAudit": {"B-3": {"outcome": "WITHHELD", "rule": "above-ceiling"}, "B-4": {"outcome": "WITHHELD", "rule": "above-ceiling"}, "B-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}}
+  ]
+}

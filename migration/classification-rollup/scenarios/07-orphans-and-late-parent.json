@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "name": "07-orphans-and-late-parent",
+  "description": "Children written before their parent are picked up when the parent arrives; deleting a middle record leaves its children as top-level records.",
+  "steps": [
+    {"op": "put", "id": "KID-1", "parent": "LATE", "marking": "LEVEL-3"},
+    {"op": "put", "id": "KID-2", "parent": "LATE", "marking": "LEVEL-2"},
+    {"op": "expect", "rollup": {"KID-1": "LEVEL-3", "KID-2": "LEVEL-2"}, "absent": ["LATE"]},
+    {"op": "put", "id": "ROOT", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "LATE", "parent": "ROOT", "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-3", "LATE": "LEVEL-3"}},
+    {"op": "delete", "id": "LATE"},
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-1", "KID-1": "LEVEL-3", "KID-2": "LEVEL-2"}, "absent": ["LATE"]}
+  ]
+}

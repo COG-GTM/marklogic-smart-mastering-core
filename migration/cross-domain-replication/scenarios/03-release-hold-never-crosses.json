@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "name": "03-release-hold-never-crosses",
+  "description": "A record with a release hold must never cross, whatever its marking and however often it changes.",
+  "steps": [
+    {"op": "put", "id": "C-HOLD", "marking": "LEVEL-1", "hold": true},
+    {"op": "put", "id": "C-OK", "marking": "LEVEL-1"},
+    {"op": "expect", "onTarget": {"C-OK": {"marking": "LEVEL-1"}}, "absentOnTarget": ["C-HOLD"], "lastAudit": {"C-HOLD": {"outcome": "WITHHELD", "rule": "release-hold"}}},
+    {"op": "put", "id": "C-HOLD", "marking": "LEVEL-2", "hold": true},
+    {"op": "expect", "absentOnTarget": ["C-HOLD"], "lastAudit": {"C-HOLD": {"outcome": "WITHHELD", "rule": "release-hold"}}, "auditAtLeast": {"C-HOLD": 2}},
+    {"op": "put", "id": "C-HOLD", "marking": "LEVEL-1", "hold": true, "notes": "Synthetic edit"},
+    {"op": "expect", "absentOnTarget": ["C-HOLD"], "lastAudit": {"C-HOLD": {"outcome": "WITHHELD", "rule": "release-hold"}}, "auditAtLeast": {"C-HOLD": 3}},
+    {"op": "link", "up": false},
+    {"op": "put", "id": "C-HOLD", "marking": "LEVEL-1", "hold": true, "notes": "Synthetic edit during outage"},
+    {"op": "expect", "absentOnTarget": ["C-HOLD"], "lastAudit": {"C-HOLD": {"outcome": "WITHHELD", "rule": "release-hold"}}, "auditAtLeast": {"C-HOLD": 4}},
+    {"op": "link", "up": true},
+    {"op": "expect", "absentOnTarget": ["C-HOLD"], "lastAudit": {"C-HOLD": {"outcome": "WITHHELD", "rule": "release-hold"}}, "auditAtLeast": {"C-HOLD": 4}, "neverReleased": ["C-HOLD"]}
+  ]
+}

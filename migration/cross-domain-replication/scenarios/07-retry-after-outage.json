@@ -1,0 +1,14 @@
+{
+  "synthetic": true,
+  "name": "07-retry-after-outage",
+  "description": "While the link to domain B is down nothing arrives and the delivery is retried; when the link returns the record arrives exactly as it would have.",
+  "steps": [
+    {"op": "link", "up": false},
+    {"op": "put", "id": "G-1", "marking": "LEVEL-1", "notes": "Synthetic internal note"},
+    {"op": "put", "id": "G-4", "marking": "LEVEL-4"},
+    {"op": "expect", "absentOnTarget": ["G-1", "G-4"], "delivery": {"G-1": "retrying"}, "lastAudit": {"G-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}, "G-4": {"outcome": "WITHHELD", "rule": "above-ceiling"}}},
+    {"op": "expect", "absentOnTarget": ["G-1"], "delivery": {"G-1": "retrying"}, "attemptsAtLeast": {"G-1": 2}},
+    {"op": "link", "up": true},
+    {"op": "expect", "onTarget": {"G-1": {"marking": "LEVEL-1"}}, "absentOnTarget": ["G-4"], "delivery": {"G-1": "delivered"}, "lastAudit": {"G-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}}
+  ]
+}

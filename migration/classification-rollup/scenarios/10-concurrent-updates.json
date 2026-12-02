@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "10-concurrent-updates",
+  "description": "Sixteen writers add children under one parent at the same time, then change and remove them at the same time; no update is lost.",
+  "steps": [
+    {"op": "put", "id": "TOP", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "HUB", "parent": "TOP", "marking": "LEVEL-1"},
+    {"op": "parallel", "steps": [{"op": "put", "id": "K01", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K02", "parent": "HUB", "marking": "LEVEL-2"}, {"op": "put", "id": "K03", "parent": "HUB", "marking": "LEVEL-3"}, {"op": "put", "id": "K04", "parent": "HUB", "marking": "LEVEL-4"}, {"op": "put", "id": "K05", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K06", "parent": "HUB", "marking": "LEVEL-2"}, {"op": "put", "id": "K07", "parent": "HUB", "marking": "LEVEL-3"}, {"op": "put", "id": "K08", "parent": "HUB", "marking": "LEVEL-4"}, {"op": "put", "id": "K09", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K10", "parent": "HUB", "marking": "LEVEL-2"}, {"op": "put", "id": "K11", "parent": "HUB", "marking": "LEVEL-3"}, {"op": "put", "id": "K12", "parent": "HUB", "marking": "LEVEL-4"}, {"op": "put", "id": "K13", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K14", "parent": "HUB", "marking": "LEVEL-2"}, {"op": "put", "id": "K15", "parent": "HUB", "marking": "LEVEL-3"}, {"op": "put", "id": "K16", "parent": "HUB", "marking": "LEVEL-4"}]},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-4", "HUB": "LEVEL-4", "K01": "LEVEL-1", "K02": "LEVEL-2", "K03": "LEVEL-3", "K04": "LEVEL-4", "K05": "LEVEL-1", "K06": "LEVEL-2", "K07": "LEVEL-3", "K08": "LEVEL-4", "K09": "LEVEL-1", "K10": "LEVEL-2", "K11": "LEVEL-3", "K12": "LEVEL-4", "K13": "LEVEL-1", "K14": "LEVEL-2", "K15": "LEVEL-3", "K16": "LEVEL-4"}},
+    {"op": "parallel", "steps": [{"op": "put", "id": "K03", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "delete", "id": "K04"}, {"op": "delete", "id": "K07"}, {"op": "put", "id": "K08", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K11", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "delete", "id": "K12"}, {"op": "delete", "id": "K15"}, {"op": "put", "id": "K16", "parent": "HUB", "marking": "LEVEL-1"}]},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-2", "HUB": "LEVEL-2"}, "absent": ["K04", "K07", "K12", "K15"]},
+    {"op": "parallel", "steps": [{"op": "put", "id": "K01", "parent": "HUB", "marking": "LEVEL-3"}, {"op": "put", "id": "N1", "parent": "K02", "marking": "LEVEL-1"}, {"op": "put", "id": "K05", "parent": "HUB", "marking": "LEVEL-2"}, {"op": "put", "id": "K09", "parent": "HUB", "marking": "LEVEL-3"}]},
+    {"op": "parallel", "steps": [{"op": "put", "id": "N2", "parent": "N1", "marking": "LEVEL-4"}, {"op": "put", "id": "K01", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K09", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K13", "parent": "HUB", "marking": "LEVEL-2"}]},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-4", "HUB": "LEVEL-4", "K02": "LEVEL-4", "N1": "LEVEL-4", "N2": "LEVEL-4", "K01": "LEVEL-1", "K09": "LEVEL-1"}},
+    {"op": "parallel", "steps": [{"op": "delete", "id": "N2"}, {"op": "put", "id": "K05", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K13", "parent": "HUB", "marking": "LEVEL-1"}, {"op": "put", "id": "K03", "parent": "HUB", "marking": "LEVEL-3"}]},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-3", "HUB": "LEVEL-3", "K02": "LEVEL-2", "N1": "LEVEL-1", "K03": "LEVEL-3"}, "absent": ["N2"]}
+  ]
+}

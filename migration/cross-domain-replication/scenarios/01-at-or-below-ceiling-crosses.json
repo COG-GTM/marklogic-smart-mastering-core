@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "name": "01-at-or-below-ceiling-crosses",
+  "description": "Records at or below the ceiling of the target (LEVEL-2) cross to domain B, without the field the policy redacts.",
+  "steps": [
+    {"op": "put", "id": "A-1", "marking": "LEVEL-1", "notes": "Synthetic internal note, must not cross"},
+    {"op": "put", "id": "A-2", "marking": "LEVEL-2"},
+    {"op": "expect", "onTarget": {"A-1": {"marking": "LEVEL-1"}, "A-2": {"marking": "LEVEL-2"}}, "lastAudit": {"A-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}, "A-2": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}, "delivery": {"A-1": "delivered", "A-2": "delivered"}},
+    {"op": "put", "id": "A-1", "marking": "LEVEL-2", "notes": "Changed synthetic note"},
+    {"op": "expect", "onTarget": {"A-1": {"marking": "LEVEL-2"}}, "lastAudit": {"A-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}, "auditAtLeast": {"A-1": 2}}
+  ]
+}

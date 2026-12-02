@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "name": "03-child-changed",
+  "description": "Raising a child raises the parent; lowering it lowers the parent only as far as the other children allow.",
+  "steps": [
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "C1", "parent": "P", "marking": "LEVEL-2"},
+    {"op": "put", "id": "C2", "parent": "P", "marking": "LEVEL-2"},
+    {"op": "put", "id": "C1", "parent": "P", "marking": "LEVEL-4"},
+    {"op": "expect", "rollup": {"P": "LEVEL-4", "C1": "LEVEL-4", "C2": "LEVEL-2"}},
+    {"op": "put", "id": "C1", "parent": "P", "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-2", "C1": "LEVEL-1", "C2": "LEVEL-2"}},
+    {"op": "put", "id": "C2", "parent": "P", "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-1", "C1": "LEVEL-1", "C2": "LEVEL-1"}}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "08-raised-during-outage",
+  "description": "A record raised above the ceiling while its delivery is still being retried must not arrive in its earlier, releasable form, and the recall of a copy that already crossed is retried until it arrives.",
+  "steps": [
+    {"op": "put", "id": "H-2", "marking": "LEVEL-2"},
+    {"op": "expect", "onTarget": {"H-2": {"marking": "LEVEL-2"}}},
+    {"op": "link", "up": false},
+    {"op": "put", "id": "H-1", "marking": "LEVEL-1"},
+    {"op": "put", "id": "H-2", "marking": "LEVEL-1"},
+    {"op": "expect", "absentOnTarget": ["H-1"], "onTarget": {"H-2": {"marking": "LEVEL-2"}}, "delivery": {"H-1": "retrying", "H-2": "retrying"}},
+    {"op": "put", "id": "H-1", "marking": "LEVEL-4"},
+    {"op": "put", "id": "H-2", "marking": "LEVEL-3"},
+    {"op": "expect", "absentOnTarget": ["H-1"], "onTarget": {"H-2": {"marking": "LEVEL-2"}}, "lastAudit": {"H-1": {"outcome": "RECALLED", "rule": "above-ceiling"}, "H-2": {"outcome": "RECALLED", "rule": "above-ceiling"}}, "delivery": {"H-1": "retrying", "H-2": "retrying"}, "auditAtLeast": {"H-1": 4, "H-2": 5}},
+    {"op": "link", "up": true},
+    {"op": "expect", "absentOnTarget": ["H-1", "H-2"], "lastAudit": {"H-1": {"outcome": "RECALLED", "rule": "above-ceiling"}, "H-2": {"outcome": "RECALLED", "rule": "above-ceiling"}}, "delivery": {"H-1": "delivered", "H-2": "delivered"}}
+  ]
+}

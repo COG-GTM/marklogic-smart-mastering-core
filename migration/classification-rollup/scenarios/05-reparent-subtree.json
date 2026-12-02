@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "05-reparent-subtree",
+  "description": "Moving a subtree lowers the old ancestors and raises the new ones.",
+  "steps": [
+    {"op": "put", "id": "OLD-TOP", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "NEW-TOP", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "OLD-MID", "parent": "OLD-TOP", "marking": "LEVEL-1"},
+    {"op": "put", "id": "NEW-MID", "parent": "NEW-TOP", "marking": "LEVEL-2"},
+    {"op": "put", "id": "MOVER", "parent": "OLD-MID", "marking": "LEVEL-1"},
+    {"op": "put", "id": "MOVER-CHILD", "parent": "MOVER", "marking": "LEVEL-4"},
+    {"op": "expect", "rollup": {"OLD-TOP": "LEVEL-4", "OLD-MID": "LEVEL-4", "MOVER": "LEVEL-4", "NEW-TOP": "LEVEL-2", "NEW-MID": "LEVEL-2"}},
+    {"op": "put", "id": "MOVER", "parent": "NEW-MID", "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"OLD-TOP": "LEVEL-1", "OLD-MID": "LEVEL-1", "MOVER": "LEVEL-4", "NEW-TOP": "LEVEL-4", "NEW-MID": "LEVEL-4"}},
+    {"op": "put", "id": "MOVER", "parent": null, "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"OLD-TOP": "LEVEL-1", "MOVER": "LEVEL-4", "NEW-TOP": "LEVEL-2", "NEW-MID": "LEVEL-2"}}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "name": "08-cycle-rejected",
+  "description": "A write that would make a record its own ancestor is rejected and changes nothing.",
+  "steps": [
+    {"op": "put", "id": "A", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "B", "parent": "A", "marking": "LEVEL-2"},
+    {"op": "put", "id": "C", "parent": "B", "marking": "LEVEL-3"},
+    {"op": "put", "id": "A", "parent": "C", "marking": "LEVEL-1", "expectError": "ROLLUP-CYCLE"},
+    {"op": "put", "id": "B", "parent": "B", "marking": "LEVEL-4", "expectError": "ROLLUP-CYCLE"},
+    {"op": "expect", "rollup": {"A": "LEVEL-3", "B": "LEVEL-3", "C": "LEVEL-3"}}
+  ]
+}

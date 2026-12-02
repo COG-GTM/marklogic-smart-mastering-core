@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "06-parent-own-marking",
+  "description": "The parent's own marking counts, and a rollup value supplied by the writer is ignored.",
+  "steps": [
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-3"},
+    {"op": "put", "id": "C", "parent": "P", "marking": "LEVEL-2"},
+    {"op": "expect", "rollup": {"P": "LEVEL-3", "C": "LEVEL-2"}},
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-2"}},
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-4", "clientRollup": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-4"}},
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-1", "clientRollup": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-2"}},
+    {"op": "put", "id": "C", "parent": "P", "marking": "LEVEL-3", "clientRollup": "LEVEL-1"},
+    {"op": "expect", "rollup": {"P": "LEVEL-3", "C": "LEVEL-3"}}
+  ]
+}

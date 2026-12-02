@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "name": "06-delete-propagates",
+  "description": "Deleting a record that crossed deletes the copy; deleting one that never crossed sends nothing.",
+  "steps": [
+    {"op": "put", "id": "F-1", "marking": "LEVEL-1"},
+    {"op": "put", "id": "F-4", "marking": "LEVEL-4"},
+    {"op": "expect", "onTarget": {"F-1": {"marking": "LEVEL-1"}}, "absentOnTarget": ["F-4"], "lastAudit": {"F-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}, "F-4": {"outcome": "WITHHELD", "rule": "above-ceiling"}}},
+    {"op": "delete", "id": "F-1"},
+    {"op": "delete", "id": "F-4"},
+    {"op": "expect", "absentOnTarget": ["F-1", "F-4"], "lastAudit": {"F-1": {"outcome": "RECALLED", "rule": "deleted-at-source"}, "F-4": {"outcome": "WITHHELD", "rule": "above-ceiling"}}}
+  ]
+}

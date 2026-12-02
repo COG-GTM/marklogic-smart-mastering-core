@@ -1,0 +1,17 @@
+{
+  "synthetic": true,
+  "name": "05-raised-marking-recalled",
+  "description": "Raising a record above the ceiling, or placing a hold on it, removes the copy that already crossed; lowering it again sends it back.",
+  "steps": [
+    {"op": "put", "id": "E-1", "marking": "LEVEL-2"},
+    {"op": "put", "id": "E-2", "marking": "LEVEL-1"},
+    {"op": "expect", "onTarget": {"E-1": {"marking": "LEVEL-2"}, "E-2": {"marking": "LEVEL-1"}}, "lastAudit": {"E-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}, "E-2": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}},
+    {"op": "put", "id": "E-1", "marking": "LEVEL-3"},
+    {"op": "put", "id": "E-2", "marking": "LEVEL-1", "hold": true},
+    {"op": "expect", "absentOnTarget": ["E-1", "E-2"], "lastAudit": {"E-1": {"outcome": "RECALLED", "rule": "above-ceiling"}, "E-2": {"outcome": "RECALLED", "rule": "release-hold"}}},
+    {"op": "put", "id": "E-1", "marking": "LEVEL-4"},
+    {"op": "expect", "absentOnTarget": ["E-1"], "lastAudit": {"E-1": {"outcome": "RECALLED", "rule": "above-ceiling"}}, "auditAtLeast": {"E-1": 3}},
+    {"op": "put", "id": "E-1", "marking": "LEVEL-1"},
+    {"op": "expect", "onTarget": {"E-1": {"marking": "LEVEL-1"}}, "absentOnTarget": ["E-2"], "lastAudit": {"E-1": {"outcome": "RELEASED", "rule": "at-or-below-ceiling"}}}
+  ]
+}

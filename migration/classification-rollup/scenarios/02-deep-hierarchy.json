@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "name": "02-deep-hierarchy",
+  "description": "A change at the bottom of a ten-level chain reaches the top-level record; a side branch is not affected.",
+  "steps": [
+    {"op": "put", "id": "D0", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "D1", "parent": "D0", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D2", "parent": "D1", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D3", "parent": "D2", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D4", "parent": "D3", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D5", "parent": "D4", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D6", "parent": "D5", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D7", "parent": "D6", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D8", "parent": "D7", "marking": "LEVEL-1"},
+    {"op": "put", "id": "D9", "parent": "D8", "marking": "LEVEL-1"},
+    {"op": "put", "id": "SIDE", "parent": "D4", "marking": "LEVEL-2"},
+    {"op": "expect", "rollup": {"D0": "LEVEL-2", "D1": "LEVEL-2", "D2": "LEVEL-2", "D3": "LEVEL-2", "D4": "LEVEL-2", "D5": "LEVEL-1", "D6": "LEVEL-1", "D7": "LEVEL-1", "D8": "LEVEL-1", "D9": "LEVEL-1", "SIDE": "LEVEL-2"}},
+    {"op": "put", "id": "D9", "parent": "D8", "marking": "LEVEL-4"},
+    {"op": "expect", "rollup": {"D0": "LEVEL-4", "D1": "LEVEL-4", "D2": "LEVEL-4", "D3": "LEVEL-4", "D4": "LEVEL-4", "D5": "LEVEL-4", "D6": "LEVEL-4", "D7": "LEVEL-4", "D8": "LEVEL-4", "D9": "LEVEL-4", "SIDE": "LEVEL-2"}},
+    {"op": "put", "id": "D9", "parent": "D8", "marking": "LEVEL-1"},
+    {"op": "expect", "rollup": {"D0": "LEVEL-2", "D1": "LEVEL-2", "D2": "LEVEL-2", "D3": "LEVEL-2", "D4": "LEVEL-2", "D5": "LEVEL-1", "D6": "LEVEL-1", "D7": "LEVEL-1", "D8": "LEVEL-1", "D9": "LEVEL-1", "SIDE": "LEVEL-2"}}
+  ]
+}

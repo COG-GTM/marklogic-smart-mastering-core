@@ -1,0 +1,12 @@
+{
+  "synthetic": true,
+  "name": "09-unknown-marking-rejected",
+  "description": "A marking outside LEVEL-1..LEVEL-4 is rejected and changes nothing.",
+  "steps": [
+    {"op": "put", "id": "P", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "C", "parent": "P", "marking": "LEVEL-2"},
+    {"op": "put", "id": "C", "parent": "P", "marking": "LEVEL-9", "expectError": "ROLLUP-BADMARKING"},
+    {"op": "put", "id": "X", "parent": "P", "marking": "", "expectError": "ROLLUP-BADMARKING"},
+    {"op": "expect", "rollup": {"P": "LEVEL-2", "C": "LEVEL-2"}, "absent": ["X"]}
+  ]
+}

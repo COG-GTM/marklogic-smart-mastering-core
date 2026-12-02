@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "name": "04-child-removed-lowers-parent",
+  "description": "Removing the highest child lowers every ancestor; removing all children leaves the parent at its own marking.",
+  "steps": [
+    {"op": "put", "id": "TOP", "parent": null, "marking": "LEVEL-1"},
+    {"op": "put", "id": "MID", "parent": "TOP", "marking": "LEVEL-2"},
+    {"op": "put", "id": "LEAF-A", "parent": "MID", "marking": "LEVEL-4"},
+    {"op": "put", "id": "LEAF-B", "parent": "MID", "marking": "LEVEL-3"},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-4", "MID": "LEVEL-4"}},
+    {"op": "delete", "id": "LEAF-A"},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-3", "MID": "LEVEL-3", "LEAF-B": "LEVEL-3"}, "absent": ["LEAF-A"]},
+    {"op": "delete", "id": "LEAF-B"},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-2", "MID": "LEVEL-2"}, "absent": ["LEAF-A", "LEAF-B"]},
+    {"op": "delete", "id": "MID"},
+    {"op": "expect", "rollup": {"TOP": "LEVEL-1"}, "absent": ["MID"]}
+  ]
+}
