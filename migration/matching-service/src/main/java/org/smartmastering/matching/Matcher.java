@@ -288,6 +288,11 @@ public class Matcher {
       if (q.weight() >= threshold) out.add(List.of(q));
       else if (q.weight() < threshold) below.add(q);
     }
+    // The enumeration recurses once per rule in a combination.
+    if (below.size() > MAX_RULES_BELOW_THRESHOLD) {
+      throw new IllegalArgumentException("Match options have more than " + MAX_RULES_BELOW_THRESHOLD
+          + " scoring rules below the lowest threshold");
+    }
     filterForRequiredQueries(below, 0, threshold, List.of(), out, new int[] {MAX_COMBINATION_STEPS});
     return out;
   }
@@ -315,6 +320,8 @@ public class Matcher {
 
   /** Each combination becomes a clause of the match query, so their number bounds the size of that query. */
   static final int MAX_COMBINATIONS = 10_000;
+
+  static final int MAX_RULES_BELOW_THRESHOLD = 1_000;
 
   private static double weightOf(Weighted q) {
     return Double.isNaN(q.weight()) ? 1 : q.weight();
