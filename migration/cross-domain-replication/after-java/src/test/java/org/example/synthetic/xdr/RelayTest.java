@@ -152,6 +152,29 @@ class RelayTest extends TwoDomainsTestBase {
     }
 
     @Test
+    void aRelayLeavesARecordWhoseOlderChangeAnotherRelayHolds() throws Exception {
+        records.put("R-7", "Synthetic record R-7", "LEVEL-1", false, null);
+        records.put("R-7", "Synthetic record R-7 (edited)", "LEVEL-1", false, null);
+        domainATx.executeWithoutResult(status -> {
+            // another relay instance is busy with the first change
+            domainA.query("""
+                    SELECT seq FROM outbox WHERE seq = (SELECT MIN(seq) FROM outbox WHERE record_id = 'R-7')
+                       FOR UPDATE
+                    """, rs -> { });
+            try {
+                assertThat(java.util.concurrent.CompletableFuture.supplyAsync(relay::runOnce)
+                        .get(10, TimeUnit.SECONDS)).isZero();
+            } catch (Exception e) {
+                throw new AssertionError("the second relay did not leave the record alone", e);
+            }
+        });
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        drain();
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT title FROM record WHERE id = 'R-7'", String.class))
+                .isEqualTo("Synthetic record R-7 (edited)");
+    }
+
+    @Test
     void aRelayThatArrivesAfterAFailedAttemptWaitsForTheRetryTime() throws Exception {
         LINK.down();
         records.put("R-8", "Synthetic record R-8", "LEVEL-1", false, null);

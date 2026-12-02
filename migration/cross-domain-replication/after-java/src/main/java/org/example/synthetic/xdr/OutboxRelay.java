@@ -79,6 +79,14 @@ public class OutboxRelay {
             return false; // another relay instance has it, or has just tried it and scheduled the retry
         }
         long seq = rows.get(rows.size() - 1)[0];
+        // SKIP LOCKED can hand over the newer changes of a record while another relay instance
+        // still holds an older one. One relay per record: leave it and come back.
+        Integer pending = domainA.queryForObject(
+                "SELECT count(*) FROM outbox WHERE record_id = ? AND status = 'PENDING' AND seq <= ?",
+                Integer.class, recordId, seq);
+        if (pending == null || pending != rows.size()) {
+            return false;
+        }
         long attempts = rows.stream().mapToLong(r -> r[1]).max().orElse(0) + 1;
 
         SourceRecord record = domainA.query(
