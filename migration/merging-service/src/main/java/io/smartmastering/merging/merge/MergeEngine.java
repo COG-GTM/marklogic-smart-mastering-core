@@ -1026,12 +1026,18 @@ public class MergeEngine {
     return s != null && !s.isEmpty() && s.length() % 2 == 0 && s.matches("[0-9a-fA-F]+");
   }
 
+  private static final int MAX_OPTIONS_BYTES = 10 * 1024 * 1024;
+
   /** xdmp:zip-get(binary { $hex }, "merge-options.xml"). */
   public static Element unzipOptions(String hex) {
     try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(HexFormat.of().parseHex(hex)))) {
       for (ZipEntry entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
         if (entry.getName().equals("merge-options.xml")) {
-          return Xml.parse(new String(zip.readAllBytes(), StandardCharsets.UTF_8)).getDocumentElement();
+          byte[] bytes = zip.readNBytes(MAX_OPTIONS_BYTES + 1);
+          if (bytes.length > MAX_OPTIONS_BYTES) {
+            throw new IllegalStateException("merge-options.xml is larger than " + MAX_OPTIONS_BYTES + " bytes");
+          }
+          return Xml.parse(new String(bytes, StandardCharsets.UTF_8)).getDocumentElement();
         }
       }
       return null;
