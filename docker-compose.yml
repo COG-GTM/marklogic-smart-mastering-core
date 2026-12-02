@@ -5,12 +5,14 @@ services:
     image: ${MARKLOGIC_IMAGE:-progressofficial/marklogic-db:12.1.0-ubi-rootless-2.3.1}
     environment:
       MARKLOGIC_INIT: "true"
-      MARKLOGIC_ADMIN_USERNAME: ${MARKLOGIC_ADMIN_USERNAME:-admin}
-      MARKLOGIC_ADMIN_PASSWORD: ${MARKLOGIC_ADMIN_PASSWORD:-admin}
+      # Must match mlUsername/mlPassword in gradle.properties. Development-only credentials,
+      # which is why the ports below are published on the loopback interface only.
+      MARKLOGIC_ADMIN_USERNAME: admin
+      MARKLOGIC_ADMIN_PASSWORD: admin
     ports:
-      - "8000-8002:8000-8002"
+      - "127.0.0.1:8000-8002:8000-8002"
       # mlRestPort (8040) and mlTestRestPort (8042) from gradle.properties
-      - "8040-8042:8040-8042"
+      - "127.0.0.1:8040-8042:8040-8042"
     healthcheck:
       # Healthy once the image's startup script has finished initializing (it ends in "tail -f /dev/null")
       # and the admin user created by MARKLOGIC_INIT can authenticate against the Manage API.
