@@ -78,8 +78,9 @@ declare function rollup:on-upsert($uri as xs:string) as empty-sequence()
     fn:string($record/rec:marking),
     rollup:children($id)/rec:rollup-marking/fn:string()
   ))
+  let $pending := map:map()
   return (
-    rollup:write-rollup($record, $new-rollup),
+    map:put($pending, $id, $new-rollup),
     if (fn:exists($edge) and fn:deep-equal($old-parent-id, $parent-id)) then ()
     else
       xdmp:document-insert(rollup:edge-uri($uri),
@@ -90,11 +91,12 @@ declare function rollup:on-upsert($uri as xs:string) as empty-sequence()
         xdmp:default-permissions(), $EDGE-COLLECTION),
     (: re-parented: the previous parent no longer has this record under it :)
     if (fn:exists($old-parent-id) and fn:not($old-parent-id = $parent-id))
-    then rollup:recompute-upward($old-parent-id, (), ())
+    then rollup:recompute-upward($old-parent-id, $pending)
     else (),
     if (fn:exists($parent-id))
-    then rollup:recompute-upward($parent-id, $id, $new-rollup)
-    else ()
+    then rollup:recompute-upward($parent-id, $pending)
+    else (),
+    rollup:write-pending($pending)
   )
 };
 
@@ -106,22 +108,25 @@ declare function rollup:on-upsert($uri as xs:string) as empty-sequence()
 declare function rollup:on-delete($uri as xs:string) as empty-sequence()
 {
   let $edge := fn:doc(rollup:edge-uri($uri))/rollup:edge
+  let $pending := map:map()
   where fn:exists($edge)
   return (
     xdmp:document-delete(rollup:edge-uri($uri)),
-    $edge/rollup:parent-id/fn:string() ! rollup:recompute-upward(., (), ())
+    $edge/rollup:parent-id/fn:string() ! rollup:recompute-upward(., $pending),
+    rollup:write-pending($pending)
   )
 };
 
 (:
  : Recompute one ancestor and keep walking up while the value changes.
- : A statement does not see its own writes, so the value just computed for the
- : record below ($changed-id) is carried in $changed-rollup instead of re-read.
+ : A statement does not see its own writes, so the values computed so far are
+ : kept in $pending (record id -> rollup) and read from there. They are written
+ : once at the end: a move walks two chains that can meet at a shared ancestor,
+ : and two writes to one node in a statement are a conflict.
  :)
 declare function rollup:recompute-upward(
   $id as xs:string,
-  $changed-id as xs:string?,
-  $changed-rollup as xs:string?
+  $pending as map:map
 ) as empty-sequence()
 {
   let $uri := rollup:record-uri($id)
@@ -132,17 +137,22 @@ declare function rollup:recompute-upward(
     let $new-rollup := rollup:highest((
       fn:string($record/rec:marking),
       for $child in rollup:children($id)
-      return
-        if ($child/rec:id = $changed-id) then $changed-rollup
-        else $child/rec:rollup-marking/fn:string()
+      return (map:get($pending, fn:string($child/rec:id)), $child/rec:rollup-marking/fn:string())[1]
     ))
+    let $current := (map:get($pending, $id), $record/rec:rollup-marking/fn:string())[1]
     return
-      if ($record/rec:rollup-marking = $new-rollup) then ()
+      if ($current = $new-rollup) then ()
       else (
-        rollup:write-rollup($record, $new-rollup),
+        map:put($pending, $id, $new-rollup),
         $record/rec:parent-id[. ne ""]/fn:string()
-          ! rollup:recompute-upward(., $id, $new-rollup)
+          ! rollup:recompute-upward(., $pending)
       )
+};
+
+declare function rollup:write-pending($pending as map:map) as empty-sequence()
+{
+  for $id in map:keys($pending)
+  return rollup:write-rollup(fn:doc(rollup:record-uri($id))/rec:record, map:get($pending, $id))
 };
 
 declare function rollup:write-rollup(

@@ -14,6 +14,12 @@
     {"op": "put", "id": "MOVER", "parent": "SHARED", "marking": "LEVEL-3"},
     {"op": "expect", "rollup": {"ROOT": "LEVEL-3", "SHARED": "LEVEL-3", "BRANCH-A": "LEVEL-1", "BRANCH-B": "LEVEL-2"}},
     {"op": "put", "id": "MOVER", "parent": "ROOT", "marking": "LEVEL-3"},
-    {"op": "expect", "rollup": {"ROOT": "LEVEL-3", "SHARED": "LEVEL-2", "BRANCH-A": "LEVEL-1", "BRANCH-B": "LEVEL-2"}}
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-3", "SHARED": "LEVEL-2", "BRANCH-A": "LEVEL-1", "BRANCH-B": "LEVEL-2"}},
+    {"op": "put", "id": "MOVER", "parent": "BRANCH-A", "marking": "LEVEL-3"},
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-3", "SHARED": "LEVEL-3", "BRANCH-A": "LEVEL-3", "BRANCH-B": "LEVEL-2"}},
+    {"op": "put", "id": "MOVER", "parent": "BRANCH-B", "marking": "LEVEL-4"},
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-4", "SHARED": "LEVEL-4", "BRANCH-A": "LEVEL-1", "BRANCH-B": "LEVEL-4"}},
+    {"op": "put", "id": "MOVER", "parent": "BRANCH-A", "marking": "LEVEL-2"},
+    {"op": "expect", "rollup": {"ROOT": "LEVEL-2", "SHARED": "LEVEL-2", "BRANCH-A": "LEVEL-2", "BRANCH-B": "LEVEL-2"}}
   ]
 }
