@@ -110,7 +110,7 @@ public class SearchIndex {
       o.put("lower", term(Terms.lowerKey(l.text())));
       o.put("s1", term(Terms.s1Key(l.text())));
       String n = l.type() == 'b' ? null : Terms.numberKey(l.text());
-      if (n != null) o.put("num", n);
+      if (n != null) o.put("num", term(n));
     }
     // refresh=true makes the document searchable before the call returns, as a MarkLogic commit does.
     send("PUT", "/" + index + "/_doc/" + id(doc.uri()) + "?refresh=true", body, false);

@@ -67,7 +67,7 @@ public final class OpenSearchQueryBuilder {
         f.add(term("leaves.t", "n"));
         ObjectNode t = JSON.createObjectNode();
         ArrayNode nums = t.putArray("leaves.num");
-        numbers.forEach(nums::add);
+        numbers.forEach(n -> nums.add(SearchIndex.term(n)));
         f.add(obj("terms", t));
         alternatives.add(filterBool(f));
       }
@@ -125,7 +125,7 @@ public final class OpenSearchQueryBuilder {
       ObjectNode t = JSON.createObjectNode();
       if (cmp == IndexReference.Comparison.NUMERIC) {
         ArrayNode nums = t.putArray("leaves.num");
-        Terms.numberKeys(r.values()).forEach(nums::add);
+        Terms.numberKeys(r.values()).forEach(n -> nums.add(SearchIndex.term(n)));
       } else {
         String field = switch (cmp) {
           case CASE_AND_DIACRITIC_INSENSITIVE -> "leaves.s1";
