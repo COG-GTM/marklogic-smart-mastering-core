@@ -16,7 +16,8 @@ python3 .github/scripts/summarize-test-results.py
 ```
 
 The `Baseline tests` GitHub Actions workflow runs the same commands. To run against another MarkLogic version,
-set `MARKLOGIC_IMAGE`, for example `MARKLOGIC_IMAGE=progressofficial/marklogic-db:latest-11 docker compose up -d --wait`.
+remove the existing container and its database volume with `docker compose down -v`, then set `MARKLOGIC_IMAGE`,
+for example `MARKLOGIC_IMAGE=progressofficial/marklogic-db:latest-11 docker compose up -d --wait`.
 
 ## Environment of the recorded run
 
