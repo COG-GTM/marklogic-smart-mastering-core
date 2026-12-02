@@ -120,8 +120,9 @@ public class OutboxRelay {
         } catch (RuntimeException e) {
             long delayMs = Math.min(retryMaxMs, retryMinMs << Math.min(attempts - 1, 20));
             domainA.update("""
-                    UPDATE outbox SET attempts = ?, last_error = ?, last_attempt_at = clock_timestamp(),
-                           next_attempt_at = clock_timestamp() + (? * interval '1 millisecond')
+                    UPDATE outbox SET attempts = ?, last_error = ?, last_attempt_at = t.now,
+                           next_attempt_at = t.now + (? * interval '1 millisecond')
+                      FROM (SELECT clock_timestamp() AS now) t
                      WHERE record_id = ? AND status = 'PENDING' AND seq <= ?
                     """, attempts, String.valueOf(e.getMessage()), delayMs, recordId, seq);
             log.info("delivery of {} failed (attempt {}), retrying in {} ms", recordId, attempts, delayMs);
