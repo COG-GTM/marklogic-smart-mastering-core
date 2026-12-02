@@ -122,6 +122,7 @@ class ExtractorTest {
     assertReject(run(xml("4.xml", "<r id=\"A\"><n>1</n><n>2</n></r>")), Extractor.CARDINALITY, "n", "2 values");
     assertReject(run(json("5.json", "{\"r\":{\"id\":\"A\",\"n\":{\"v\":1}}}")), Extractor.SHAPE_MISMATCH, "n", "{v}");
     assertReject(run(json("6.json", "{\"r\":{\"id\":\"A\",\"story\":{\"v\":1}}}")), Extractor.SHAPE_MISMATCH, "story", "{v}");
+    assertReject(run(json("6b.json", "{\"r\":{\"id\":\"A\",\"story\":{\"#text\":null}}}")), Extractor.SHAPE_MISMATCH, "story", "{#text}");
     assertReject(run(xml("7.xml", "<r id=\"A\"><id>B</id></r>")), Extractor.AMBIGUOUS_SOURCE, "ref", null);
     assertThat(run(json("8.json", "{\"r\":{\"id\":\"A\",\"n\":[5]}}")).record().columns()).containsEntry("n", 5L);
   }

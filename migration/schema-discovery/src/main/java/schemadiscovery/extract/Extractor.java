@@ -229,7 +229,7 @@ public final class Extractor {
         continue;
       }
       List<DocNode> text = n.kind == DocNode.Kind.OBJECT ? n.childrenNamed("#text") : List.of();
-      if (text.size() == 1) {
+      if (text.size() == 1 && text.get(0).kind == DocNode.Kind.STRING) {
         out.add(text.get(0).text);
       } else {
         rejects.add(new Reject(SHAPE_MISMATCH, field.name(), path, describe(n),
