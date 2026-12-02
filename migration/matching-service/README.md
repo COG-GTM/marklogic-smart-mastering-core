@@ -104,7 +104,8 @@ mvn spring-boot:run           # service on 8080
 ```
 
 Configuration (environment variables, defaults in `application.properties`): `MATCHING_DB_URL`,
-`MATCHING_DB_USER`, `MATCHING_DB_PASSWORD`, `MATCHING_OPENSEARCH_URL`, `MATCHING_BIND_ADDRESS`. The compose file
+`MATCHING_DB_USER`, `MATCHING_DB_PASSWORD`, `MATCHING_OPENSEARCH_URL`, `MATCHING_BIND_ADDRESS`. Request bodies are limited to 10 MB
+(`matching.max-request-bytes`) and must carry a `Content-Length`. The compose file
 and the defaults are for local development only: OpenSearch runs with its security plugin disabled and the
 service has no authentication of its own. For that reason the service and both compose ports listen on
 `127.0.0.1` only; set `MATCHING_BIND_ADDRESS` to expose the service once it sits behind access control.
@@ -228,7 +229,9 @@ against a running MarkLogic server.
     (`LINDSEY` / `LYNDSI` / `LYNDSEY`) behave as the suites expect.
 11. **Dictionary creation.** MarkLogic builds a missing dictionary in a spawned task from a range-index
     lexicon, and builds an empty one when the index does not exist. Here it is built synchronously while the
-    options are saved, from all stored values of the property, index or not.
+    options are saved, from all stored values of the property, index or not, in documents of the format the
+    reference names (XML elements or JSON properties). As in MarkLogic, a dictionary is not updated when
+    documents change or are deleted afterwards.
 12. **`thsr:expand` (thesaurus).** Replaced by an or-query of the original value query and one query for all
     synonyms, both with the expand weight. Because the score adds every weight inside a satisfied boost query, a
     synonym match adds twice the expand weight here. *Unverified* what query shape `thsr:expand` produces and

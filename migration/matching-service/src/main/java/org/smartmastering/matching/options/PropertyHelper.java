@@ -27,6 +27,10 @@ public final class PropertyHelper {
     return options;
   }
 
+  public boolean json() {
+    return json;
+  }
+
   public Element propertyDef(String propertyName) {
     for (Element p : Xml.children(Xml.child(options, "property-defs"), "property")) {
       if (propertyName.equals(p.getAttribute("name"))) return p;

@@ -68,9 +68,10 @@ public class DocumentStore {
     jdbc.query("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", rs -> { }, uri);
   }
 
-  /** cts:values over an element or JSON property reference: the distinct values of every node with that name. */
-  public List<String> values(String name) {
-    return jdbc.queryForList("SELECT DISTINCT value FROM document_values WHERE name = ? ORDER BY value",
-        String.class, name);
+  /** cts:values over an element or JSON property reference: the distinct values of every
+   * element (XML documents) or property (JSON documents) with that name. */
+  public List<String> values(String name, boolean json) {
+    return jdbc.queryForList("SELECT DISTINCT v.value FROM document_values v JOIN documents d ON d.uri = v.uri "
+        + "WHERE v.name = ? AND d.format = ? ORDER BY v.value", String.class, name, json ? "json" : "xml");
   }
 }

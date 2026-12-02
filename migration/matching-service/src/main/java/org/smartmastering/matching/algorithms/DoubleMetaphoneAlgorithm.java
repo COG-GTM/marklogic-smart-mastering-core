@@ -61,11 +61,14 @@ public class DoubleMetaphoneAlgorithm implements MatchAlgorithm {
     for (Element d : Xml.children(expand, "dictionary")) {
       String uri = d.getTextContent();
       if (dictionaries.exists(uri)) continue;
-      Set<String> names = new LinkedHashSet<>();
-      for (IndexReference ref : helper.references(propertyName)) names.add(ref.name());
-      if (names.isEmpty() && helper.name(propertyName) != null) names.add(helper.name(propertyName));
       Set<String> words = new LinkedHashSet<>();
-      for (String name : names) words.addAll(documents.values(name));
+      List<IndexReference> references = helper.references(propertyName);
+      for (IndexReference ref : references) {
+        words.addAll(documents.values(ref.name(), ref.kind() != IndexReference.Kind.ELEMENT));
+      }
+      if (references.isEmpty() && helper.name(propertyName) != null) {
+        words.addAll(documents.values(helper.name(propertyName), helper.json()));
+      }
       dictionaries.save(uri, words);
     }
   }

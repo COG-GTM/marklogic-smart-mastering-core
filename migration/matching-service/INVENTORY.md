@@ -136,7 +136,7 @@ everywhere.
 | Built-in | Used for | Replacement |
 |---|---|---|
 | `spell:suggest($dictionary, $value, <distance-threshold>)` | Similar-sounding words | `SpellSuggest.suggest`: Apache Commons Codec `DoubleMetaphone` keys plus Levenshtein distance. **Approximated** |
-| `spell:make-dictionary(cts:values($reference))` | Build a dictionary from the values of a property | `DictionaryStore.save(uri, DocumentStore.values(name))` (tables `dictionaries`, `dictionary_words`, `document_values`) |
+| `spell:make-dictionary(cts:values($reference))` | Build a dictionary from the values of a property | `DictionaryStore.save(uri, DocumentStore.values(name, json))` (tables `dictionaries`, `dictionary_words`, `document_values`) |
 | `cts:values`, `cts:element-reference($qname, "collation=...")`, `cts:reference-parse`, `fn:default-collation` | Read a value lexicon (requires a range index) | `SELECT DISTINCT value FROM document_values WHERE name = ?`; no index required |
 | `fn:doc-available($dictionary)` | Build only once | `DictionaryStore.exists` |
 | `xdmp:spawn-function(..., update-auto-commit)`, `fn:function-lookup(xs:QName("xdmp:document-insert"), 4)` | Write the dictionary from a task-server task | Written synchronously while the options are saved |
