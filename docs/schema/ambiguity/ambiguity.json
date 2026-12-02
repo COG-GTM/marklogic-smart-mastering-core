@@ -6,12 +6,12 @@
   "fields_unstructured": 4,
   "fields_container": 136,
   "fields_no_value_in_samples": 19,
-  "findings": 576,
-  "findings_needing_human_decision": 157,
+  "findings": 577,
+  "findings_needing_human_decision": 158,
   "by_kind": {
    "type_varies": {
-    "findings": 0,
-    "human": 0
+    "findings": 1,
+    "human": 1
    },
    "nesting_varies": {
     "findings": 1,
@@ -1062,6 +1062,17 @@
    "human_decision": "yes",
    "decision": "OD-14",
    "why_human": "named as a match/merge property in an options sample"
+  },
+  {
+   "kind": "type_varies",
+   "doc_type": "content",
+   "field": "json: envelope/instance/MDM/Person/PersonType/ArrayOfVariousThings",
+   "structure": "structured",
+   "evidence": "json: boolean in 2 file(s) [customizing-collections/doc1.json; merging-json/doc1.json]; number in 2 file(s) [customizing-collections/doc1.json; merging-json/doc1.json]; string in 5 file(s) [customizing-collections/doc1.json; customizing-collections/doc2.json; merging-json/doc1.json (+2 more)]",
+   "options": "(a) keep the raw value in JSONB and cast when querying; (b) normalise to one type in the loader and reject what does not cast; (c) keep raw plus a typed, nullable search field",
+   "human_decision": "yes",
+   "decision": "OD-14",
+   "why_human": ""
   },
   {
    "kind": "presence_varies",

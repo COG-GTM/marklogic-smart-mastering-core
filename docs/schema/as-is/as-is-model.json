@@ -690,10 +690,10 @@
    {
     "path": "$",
     "types": "object",
-    "cardinality": "1..0",
-    "max_observed": 0,
-    "docs": 0,
-    "occurrences": 0
+    "cardinality": "1",
+    "max_observed": 1,
+    "docs": 24,
+    "occurrences": 24
    },
    {
     "path": "$/envelope",
@@ -1892,7 +1892,7 @@
    {
     "path": "es:envelope/es:triples/sem:triple/sem:object/@datatype",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 6,
     "occurrences": 12
@@ -2622,10 +2622,10 @@
    {
     "path": "$",
     "types": "object",
-    "cardinality": "1..0",
-    "max_observed": 0,
-    "docs": 0,
-    "occurrences": 0
+    "cardinality": "1",
+    "max_observed": 1,
+    "docs": 13,
+    "occurrences": 13
    },
    {
     "path": "$/info",
@@ -5448,10 +5448,10 @@
    {
     "path": "$",
     "types": "object",
-    "cardinality": "1..0",
-    "max_observed": 0,
-    "docs": 0,
-    "occurrences": 0
+    "cardinality": "1",
+    "max_observed": 1,
+    "docs": 7,
+    "occurrences": 7
    },
    {
     "path": "$/options",
@@ -6186,7 +6186,7 @@
    {
     "path": "matcher:options/matcher:thresholds/matcher:threshold/@action",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 22,
     "occurrences": 44
@@ -6210,7 +6210,7 @@
    {
     "path": "matcher:options/matcher:collections/matcher:content/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -6356,10 +6356,10 @@
    {
     "path": "$",
     "types": "object",
-    "cardinality": "1..0",
-    "max_observed": 0,
-    "docs": 0,
-    "occurrences": 0
+    "cardinality": "1",
+    "max_observed": 1,
+    "docs": 9,
+    "occurrences": 9
    },
    {
     "path": "$/options",
@@ -7030,7 +7030,7 @@
    {
     "path": "merging:options/merging:property-defs/merging:property/@namespace",
     "types": "empty|string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 36,
     "occurrences": 129
@@ -7038,7 +7038,7 @@
    {
     "path": "merging:options/merging:property-defs/merging:property/@localname",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 36,
     "occurrences": 129
@@ -7070,7 +7070,7 @@
    {
     "path": "merging:options/merging:merging/merging:merge/@property-name",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 36,
     "occurrences": 131
@@ -7094,7 +7094,7 @@
    {
     "path": "merging:options/merging:merging/merging:merge/@max-values",
     "types": "integer",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 36,
     "occurrences": 98
@@ -7238,7 +7238,7 @@
    {
     "path": "merging:options/merging:merging/merging:merge/@algorithm-ref",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 23,
     "occurrences": 42
@@ -7278,7 +7278,7 @@
    {
     "path": "merging:options/merging:collections/merging:dictionary/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7286,7 +7286,7 @@
    {
     "path": "merging:options/merging:collections/merging:merged/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7294,7 +7294,7 @@
    {
     "path": "merging:options/merging:collections/merging:model-mapper/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7302,7 +7302,7 @@
    {
     "path": "merging:options/merging:collections/merging:notification/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7310,7 +7310,7 @@
    {
     "path": "merging:options/merging:collections/merging:archived/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7318,7 +7318,7 @@
    {
     "path": "merging:options/merging:collections/merging:auditing/@none",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 1,
     "occurrences": 1
@@ -7502,7 +7502,7 @@
    {
     "path": "merging:options/merging:property-defs/merging:property/@path",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 5,
     "occurrences": 9
@@ -7526,7 +7526,7 @@
    {
     "path": "merging:options/merging:triple-merge/@namespace",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 2,
     "occurrences": 2
@@ -7614,7 +7614,7 @@
    {
     "path": "merging:options/merging:merging/merging:merge/@default",
     "types": "boolean",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 3,
     "occurrences": 3
@@ -7622,7 +7622,7 @@
    {
     "path": "merging:options/merging:merging/merging:merge/@strategy",
     "types": "string",
-    "cardinality": "1",
+    "cardinality": "0..1",
     "max_observed": 1,
     "docs": 3,
     "occurrences": 3
@@ -7632,10 +7632,10 @@
    {
     "path": "$",
     "types": "object",
-    "cardinality": "1..0",
-    "max_observed": 0,
-    "docs": 0,
-    "occurrences": 0
+    "cardinality": "1",
+    "max_observed": 1,
+    "docs": 42,
+    "occurrences": 42
    },
    {
     "path": "$/organization",

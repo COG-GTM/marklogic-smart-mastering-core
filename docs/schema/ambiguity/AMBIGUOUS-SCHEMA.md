@@ -8,7 +8,7 @@ A field is listed when the 213 sample documents or the code disagree about it. O
 
 | kind | findings | need a human decision | options for the target model |
 |---|---|---|---|
-| type_varies | 0 | 0 | (a) keep the raw value in JSONB and cast when querying; (b) normalise to one type in the loader and reject what does not cast; (c) keep raw plus a typed, nullable search field |
+| type_varies | 1 | 1 | (a) keep the raw value in JSONB and cast when querying; (b) normalise to one type in the loader and reject what does not cast; (c) keep raw plus a typed, nullable search field |
 | nesting_varies | 1 | 1 | (a) JSONB keeps both shapes, readers must handle both; (b) normalise to the container shape in the loader |
 | format_varies | 11 | 11 | (a) keep the string as loaded; (b) normalise in the loader to one lexical form (ISO-8601 for dates); (c) keep raw and add a normalised search field |
 | cardinality_varies | 28 | 1 | (a) always store as an array in JSONB and multi-valued in OpenSearch (default, lossless); (b) enforce a single value and fail on more |
@@ -23,7 +23,7 @@ A field is listed when the 213 sample documents or the code disagree about it. O
 | sample_not_in_code | 21 | 0 | (a) carry in the JSONB payload, not modelled as a column (default); (b) drop at load |
 | instance_field_not_in_options | 18 | 0 | entity body field that no options sample names as a match or merge property: (a) carry in JSONB and index dynamically (default); (b) promote to a typed column / explicit OpenSearch field per entity type |
 
-Total: 576 findings, 157 need a human decision.
+Total: 577 findings, 158 need a human decision.
 
 ## Structured vs unstructured
 
@@ -47,11 +47,13 @@ Unstructured fields (candidates for extraction):
 | raw_record | json: organization/offices/address | 74 | 63 | 9 | 20 | 489 Beach Place, Mulberry, Federated States Of Micronesia, 3 |
 | raw_record | json: org/missionStatement | 20 | 584 | 91 | 20 | Deserunt deserunt duis sint voluptate sit id est velit sunt  |
 
-## Type varies between documents (`type_varies`): 0
+## Type varies between documents (`type_varies`): 1
 
 Options: (a) keep the raw value in JSONB and cast when querying; (b) normalise to one type in the loader and reject what does not cast; (c) keep raw plus a typed, nullable search field
 
-None found.
+| doc type / family | field | structure | evidence | human decision |
+|---|---|---|---|---|
+| content | json: envelope/instance/MDM/Person/PersonType/ArrayOfVariousThings | structured | json: boolean in 2 file(s) [customizing-collections/doc1.json; merging-json/doc1.json]; number in 2 file(s) [customizing-collections/doc1.json; merging-json/doc1.json]; string in 5 file(s) [customizing-collections/doc1.json; customizing-collections/doc2.json; merging-json/doc1.json (+2 more)] | yes OD-14 |
 
 ## Leaf in some documents, container in others (`nesting_varies`): 1
 

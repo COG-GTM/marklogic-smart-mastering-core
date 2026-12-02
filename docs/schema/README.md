@@ -196,11 +196,11 @@ flowchart TD
   q4 -- no --> h3[shape known from code only<br/>needs production data OD-18]
 ```
 
-576 findings, 157 need a human decision:
+577 findings, 158 need a human decision:
 
 | kind | findings | need a human decision |
 |---|---|---|
-| type_varies | 0 | 0 |
+| type_varies | 1 | 1 |
 | nesting_varies | 1 | 1 |
 | format_varies | 11 | 11 |
 | cardinality_varies | 28 | 1 |

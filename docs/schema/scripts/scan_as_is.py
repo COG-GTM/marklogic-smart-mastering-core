@@ -539,7 +539,7 @@ class Shape:
             self.count(path + "/" + name, len(ks), doc)
             for k in ks:
                 self.add_xml(k, path + "/" + name, doc)
-        self._seen_children(path, set(names), doc)
+        self._seen_children(path, set(names) | {"@" + qn(k) for k in el.attrib}, doc)
 
     def add_json(self, v, path, doc):
         if isinstance(v, dict):
@@ -580,7 +580,7 @@ class Shape:
                 for cpath, c in self.paths.items():
                     if cpath.startswith(path + "/") and "/" not in cpath[len(path) + 1:]:
                         name = cpath[len(path) + 1:]
-                        if not name.startswith("@") and name not in cs:
+                        if name not in cs:
                             c["min"] = 0
         out = []
         for path, p in self.paths.items():
@@ -664,7 +664,7 @@ def scan_samples():
                 entry["doc_type"] = classify_json(d, p)
                 entry["root"] = next(iter(d)) if isinstance(d, dict) and d else ""
                 sh = shapes[(entry["doc_type"], "json")]
-                sh.docs += 1; sh.add_json(d, "$", p)
+                sh.docs += 1; sh.count("$", 1, p); sh.add_json(d, "$", p)
                 def trip(v):
                     if isinstance(v, dict):
                         if "predicate" in v and "subject" in v:

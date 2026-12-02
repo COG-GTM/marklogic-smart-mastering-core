@@ -196,7 +196,7 @@ erDiagram
 | es:envelope/es:triples/sem:triple/sem:subject | string | 1 | 6 | 18 |
 | es:envelope/es:triples/sem:triple/sem:predicate | string | 1 | 6 | 18 |
 | es:envelope/es:triples/sem:triple/sem:object | integer\|string | 1 | 6 | 18 |
-| es:envelope/es:triples/sem:triple/sem:object/@datatype | string | 1 | 6 | 12 |
+| es:envelope/es:triples/sem:triple/sem:object/@datatype | string | 0..1 | 6 | 12 |
 | es:envelope/es:instance/MDM/Manager | element | 0..1 | 1 | 1 |
 | es:envelope/es:instance/MDM/Manager/ManagerType | element | 1 | 1 | 1 |
 | es:envelope/es:instance/MDM/Manager/ManagerType/ManagerName | element | 1 | 1 | 1 |
@@ -294,7 +294,7 @@ erDiagram
 
 | path | types observed | cardinality | files | occurrences |
 |---|---|---|---|---|
-| $ | object | 1..0 | 0 | 0 |
+| $ | object | 1 | 24 | 24 |
 | $/envelope | object | 1 | 24 | 24 |
 | $/envelope/headers | object | 1 | 24 | 24 |
 | $/envelope/headers/id | string | 0..n | 15 | 24 |
@@ -546,10 +546,10 @@ Locked by:
 | matcher:options/matcher:thresholds/matcher:threshold | empty | 1..n | 22 | 63 |
 | matcher:options/matcher:thresholds/matcher:threshold/@above | integer | 1 | 22 | 63 |
 | matcher:options/matcher:thresholds/matcher:threshold/@label | string | 1 | 22 | 63 |
-| matcher:options/matcher:thresholds/matcher:threshold/@action | string | 1 | 22 | 44 |
+| matcher:options/matcher:thresholds/matcher:threshold/@action | string | 0..1 | 22 | 44 |
 | matcher:options/matcher:tuning | element | 1 | 22 | 22 |
 | matcher:options/matcher:tuning/matcher:max-scan | integer | 1 | 22 | 22 |
-| matcher:options/matcher:collections/matcher:content/@none | boolean | 1 | 1 | 1 |
+| matcher:options/matcher:collections/matcher:content/@none | boolean | 0..1 | 1 | 1 |
 | matcher:options/matcher:property-defs/matcher:property/cts:element-reference | element | 0..1 | 3 | 6 |
 | matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:namespace-uri | empty | 1 | 3 | 6 |
 | matcher:options/matcher:property-defs/matcher:property/cts:element-reference/cts:localname | string | 1 | 3 | 6 |
@@ -574,7 +574,7 @@ Locked by:
 
 | path | types observed | cardinality | files | occurrences |
 |---|---|---|---|---|
-| $ | object | 1..0 | 0 | 0 |
+| $ | object | 1 | 7 | 7 |
 | $/options | object | 1 | 7 | 7 |
 | $/options/propertyDefs | object | 1 | 7 | 7 |
 | $/options/propertyDefs/property | array(empty)\|object | 0..n | 4 | 25 |
@@ -666,15 +666,15 @@ Read by:
 | merging:options/merging:match-options | string | 1 | 36 | 36 |
 | merging:options/merging:property-defs | element | 1 | 36 | 36 |
 | merging:options/merging:property-defs/merging:property | empty | 2..n | 36 | 138 |
-| merging:options/merging:property-defs/merging:property/@namespace | empty\|string | 1 | 36 | 129 |
-| merging:options/merging:property-defs/merging:property/@localname | string | 1 | 36 | 129 |
+| merging:options/merging:property-defs/merging:property/@namespace | empty\|string | 0..1 | 36 | 129 |
+| merging:options/merging:property-defs/merging:property/@localname | string | 0..1 | 36 | 129 |
 | merging:options/merging:property-defs/merging:property/@name | string | 1 | 36 | 138 |
 | merging:options/merging:merging | element | 1 | 36 | 36 |
 | merging:options/merging:merging/merging:merge | element\|empty | 2..n | 36 | 134 |
-| merging:options/merging:merging/merging:merge/@property-name | string | 1 | 36 | 131 |
+| merging:options/merging:merging/merging:merge/@property-name | string | 0..1 | 36 | 131 |
 | merging:options/merging:merging/merging:merge/merging:source-ref | empty | 0..1 | 32 | 32 |
 | merging:options/merging:merging/merging:merge/merging:source-ref/@document-uri | string | 1 | 32 | 32 |
-| merging:options/merging:merging/merging:merge/@max-values | integer | 1 | 36 | 98 |
+| merging:options/merging:merging/merging:merge/@max-values | integer | 0..1 | 36 | 98 |
 | merging:options/merging:merging/merging:merge/merging:double-metaphone | element | 0..1 | 31 | 45 |
 | merging:options/merging:merging/merging:merge/merging:double-metaphone/merging:distance-threshold | integer | 1 | 31 | 45 |
 | merging:options/merging:merging/merging:merge/merging:synonyms-support | boolean | 0..1 | 31 | 31 |
@@ -692,17 +692,17 @@ Read by:
 | merging:options/merging:collections/merging:notification | empty\|string | 1..n | 3 | 4 |
 | merging:options/merging:collections/merging:archived | empty\|string | 1..n | 3 | 4 |
 | merging:options/merging:collections/merging:auditing | empty\|string | 1..n | 3 | 4 |
-| merging:options/merging:merging/merging:merge/@algorithm-ref | string | 1 | 23 | 42 |
+| merging:options/merging:merging/merging:merge/@algorithm-ref | string | 0..1 | 23 | 42 |
 | merging:options/merging:merging/merging:merge/merging:source-weights | element | 0..1 | 18 | 29 |
 | merging:options/merging:merging/merging:merge/merging:source-weights/merging:source | empty | 1..n | 18 | 31 |
 | merging:options/merging:merging/merging:merge/merging:source-weights/merging:source/@name | string | 1 | 18 | 31 |
 | merging:options/merging:merging/merging:merge/merging:source-weights/merging:source/@weight | integer | 1 | 18 | 31 |
-| merging:options/merging:collections/merging:dictionary/@none | boolean | 1 | 1 | 1 |
-| merging:options/merging:collections/merging:merged/@none | boolean | 1 | 1 | 1 |
-| merging:options/merging:collections/merging:model-mapper/@none | boolean | 1 | 1 | 1 |
-| merging:options/merging:collections/merging:notification/@none | boolean | 1 | 1 | 1 |
-| merging:options/merging:collections/merging:archived/@none | boolean | 1 | 1 | 1 |
-| merging:options/merging:collections/merging:auditing/@none | boolean | 1 | 1 | 1 |
+| merging:options/merging:collections/merging:dictionary/@none | boolean | 0..1 | 1 | 1 |
+| merging:options/merging:collections/merging:merged/@none | boolean | 0..1 | 1 | 1 |
+| merging:options/merging:collections/merging:model-mapper/@none | boolean | 0..1 | 1 | 1 |
+| merging:options/merging:collections/merging:notification/@none | boolean | 0..1 | 1 | 1 |
+| merging:options/merging:collections/merging:archived/@none | boolean | 0..1 | 1 | 1 |
+| merging:options/merging:collections/merging:auditing/@none | boolean | 0..1 | 1 | 1 |
 | merging:options/merging:algorithms/merging:collections | element | 0..1 | 1 | 1 |
 | merging:options/merging:algorithms/merging:collections/merging:on-merge | empty | 1 | 1 | 1 |
 | merging:options/merging:algorithms/merging:collections/merging:on-merge/@function | string | 1 | 1 | 1 |
@@ -725,10 +725,10 @@ Read by:
 | merging:options/merging:algorithms/merging:algorithm/@namespace | empty\|string | 1 | 11 | 14 |
 | merging:options/merging:algorithms/merging:algorithm/@at | empty\|string | 1 | 11 | 14 |
 | merging:options/merging:merging/merging:merge/merging:go-high | boolean | 0..1 | 6 | 6 |
-| merging:options/merging:property-defs/merging:property/@path | string | 1 | 5 | 9 |
+| merging:options/merging:property-defs/merging:property/@path | string | 0..1 | 5 | 9 |
 | merging:options/merging:triple-merge | element | 0..1 | 3 | 3 |
 | merging:options/merging:triple-merge/@function | string | 1 | 3 | 3 |
-| merging:options/merging:triple-merge/@namespace | string | 1 | 2 | 2 |
+| merging:options/merging:triple-merge/@namespace | string | 0..1 | 2 | 2 |
 | merging:options/merging:triple-merge/@at | string | 1 | 3 | 3 |
 | merging:options/merging:triple-merge/merging:some-param | integer | 1 | 3 | 3 |
 | merging:options/merging:merging/merging:merge-strategy | element | 0..1 | 3 | 3 |
@@ -739,8 +739,8 @@ Read by:
 | merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source | empty | 1 | 3 | 3 |
 | merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source/@name | string | 1 | 3 | 3 |
 | merging:options/merging:merging/merging:merge-strategy/merging:source-weights/merging:source/@weight | integer | 1 | 3 | 3 |
-| merging:options/merging:merging/merging:merge/@default | boolean | 1 | 3 | 3 |
-| merging:options/merging:merging/merging:merge/@strategy | string | 1 | 3 | 3 |
+| merging:options/merging:merging/merging:merge/@default | boolean | 0..1 | 3 | 3 |
+| merging:options/merging:merging/merging:merge/@strategy | string | 0..1 | 3 | 3 |
 
 </details>
 
@@ -748,7 +748,7 @@ Read by:
 
 | path | types observed | cardinality | files | occurrences |
 |---|---|---|---|---|
-| $ | object | 1..0 | 0 | 0 |
+| $ | object | 1 | 9 | 9 |
 | $/options | object | 1 | 9 | 9 |
 | $/options/matchOptions | string | 1 | 9 | 9 |
 | $/options/propertyDefs | object | 1 | 9 | 9 |
@@ -1017,7 +1017,7 @@ Read by:
 
 | path | types observed | cardinality | files | occurrences |
 |---|---|---|---|---|
-| $ | object | 1..0 | 0 | 0 |
+| $ | object | 1 | 13 | 13 |
 | $/info | object | 1 | 13 | 13 |
 | $/info/title | string | 1 | 13 | 13 |
 | $/info/version | string | 1 | 13 | 13 |
@@ -1469,7 +1469,7 @@ Files under `examples/*/data` and CSV test data that are not yet wrapped in an e
 
 | path | types observed | cardinality | files |
 |---|---|---|---|
-| $ | object | 1..0 | 0 |
+| $ | object | 1 | 42 |
 | $/organization | object | 0..1 | 20 |
 | $/organization/orgName | string | 1 | 20 |
 | $/organization/type | string | 1 | 20 |

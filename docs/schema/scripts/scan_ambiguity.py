@@ -358,7 +358,8 @@ def main():
             ty = fl.types[fmt]
             # a field with any plain string value is a string; only conflicting non-string types count
             strict = {t: fs for t, fs in ty.items() if not t.startswith("string")}
-            if len(strict) > 1 and len(strict) == len(ty):
+            native = {t.split("(")[0] for t in ty} if fmt == "json" else set()
+            if len(native) > 1 or (len(strict) > 1 and len(strict) == len(ty)):
                 add("type_varies", fl, key, "%s: " % fmt + "; ".join("%s in %d file(s) [%s]" % (t, len(fs), ex(fs)) for t, fs in sorted(ty.items())))
             sh = fl.shape[fmt]
             if len(sh) > 1 and (fl.types[fmt] or len(sh["leaf"] - fl.empty[fmt])):
