@@ -22,6 +22,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 public class RecordService {
     private static final int MAX_ATTEMPTS = 5;
     private static final long STRUCTURE_LOCK = 7_301_001L;
+    private static final int ID_LOCK_SPACE = 7_301;
 
     private final JdbcTemplate jdbc;
     private final TransactionTemplate tx;
@@ -41,6 +42,7 @@ public class RecordService {
             throw new RollupException("ROLLUP-CYCLE", "Record " + id + " would be its own ancestor");
         }
         return withRetry(() -> tx.execute(status -> {
+            lockIds(id, parent);
             List<Optional<String>> existing = jdbc.query(
                     "SELECT parent_id FROM record WHERE id = ? FOR UPDATE",
                     (rs, n) -> Optional.ofNullable(rs.getString(1)), id);
@@ -70,6 +72,7 @@ public class RecordService {
     /** Children of a deleted record are kept and become top-level records. */
     public boolean delete(String id) {
         return withRetry(() -> tx.execute(status -> {
+            lockIds(id);
             List<Optional<String>> existing = jdbc.query(
                     "SELECT parent_id FROM record WHERE id = ? FOR UPDATE",
                     (rs, n) -> Optional.ofNullable(rs.getString(1)), id);
@@ -136,6 +139,17 @@ public class RecordService {
             first = false;
             id = row.get(0)[0];
         }
+    }
+
+    /**
+     * A row lock cannot be taken on a record that does not exist yet, so writers that create
+     * the same record, or a record and its parent, at the same moment would not see each other.
+     * These locks are on the ids themselves, as a MarkLogic URI lock is. Later statements of
+     * the transaction then see what the other writer committed.
+     */
+    private void lockIds(String... ids) {
+        java.util.Arrays.stream(ids).filter(Objects::nonNull).distinct().sorted().forEach(id ->
+                jdbc.query("SELECT pg_advisory_xact_lock(?, hashtext(?))", rs -> { }, ID_LOCK_SPACE, id));
     }
 
     private boolean hasChildren(String id) {
