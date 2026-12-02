@@ -93,6 +93,12 @@ class RelayTest extends TwoDomainsTestBase {
         target.upsert(12, "R-2", "Synthetic record R-2 (released again)", "LEVEL-1");
         assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT source_seq FROM record WHERE id = 'R-2'", Long.class))
                 .isEqualTo(12L);
+
+        // a recall that carries the same sequence number as the release it undoes still removes the copy
+        target.delete(12, "R-2");
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        target.upsert(12, "R-2", "Synthetic record R-2 (released again)", "LEVEL-1");
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
     }
 
     @Test
