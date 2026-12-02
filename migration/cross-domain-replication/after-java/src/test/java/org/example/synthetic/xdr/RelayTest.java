@@ -74,9 +74,9 @@ class RelayTest extends TwoDomainsTestBase {
     void redeliveryAndOutOfOrderDeliveryAreHarmless() {
         target.upsert(10, "R-2", "Synthetic record R-2", "LEVEL-2");
         // the relay crashed after domain B committed and before domain A did: the same change comes again
-        target.upsert(10, "R-2", "Synthetic record R-2 (redelivered)", "LEVEL-1");
-        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT marking FROM record WHERE id = 'R-2'", String.class))
-                .isEqualTo("LEVEL-2");
+        target.upsert(10, "R-2", "Synthetic record R-2", "LEVEL-2");
+        assertThat(DOMAIN_B_DIRECT.queryForList("SELECT marking, source_seq FROM record WHERE id = 'R-2'"))
+                .containsExactly(Map.of("marking", "LEVEL-2", "source_seq", 10L));
         assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM applied_change", Integer.class)).isEqualTo(1);
 
         // an older change arriving late must not overwrite or delete a newer copy
@@ -97,8 +97,37 @@ class RelayTest extends TwoDomainsTestBase {
         // a recall that carries the same sequence number as the release it undoes still removes the copy
         target.delete(12, "R-2");
         assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        // and the other way round: a release that retries with the number of an interrupted recall
         target.upsert(12, "R-2", "Synthetic record R-2 (released again)", "LEVEL-1");
-        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isEqualTo(1);
+        // still nothing older gets in
+        target.delete(11, "R-2");
+        target.upsert(11, "R-2", "Synthetic record R-2 (older)", "LEVEL-2");
+        assertThat(DOMAIN_B_DIRECT.queryForMap("SELECT marking, source_seq FROM record WHERE id = 'R-2'"))
+                .containsEntry("marking", "LEVEL-1").containsEntry("source_seq", 12L);
+    }
+
+    @Test
+    void policyTightenedAfterAnInterruptedReleaseRecallsTheCopy() throws Exception {
+        records.put("R-9", "Synthetic record R-9", "LEVEL-2", false, null);
+        // the relay stops after domain B committed and before domain A did
+        domainATx.executeWithoutResult(status -> {
+            assertThat(relay.runOnce()).isEqualTo(1);
+            status.setRollbackOnly();
+        });
+        assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record WHERE id = 'R-9'", Integer.class))
+                .isEqualTo(1);
+        // the record does not change, so the retry carries the same sequence number as the release
+        domainA.update("UPDATE release_policy SET ceiling = 'LEVEL-1' WHERE target = 'domain-b'");
+        try {
+            drain();
+            assertThat(DOMAIN_B_DIRECT.queryForObject("SELECT count(*) FROM record", Integer.class)).isZero();
+            assertThat(domainA.queryForList(
+                    "SELECT outcome FROM release_audit WHERE record_id = 'R-9' ORDER BY id", String.class))
+                    .containsExactly("RELEASED", "RECALLED");
+        } finally {
+            domainA.update("UPDATE release_policy SET ceiling = 'LEVEL-2' WHERE target = 'domain-b'");
+        }
     }
 
     @Test
@@ -244,6 +273,15 @@ class RelayTest extends TwoDomainsTestBase {
             }
             for (Future<?> f : writing) {
                 f.get(120, TimeUnit.SECONDS);
+            }
+            // these loop until cancelled; one that is already done has thrown
+            for (Future<?> f : relaying) {
+                if (f.isDone()) {
+                    f.get();
+                }
+            }
+            if (flapping.isDone()) {
+                flapping.get();
             }
             flapping.cancel(true);
             relaying.forEach(f -> f.cancel(true));
