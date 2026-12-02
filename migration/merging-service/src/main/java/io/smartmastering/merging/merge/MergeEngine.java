@@ -1040,8 +1040,18 @@ public class MergeEngine {
   /** xdmp:zip-get(binary { $hex }, "merge-options.xml"). */
   public static Element unzipOptions(String hex) {
     try (ZipInputStream zip = new ZipInputStream(new ByteArrayInputStream(HexFormat.of().parseHex(hex)))) {
+      long skipped = 0;
+      byte[] buffer = new byte[8192];
       for (ZipEntry entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
-        if (entry.getName().equals("merge-options.xml")) {
+        if (!entry.getName().equals("merge-options.xml")) {
+          // getNextEntry() would inflate the rest of this entry without a limit
+          for (int n = zip.read(buffer); n > 0; n = zip.read(buffer)) {
+            skipped += n;
+            if (skipped > MAX_OPTIONS_BYTES) {
+              throw new IllegalStateException("other zip entries are larger than " + MAX_OPTIONS_BYTES + " bytes");
+            }
+          }
+        } else {
           byte[] bytes = zip.readNBytes(MAX_OPTIONS_BYTES + 1);
           if (bytes.length > MAX_OPTIONS_BYTES) {
             throw new IllegalStateException("merge-options.xml is larger than " + MAX_OPTIONS_BYTES + " bytes");
