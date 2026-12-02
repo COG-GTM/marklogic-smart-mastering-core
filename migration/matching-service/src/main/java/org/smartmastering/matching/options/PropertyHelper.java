@@ -55,7 +55,11 @@ public final class PropertyHelper {
    * this service cannot do, and skipping it would silently change scores.
    */
   public boolean hasQuery(String propertyName) {
-    if (propertyDef(propertyName) != null) return true;
+    if (propertyDef(propertyName) != null) {
+      // Rejects path and field references now, whether or not the source document has the property.
+      references(propertyName);
+      return true;
+    }
     if (Xml.child(options, "target-entity") != null) {
       throw new IllegalArgumentException("Property " + propertyName + " is not declared in property-defs."
           + " Resolving properties through target-entity (Entity Services) is not supported by this service");
