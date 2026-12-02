@@ -23,6 +23,8 @@ public final class PropertyHelper {
     this.json = json;
   }
 
+  private java.util.Map<String, Element> propertyDefs;
+
   public Element options() {
     return options;
   }
@@ -37,10 +39,13 @@ public final class PropertyHelper {
   }
 
   public Element propertyDef(String propertyName) {
-    for (Element p : Xml.children(Xml.child(options, "property-defs"), "property")) {
-      if (propertyName.equals(p.getAttribute("name"))) return p;
+    if (propertyDefs == null) {
+      propertyDefs = new java.util.HashMap<>();
+      for (Element p : Xml.children(Xml.child(options, "property-defs"), "property")) {
+        propertyDefs.putIfAbsent(p.getAttribute("name"), p);
+      }
     }
-    return null;
+    return propertyDefs.get(propertyName);
   }
 
   /** helper-impl:property-name-to-qname, as a {namespace}localname string; null when the property is unknown. */
