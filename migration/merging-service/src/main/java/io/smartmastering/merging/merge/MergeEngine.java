@@ -1012,10 +1012,18 @@ public class MergeEngine {
       ByteArrayOutputStream bytes = new ByteArrayOutputStream();
       try (ZipOutputStream zip = new ZipOutputStream(bytes)) {
         zip.putNextEntry(new ZipEntry("merge-options.xml"));
-        zip.write(Xml.serialize(options).getBytes(StandardCharsets.UTF_8));
+        byte[] xml = Xml.serialize(options).getBytes(StandardCharsets.UTF_8);
+        if (xml.length > MAX_OPTIONS_BYTES) {
+          // rejected here so that a merge that could not be rolled back is never saved
+          throw new IllegalArgumentException("Inline merge options are larger than " + MAX_OPTIONS_BYTES
+              + " bytes; save them and pass their name instead");
+        }
+        zip.write(xml);
         zip.closeEntry();
       }
       return HexFormat.of().withUpperCase().formatHex(bytes.toByteArray());
+    } catch (IllegalArgumentException e) {
+      throw e;
     } catch (Exception e) {
       throw new IllegalStateException(e);
     }
