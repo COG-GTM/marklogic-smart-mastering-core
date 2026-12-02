@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: merging-service
+  datasource:
+    url: ${MERGING_DB_URL:jdbc:postgresql://localhost:5432/merging}
+    username: ${MERGING_DB_USER:merging}
+    password: ${MERGING_DB_PASSWORD:merging}
+  flyway:
+    enabled: true
+
+merging:
+  # Stand-in for xdmp:get-current-user() when the request carries no authenticated principal.
+  default-user: admin
+  auditing:
+    # auditing:build-semantic-info (PROV-O triples) is defined but never called by the XQuery merge path.
+    # false keeps that behaviour; true stores the PROV-O triples on every merge and rollback.
+    prov-o-enabled: false
