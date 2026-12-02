@@ -1,0 +1,71 @@
+{
+  "_comment": "Hand-assigned wave per entry point. inventory.py derives everything else (modules, functions, lines, features, tests) from the code and fails if an entry point is missing here.",
+  "waves": [
+    {
+      "id": "W0",
+      "title": "Foundation",
+      "entry_points": [],
+      "why": "No endpoint moves. Stand up the PostgreSQL document store, the OpenSearch index and the sync between them, load a copy of the data, and port the existing suites into a contract-test harness that can run against both stacks. Everything later depends on this."
+    },
+    {
+      "id": "W1",
+      "title": "Reference lookups",
+      "entry_points": [
+        "sm-dictionaries",
+        "sm-thesauri",
+        "sm-entity-services",
+        "mastering-stats"
+      ],
+      "why": "Read-only, smallest code reach, no relevance scoring. They prove the service skeleton, security and the store, and they have no suite today, so they are where contract tests get written first."
+    },
+    {
+      "id": "W2",
+      "title": "Options",
+      "entry_points": [
+        "sm-match-options",
+        "sm-match-option-names",
+        "sm-merge-options",
+        "sm-merge-option-names"
+      ],
+      "why": "Match and merge options drive every later wave, and their JSON/XML conversion fixes the options contract. Each write is a single document. The code reach is wider than the endpoints suggest: saving match options runs the algorithm setup functions, so the algorithm registry, run-time function loading and the dictionary build come with this wave, and the conversion code pulls in the vendored XML update library."
+    },
+    {
+      "id": "W3",
+      "title": "Blocks, notifications, history",
+      "entry_points": [
+        "sm-block-match",
+        "sm-notifications",
+        "sm-history-document",
+        "sm-history-properties"
+      ],
+      "why": "Self-contained records that matching and merging read or write. Moving them first replaces the triple store and PROV usage before the engines that depend on them."
+    },
+    {
+      "id": "W4",
+      "title": "Match",
+      "entry_points": [
+        "sm-match"
+      ],
+      "why": "The search-scoring risk sits here. The endpoint is read-only, so it can run in shadow next to MarkLogic and be compared result by result before cutover."
+    },
+    {
+      "id": "W5",
+      "title": "Merge",
+      "entry_points": [
+        "sm-merge"
+      ],
+      "why": "First multi-document write path: survivorship, archiving, audit and rollback. It needs the options, history and block pieces from earlier waves and the largest module in the repo."
+    },
+    {
+      "id": "W6",
+      "title": "Match-and-merge, trigger, transforms",
+      "entry_points": [
+        "sm-match-and-merge",
+        "match-and-merge-trigger",
+        "get-instance",
+        "mdmResults"
+      ],
+      "why": "Orchestrates match and merge in one transaction with URI locks and run-time loaded collectors, and is the path the trigger calls. The transforms only make sense once the built-in MarkLogic REST endpoints they attach to are replaced. Last because it needs everything else."
+    }
+  ]
+}

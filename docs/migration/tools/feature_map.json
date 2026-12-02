@@ -1,0 +1,533 @@
+{
+ "_comment": "Hand-written mapping rules. Each MarkLogic-only token found by analyze.py is matched (full match, first rule wins) to one rule; inventory.py fails if a token matches no rule. verdict: clean = direct equivalent, rework = equivalent exists but behaviour must be rebuilt and tested, risk = no clean equivalent.",
+ "rules": [
+  {
+   "id": "search-scored",
+   "group": "Search and query",
+   "feature": "Search execution and scoring (`cts:search`, `cts:boost-query`, `cts:score`)",
+   "match": [
+    "cts:search",
+    "cts:boost-query",
+    "cts:score"
+   ],
+   "tier": "OpenSearch + Java",
+   "replacement": "Matcher search: an OpenSearch `bool` query whose clauses are `constant_score` with `boost` set to the configured weight, so a hit's score is the sum of matched weights; Java applies thresholds. The other `cts:search` calls are unscored lookups and become SQL or filter queries.",
+   "verdict": "risk",
+   "note": "Thresholds in match options are calibrated to MarkLogic `score-simple` arithmetic (the matcher divides `cts:score` by a fixed constant). OpenSearch relevance scoring is different by default; additive weights must be rebuilt explicitly and every threshold re-validated against recorded results."
+  },
+  {
+   "id": "query-exotic",
+   "group": "Search and query",
+   "feature": "Query types that only appear in the list of weighted query names (geospatial, LSQT, reverse, similar, registered, triple-range, field, path-range, attribute queries)",
+   "match": [
+    "cts:.*geospatial.*",
+    "cts:(lsqt|reverse|similar|registered|triple-range)-query",
+    "cts:field-.*-query",
+    "cts:path-range-query",
+    "cts:element-attribute-.*-query"
+   ],
+   "tier": "OpenSearch",
+   "replacement": "Only if a deployed custom algorithm returns them: `geo_*` queries, `match`/`match_phrase`, `more_like_this`, percolator for reverse queries. No equivalent for registered or LSQT (temporal) queries.",
+   "verdict": "risk",
+   "note": "Not determinable from this repo: the names are listed so the matcher can find weighted queries in whatever an algorithm returns. Whether any deployed algorithm returns them has to be checked against deployed options and custom modules."
+  },
+  {
+   "id": "query-serialized",
+   "group": "Search and query",
+   "feature": "Serialized `cts:query` as data: parsed from the REST `query` parameter, stored in options, walked and rewritten (`cts:query`, `<cts:...>` literals, `cts:or-query-queries`, XSLT over query XML)",
+   "match": [
+    "cts:query",
+    "cts:or-query-queries",
+    "syntax:cts-element-literal",
+    "xdmp:xslt-eval",
+    "xdmp:unquote",
+    "cts:element",
+    "cts:option",
+    "cts:text"
+   ],
+   "tier": "Java",
+   "replacement": "A Java query model (sealed interface tree) with a JSON form; translators to OpenSearch Query DSL and to SQL predicates. Weight stripping becomes a tree visitor.",
+   "verdict": "risk",
+   "note": "The REST contract changes: callers that send serialized `cts:query` XML/JSON need a translator or a new filter syntax. Which callers do this cannot be seen from this repo."
+  },
+  {
+   "id": "query-types",
+   "group": "Search and query",
+   "feature": "`cts:*` types in function signatures and node tests (queries passed around as values)",
+   "match": [
+    "syntax:cts-type"
+   ],
+   "tier": "Java",
+   "replacement": "Types of the Java query model.",
+   "verdict": "rework",
+   "note": "Shows how far query values travel through the code; the risk itself is the serialized form in the row above."
+  },
+  {
+   "id": "query-match-explain",
+   "group": "Search and query",
+   "feature": "Which queries matched a result (`cts:walk`, `cts:element-walk`, `cts:contains`)",
+   "match": [
+    "cts:walk",
+    "cts:element-walk",
+    "cts:contains"
+   ],
+   "tier": "OpenSearch + Java",
+   "replacement": "Named queries (`_name`) and the `matched_queries` field of each hit; property paths recomputed in Java from the hit source.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "query-constructors",
+   "group": "Search and query",
+   "feature": "Composable query constructors (and/or/not, value, word, near, scope, range, collection, document, directory)",
+   "match": [
+    "cts:(and|or|not|and-not)-query",
+    "cts:true-query",
+    "cts:(element|json-property)-value-query",
+    "cts:element-query",
+    "cts:json-property-scope-query",
+    "cts:(element-|json-property-)?range-query",
+    "cts:collection-query",
+    "cts:document-query",
+    "cts:directory-query",
+    "cts:near-query",
+    "cts:(element-|json-property-)?word-query"
+   ],
+   "tier": "OpenSearch + PostgreSQL",
+   "replacement": "OpenSearch `bool` / `term` / `match_phrase` / `span_near` / `nested` / `range` / `ids` built in Java; for PostgreSQL-only lookups, SQL predicates on `uri`, `collections` and JSONB columns.",
+   "verdict": "rework",
+   "note": "Value queries are case- and diacritic-insensitive on tokenized text by default in MarkLogic; the OpenSearch analyzers and normalizers must reproduce that or match counts change."
+  },
+  {
+   "id": "lexicons",
+   "group": "Search and query",
+   "feature": "Lexicons and range indexes (`cts:uris`, `cts:values`, `cts:frequency`, references, collection lexicon, `range-element-index` config)",
+   "match": [
+    "cts:uris",
+    "cts:values",
+    "cts:frequency",
+    "cts:.*-reference",
+    "cts:reference-.*",
+    "cts:collection-match",
+    "config:range-element-index",
+    "syntax:marklogic-collation-uri",
+    "config:database-setting:.*"
+   ],
+   "tier": "PostgreSQL + OpenSearch",
+   "replacement": "B-tree and GIN indexes with `SELECT DISTINCT` / `GROUP BY` in PostgreSQL; `keyword` fields with `terms` or `composite` aggregations in OpenSearch. MarkLogic collations map to ICU collations (PostgreSQL ICU collation, OpenSearch `icu_collation_keyword`).",
+   "verdict": "rework",
+   "note": "Match options can carry serialized index references (`cts:reference-parse`); the options schema needs a new way to name a field."
+  },
+  {
+   "id": "counts",
+   "group": "Search and query",
+   "feature": "Counts and existence from indexes (`xdmp:estimate`, `xdmp:exists`)",
+   "match": [
+    "xdmp:estimate",
+    "xdmp:exists"
+   ],
+   "tier": "PostgreSQL + OpenSearch",
+   "replacement": "`SELECT count(*)` / `EXISTS` or the OpenSearch `_count` API.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "triples",
+   "group": "Triples and SPARQL",
+   "feature": "Managed and embedded triples, SPARQL (`sem:sparql`, `sem:store`, `sem:triple`, `sem:rdf-insert`, `sem:graph-insert`, `sem:database-nodes`, `cts:triples`, inline SPARQL text)",
+   "match": [
+    "sem:(sparql|store|triple|rdf-insert|graph-insert|database-nodes|iri|subject|object|predicate)",
+    "cts:triples",
+    "sparql:inline-query-string",
+    "lib:/MarkLogic/semantics.xqy"
+   ],
+   "tier": "PostgreSQL + Java",
+   "replacement": "Relational tables per use: a `match_block(uri_a, uri_b)` table, provenance tables for the audit trail, an entity-model table. Each SPARQL query is rewritten as SQL.",
+   "verdict": "risk",
+   "note": "The target stack has no triple store or SPARQL engine. Any consumer that queries the PROV-O or block triples with SPARQL directly loses that interface. The standard triple merge copies every triple embedded in the source documents; that needs a generic `(subject, predicate, object, document_uri)` table."
+  },
+  {
+   "id": "uuid",
+   "group": "Triples and SPARQL",
+   "feature": "`sem:uuid-string`",
+   "match": [
+    "sem:uuid-string"
+   ],
+   "tier": "Java",
+   "replacement": "`java.util.UUID.randomUUID()`",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "doc-crud",
+   "group": "Document store",
+   "feature": "Document read/write by URI (`fn:doc`, `fn:doc-available`, `xdmp:document-insert`, `xdmp:document-delete`, `xdmp:node-uri`, `fn:base-uri`, metadata)",
+   "match": [
+    "fn:(doc|doc-available|base-uri|document-uri)",
+    "xdmp:document-(insert|delete)",
+    "xdmp:node-uri",
+    "xdmp:node-metadata"
+   ],
+   "tier": "PostgreSQL + Java",
+   "replacement": "A `document` table keyed by `uri` (JSONB or XML content, `collections text[]`, metadata JSONB) behind a Java repository; an outbox table feeds the OpenSearch index.",
+   "verdict": "rework",
+   "note": "Documents are XML or JSON and the code branches on which. PostgreSQL has no indexable XML type comparable to JSONB; decide early whether XML content is kept as-is or normalized to JSON."
+  },
+  {
+   "id": "doc-partial-update",
+   "group": "Document store",
+   "feature": "In-place node updates (`xdmp:node-replace`, `xdmp:node-delete`)",
+   "match": [
+    "xdmp:node-(replace|delete)"
+   ],
+   "tier": "PostgreSQL + Java",
+   "replacement": "Read-modify-write in Java inside the transaction, or `jsonb_set` for JSON content.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "collections",
+   "group": "Document store",
+   "feature": "Collections as document state (`fn:collection`, `xdmp:document-get/set-collections`, `xdmp:node-collections`)",
+   "match": [
+    "fn:collection",
+    "xdmp:document-(get|set)-collections",
+    "xdmp:node-collections"
+   ],
+   "tier": "PostgreSQL + OpenSearch",
+   "replacement": "`collections text[]` column with a GIN index; mirrored as a `keyword` field in OpenSearch.",
+   "verdict": "rework",
+   "note": "Collection membership is the state machine of mastering (content, merged, archived, notification, auditing). The index copy lags the database, so state checks must read PostgreSQL."
+  },
+  {
+   "id": "permissions",
+   "group": "Document store",
+   "feature": "Document permissions (`xdmp:default-permissions`, `xdmp:document-get-permissions`, `xdmp:node-permissions`)",
+   "match": [
+    "xdmp:(default-permissions|document-get-permissions|node-permissions)"
+   ],
+   "tier": "Java + PostgreSQL + OpenSearch",
+   "replacement": "Authorization in the service tier (Spring Security); if per-document rules are needed, PostgreSQL row-level security plus OpenSearch document-level security.",
+   "verdict": "risk",
+   "note": "MarkLogic enforces role permissions per document inside the database for every query. Nothing in the target stack does this across both stores by default. Which roles and permissions are deployed cannot be determined from this repo."
+  },
+  {
+   "id": "current-user",
+   "group": "Document store",
+   "feature": "`xdmp:get-current-user`",
+   "match": [
+    "xdmp:get-current-user"
+   ],
+   "tier": "Java",
+   "replacement": "Authenticated principal from the security context.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "xpath-on-docs",
+   "group": "Document store",
+   "feature": "XPath evaluated from strings and paths kept in options (`xdmp:unpath`, `xdmp:value`, `xdmp:path`, `xdmp:with-namespaces`)",
+   "match": [
+    "xdmp:(unpath|value|path|with-namespaces)"
+   ],
+   "tier": "Java",
+   "replacement": "A restricted path evaluator in Java (JSON Pointer / JSONPath for JSON, JAXP or Saxon XPath for XML) over the loaded document.",
+   "verdict": "risk",
+   "note": "Merge options and notification extractions carry XPath expressions written by users. `xdmp:value` evaluates a string built from a request value. The accepted path syntax becomes part of the contract and needs an allow-list."
+  },
+  {
+   "id": "xml-names",
+   "group": "Document store",
+   "feature": "XML name utilities (`xdmp:encode-for-NCName`, `xdmp:decode-from-NCName`, `xdmp:key-from-QName`, `xdmp:node-kind`)",
+   "match": [
+    "xdmp:(encode-for-NCName|decode-from-NCName|key-from-QName|node-kind)"
+   ],
+   "tier": "Java",
+   "replacement": "Small Java helpers around `javax.xml.namespace.QName`.",
+   "verdict": "rework",
+   "note": "If encoded names were persisted in existing documents, the MarkLogic encoding has to be reproduced exactly to read them. Whether they are persisted was not determined."
+  },
+  {
+   "id": "database-identity",
+   "group": "Document store",
+   "feature": "Database identity (`xdmp:database`, `xdmp:database-name`)",
+   "match": [
+    "xdmp:database(-name)?"
+   ],
+   "tier": "Java",
+   "replacement": "Configuration property; only used in an error message.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "locks",
+   "group": "Transactions and concurrency",
+   "feature": "Explicit URI locks and lock introspection (`xdmp:lock-for-update`, `xdmp:transaction-locks`, `xdmp:eager`)",
+   "match": [
+    "xdmp:(lock-for-update|transaction-locks|eager)"
+   ],
+   "tier": "PostgreSQL + Java",
+   "replacement": "`SELECT ... FOR UPDATE` on the document rows, or `pg_advisory_xact_lock` for URIs that have no row; the set of URIs already locked is tracked in a request-scoped object.",
+   "verdict": "risk",
+   "note": "Match-and-merge searches, then locks, then writes in one MarkLogic transaction, and asks the server which URIs it already holds. With search in OpenSearch the read side is outside the PostgreSQL transaction and eventually consistent, so the candidate set must be re-checked in PostgreSQL after locking."
+  },
+  {
+   "id": "tx-modes",
+   "group": "Transactions and concurrency",
+   "feature": "Transaction mode and nested transactions (`%rapi:transaction-mode`, `xdmp:invoke-function`, `<options xmlns=\"xdmp:eval\">`)",
+   "match": [
+    "rest:rapi-transaction-mode",
+    "xdmp:invoke-function",
+    "syntax:xdmp-eval-options-node"
+   ],
+   "tier": "Java + PostgreSQL",
+   "replacement": "Spring `@Transactional` (`readOnly` for query mode, `REQUIRES_NEW` for the separate-transaction calls).",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "spawn",
+   "group": "Transactions and concurrency",
+   "feature": "Background task (`xdmp:spawn-function`)",
+   "match": [
+    "xdmp:spawn-function"
+   ],
+   "tier": "Java",
+   "replacement": "An `@Async` task or a job row picked up by a worker.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "request-state",
+   "group": "Transactions and concurrency",
+   "feature": "Per-request mutable module state (module-level `map:map()` variables, `xdmp:set`)",
+   "match": [
+    "state:module-level-map",
+    "state:xdmp-set",
+    "xdmp:set"
+   ],
+   "tier": "Java",
+   "replacement": "Request-scoped or transaction-scoped objects passed explicitly.",
+   "verdict": "rework",
+   "note": "In MarkLogic these variables live for one request. Ported as singleton fields they would leak across requests."
+  },
+  {
+   "id": "triggers",
+   "group": "Transactions and concurrency",
+   "feature": "Database trigger (trigger main module, `$trgr:uri`, `/MarkLogic/triggers.xqy`)",
+   "match": [
+    "trigger:external-uri-variable",
+    "lib:/MarkLogic/triggers.xqy",
+    "config:trigger-definition"
+   ],
+   "tier": "Java + PostgreSQL",
+   "replacement": "An outbox row written in the same transaction as the document insert, consumed by a worker that calls match-and-merge after commit.",
+   "verdict": "risk",
+   "note": "No trigger definition exists under src/main; the only ones in the checkout are under examples/. Which triggers a real deployment has, and on which collections, has to come from that deployment's triggers database."
+  },
+  {
+   "id": "dynamic-dispatch",
+   "group": "Run-time code loading",
+   "feature": "Functions resolved at run time from options (`xdmp:function`, `xdmp:apply`, `xdmp:eval`, `xdmp:javascript-eval`, `xdmp:annotation`, function introspection, custom annotations)",
+   "match": [
+    "xdmp:(function|apply|eval|javascript-eval|annotation|function-module|function-name|function-parameter-name|uri-content-type)",
+    "syntax:xdmp-function-type",
+    "annotation:custom-function-annotation",
+    "sjs:annotations-property",
+    "sjs:require-xqy"
+   ],
+   "tier": "Java",
+   "replacement": "A Java SPI: interfaces for match algorithm, survivorship algorithm, collection handler, collector and custom action; implementations registered by name. Annotations become Java annotations or interface methods.",
+   "verdict": "risk",
+   "note": "Options name a function, a namespace and a module path in the modules database, in XQuery or JavaScript. A Java tier cannot load those modules. Every custom algorithm, action and collector deployed outside this repo must be rewritten, and stored options that carry `at` paths must be migrated. How many exist cannot be determined from this repo."
+  },
+  {
+   "id": "maps",
+   "group": "Language libraries",
+   "feature": "`map:*` maps",
+   "match": [
+    "map:.*",
+    "syntax:map-map-type"
+   ],
+   "tier": "Java",
+   "replacement": "`java.util.Map` / records.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "json-lib",
+   "group": "Language libraries",
+   "feature": "JSON conversion library with custom config (`json:config`, `json:transform-to-json`, `json:transform-from-json`)",
+   "match": [
+    "json:(config|transform-.*)",
+    "lib:/MarkLogic/json/json.xqy"
+   ],
+   "tier": "Java",
+   "replacement": "Jackson with explicit DTOs for match options, merge options, results and notifications.",
+   "verdict": "rework",
+   "note": "The config-driven XML/JSON round trip (array element names, attribute handling) defines the JSON shape clients see; the round-trip suites are the specification."
+  },
+  {
+   "id": "json-nodes",
+   "group": "Language libraries",
+   "feature": "JSON node model (`json:object`, `json:array-values`, `json:to-array`, `xdmp:to-json`, `xdmp:from-json`, JSON node constructors)",
+   "match": [
+    "json:(object|array|array-values|to-array)",
+    "xdmp:(to|from)-json",
+    "syntax:json-node-constructor-or-test",
+    "sjs:toObject",
+    "sjs:toArray"
+   ],
+   "tier": "Java",
+   "replacement": "Jackson `ObjectNode` / `ArrayNode`.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "spell",
+   "group": "Language libraries",
+   "feature": "Spelling dictionary (`spell:make-dictionary`, `spell:suggest`)",
+   "match": [
+    "spell:.*",
+    "lib:/MarkLogic/spell.xqy"
+   ],
+   "tier": "OpenSearch or Java",
+   "replacement": "OpenSearch phonetic analysis (`double_metaphone` token filter) or term suggester; or Apache Commons Codec `DoubleMetaphone` in Java over a dictionary table.",
+   "verdict": "risk",
+   "note": "Suggestions depend on MarkLogic's dictionary format and distance threshold. A different implementation returns a different candidate list, which changes match results."
+  },
+  {
+   "id": "thesaurus",
+   "group": "Language libraries",
+   "feature": "Thesaurus (`thsr:lookup`, `thsr:expand`)",
+   "match": [
+    "thsr:.*",
+    "lib:/MarkLogic/thesaurus.xqy"
+   ],
+   "tier": "Java or OpenSearch",
+   "replacement": "Thesaurus entries in a PostgreSQL table expanded in Java into extra query clauses, or an OpenSearch synonym token filter.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "entity-services",
+   "group": "Language libraries",
+   "feature": "Entity Services (`es:instance-from-document`, envelope convention)",
+   "match": [
+    "es:.*",
+    "lib:/MarkLogic/entity-services/entity-services.xqy"
+   ],
+   "tier": "Java",
+   "replacement": "A Java envelope reader and a model registry loaded from the entity descriptors.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "zip-b64-hash",
+   "group": "Language libraries",
+   "feature": "Zip, binary-to-text encoding, hashes, random (`xdmp:zip-create`, `xdmp:zip-get`, `xdmp:base64-encode`, `xdmp:md5`, `xdmp:sha512`, `xdmp:random`)",
+   "match": [
+    "xdmp:(zip-create|zip-get|base64-encode|md5|sha512|random)"
+   ],
+   "tier": "Java",
+   "replacement": "`java.util.zip`, `java.util.Base64`, `MessageDigest`, `SecureRandom`.",
+   "verdict": "clean",
+   "note": "Hashes are used to build URIs; keep the same algorithm and input so existing URIs still resolve."
+  },
+  {
+   "id": "logging",
+   "group": "Language libraries",
+   "feature": "Logging, trace events, timing (`xdmp:log`, `xdmp:trace`, `xdmp:trace-enabled`, `xdmp:describe`, `xdmp:quote`, `xdmp:elapsed-time`)",
+   "match": [
+    "xdmp:(log|trace|trace-enabled|describe|quote|elapsed-time)"
+   ],
+   "tier": "Java",
+   "replacement": "SLF4J loggers named after the trace events; Micrometer timers.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "telemetry",
+   "group": "Language libraries",
+   "feature": "MarkLogic feature metrics (`xdmp:feature-metric-*`)",
+   "match": [
+    "xdmp:feature-metric-.*"
+   ],
+   "tier": "Java",
+   "replacement": "A Micrometer counter, or drop it.",
+   "verdict": "clean",
+   "note": "This reports usage to MarkLogic telemetry; it has no purpose off MarkLogic."
+  },
+  {
+   "id": "errors",
+   "group": "Language libraries",
+   "feature": "Error handling (`xdmp:rethrow`, 1.0-ml `try/catch`)",
+   "match": [
+    "xdmp:rethrow",
+    "syntax:try-catch-1.0-ml"
+   ],
+   "tier": "Java",
+   "replacement": "Java exceptions.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "request-id",
+   "group": "Language libraries",
+   "feature": "Request id (`xdmp:request`)",
+   "match": [
+    "xdmp:request"
+   ],
+   "tier": "Java",
+   "replacement": "A request id from the logging context or a UUID.",
+   "verdict": "clean",
+   "note": "Used inside audit activity ids."
+  },
+  {
+   "id": "dialect",
+   "group": "Language libraries",
+   "feature": "XQuery `1.0-ml` dialect markers (`xquery version \"1.0-ml\"`, `declare option xdmp:*`)",
+   "match": [
+    "syntax:1.0-ml-version",
+    "syntax:declare-option-xdmp"
+   ],
+   "tier": "Java",
+   "replacement": "None needed: every module is rewritten in Java.",
+   "verdict": "clean",
+   "note": ""
+  },
+  {
+   "id": "rest-extensions",
+   "group": "REST surface and deployment config",
+   "feature": "REST resource extensions (resource namespace, `$context`/`$params` maps, `rs:` parameters, `RESTAPI-SRVEXERR`, metadata XML, SJS `exports.GET`)",
+   "match": [
+    "rest:resource-namespace",
+    "rest:context-output-map",
+    "rest:RESTAPI-SRVEXERR",
+    "xdmp:set-response-code",
+    "sjs:rest-exports",
+    "config:rest-metadata",
+    "config:rest-api"
+   ],
+   "tier": "Java",
+   "replacement": "Spring MVC controllers. Keeping the `/v1/resources/<name>` paths and `rs:`-prefixed parameters lets existing clients work unchanged; errors map to a `@ControllerAdvice`.",
+   "verdict": "rework",
+   "note": ""
+  },
+  {
+   "id": "rest-builtin",
+   "group": "REST surface and deployment config",
+   "feature": "Hooks into MarkLogic's built-in REST API (transforms, search options, REST properties)",
+   "match": [
+    "rest:transform-namespace",
+    "sjs:transform-export",
+    "config:search-options",
+    "config:rest-properties"
+   ],
+   "tier": "Java + OpenSearch",
+   "replacement": "Explicit search and document endpoints in the Java tier that do what the transform and the search options do.",
+   "verdict": "risk",
+   "note": "These only customise MarkLogic's own `/v1/search` and `/v1/documents` endpoints. Clients that call those built-in endpoints directly are invisible in this repo; each such call needs a replacement endpoint."
+  }
+ ]
+}
