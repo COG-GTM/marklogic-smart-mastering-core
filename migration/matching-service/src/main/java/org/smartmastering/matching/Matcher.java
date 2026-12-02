@@ -138,7 +138,6 @@ public class Matcher {
     List<MatchResults.Result> results = List.of();
     if (estimate > 0) {
       List<Query> boostQueries = buildBoostQuery(document, valuesByName, compiled, cachedQueries);
-      if (pageLength > 0) spend(boostQueries, new long[2]);
       results = search(matchQuery, boostQueries, minimumThreshold, start, pageLength, compiled, includeMatches);
     }
     return new MatchResults(estimate, pageLength, start, matchQuery, results);
@@ -267,8 +266,10 @@ public class Matcher {
                                            boolean includeMatches) {
     // [fn:position() = $start to $start + $page-length - 1]; positions below 1 select nothing.
     int first = Math.max(start, 1);
-    int last = start + pageLength - 1;
-    List<String> uris = searchIndex.search(matchQuery, boostQueries, true, first - 1, last - first + 1);
+    long size = Math.min((long) start + pageLength - first, Integer.MAX_VALUE);
+    // The ranking queries are only sent when a page is requested.
+    if (size > 0) spend(boostQueries, new long[2]);
+    List<String> uris = searchIndex.search(matchQuery, boostQueries, true, first - 1, (int) Math.max(size, 0));
     Query walkQuery = new Query.Or(boostQueries);
     List<MatchResults.Result> out = new ArrayList<>();
     int position = 0;
