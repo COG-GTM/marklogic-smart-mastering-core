@@ -117,6 +117,7 @@ and assert the same expected results. The two large expected documents (`rollbac
 | `merging-xml` | `MergingXmlSuiteTest` | 18 | 16 pass, 2 disabled |
 | (new) | `RestServicesTest` | | 4 pass: history and rollback over HTTP, required parameters, oversized inline options, telemetry under concurrent merges |
 | (new) | `ProvOEnabledTest` | | 1 pass: PROV-O triples with the flag on |
+| (new) | `ConstructTypeTest` | | 1 pass: built-in prefixes in audit property types |
 | (new) | `InlineOptionsLimitTest` | | 4 pass: size limits of the options archive embedded in a merged document |
 | `merging-json` | not ported | | |
 

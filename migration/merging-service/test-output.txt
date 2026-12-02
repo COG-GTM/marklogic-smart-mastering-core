@@ -27,7 +27,7 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:testCompile[m [1m(default-testCompile)[m @ [36mmerging-service[0;1m ---[m
 [[1;34mINFO[m] Recompiling the module because of [1mchanged dependency[m.
-[[1;34mINFO[m] Compiling 8 source files with javac [debug parameters release 17] to target/test-classes
+[[1;34mINFO[m] Compiling 9 source files with javac [debug parameters release 17] to target/test-classes
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.5:test[m [1m(default-test)[m @ [36mmerging-service[0;1m ---[m
 [[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -37,30 +37,30 @@ WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
 [[1;34mINFO[m] -------------------------------------------------------
 NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mProvOEnabledTest[m
-19:26:01.380 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.smartmastering.merging.ProvOEnabledTest]: ProvOEnabledTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-19:26:01.421 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
-19:26:01.423 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
-19:26:01.442 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
-19:26:01.545 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
-19:26:01.878 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
-19:26:01.879 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
-19:26:01.899 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+19:30:37.413 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [io.smartmastering.merging.ProvOEnabledTest]: ProvOEnabledTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:30:37.448 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+19:30:37.450 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+19:30:37.466 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+19:30:37.543 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+19:30:37.694 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+19:30:37.695 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+19:30:37.704 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
   Server Version: 29.10.0
   API Version: 1.57
   Operating System: Ubuntu 22.04.5 LTS
   Total Memory: 32096 MB
-19:26:02.016 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
-19:26:02.020 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/ubuntu/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/ubuntu/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
-19:26:02.147 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: c8dee642a48ac808082011cfb02f568ca1821c906f06889a8cd6d513082af30a
-19:26:02.410 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.393603967S
-19:26:02.414 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
-19:26:02.414 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
-19:26:02.414 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
-19:26:02.415 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
-19:26:02.451 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 9c1287c7ca7595c9f59b0e6c7672ad885cdec1b43804ed75184556b884a148c7
-19:26:04.267 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.851635689S
-19:26:04.267 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32809/test?loggerLevel=OFF)
-19:26:04.372 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.ProvOEnabledTest
+19:30:37.756 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+19:30:37.759 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.12.0, configFile: /home/ubuntu/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/ubuntu/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+19:30:37.824 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 17685496f4a138e2fedfc015dbb6b0514ed1f217b84e39ecb4c256e931fd51fc
+19:30:37.981 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.22461888S
+19:30:37.984 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+19:30:37.984 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+19:30:37.985 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+19:30:37.985 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+19:30:38.018 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 7f0863143bea2418c1fa0923458a8f59850b268f5c57b29d2ad9bca2480a3a2b
+19:30:39.038 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.05292294S
+19:30:39.039 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32811/test?loggerLevel=OFF)
+19:30:39.099 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.ProvOEnabledTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -71,35 +71,35 @@ NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDi
 
  :: Spring Boot ::               (v3.5.14)
 
-2026-12-02T19:26:04.706Z  INFO 36018 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : Starting ProvOEnabledTest using Java 25.0.5.1 with PID 36018 (started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/merging-service)
-2026-12-02T19:26:04.707Z  INFO 36018 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : No active profile set, falling back to 1 default profile: "default"
-2026-12-02T19:26:05.321Z  INFO 36018 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
-2026-12-02T19:26:05.330Z  INFO 36018 --- [merging-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-02T19:26:05.330Z  INFO 36018 --- [merging-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
-2026-12-02T19:26:05.358Z  INFO 36018 --- [merging-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-12-02T19:26:05.358Z  INFO 36018 --- [merging-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 642 ms
-2026-12-02T19:26:05.727Z  INFO 36018 --- [merging-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32809/test?loggerLevel=OFF (PostgreSQL 16.16)
-2026-12-02T19:26:05.755Z  INFO 36018 --- [merging-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
-2026-12-02T19:26:05.757Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.012s)
-2026-12-02T19:26:05.784Z  INFO 36018 --- [merging-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
-2026-12-02T19:26:05.828Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
-2026-12-02T19:26:05.837Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
-2026-12-02T19:26:05.877Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.031s)
-2026-12-02T19:26:06.331Z  INFO 36018 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 33875 (http) with context path '/'
-2026-12-02T19:26:06.338Z  INFO 36018 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : Started ProvOEnabledTest in 1.828 seconds (process running for 5.703)
+2026-12-02T19:30:39.345Z  INFO 37764 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : Starting ProvOEnabledTest using Java 25.0.5.1 with PID 37764 (started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/merging-service)
+2026-12-02T19:30:39.345Z  INFO 37764 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T19:30:39.866Z  INFO 37764 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-02T19:30:39.875Z  INFO 37764 --- [merging-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T19:30:39.875Z  INFO 37764 --- [merging-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-12-02T19:30:39.899Z  INFO 37764 --- [merging-service] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T19:30:39.899Z  INFO 37764 --- [merging-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 544 ms
+2026-12-02T19:30:40.147Z  INFO 37764 --- [merging-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32811/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-02T19:30:40.168Z  INFO 37764 --- [merging-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-02T19:30:40.170Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.008s)
+2026-12-02T19:30:40.180Z  INFO 37764 --- [merging-service] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-02T19:30:40.214Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-02T19:30:40.220Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - schema"
+2026-12-02T19:30:40.252Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.025s)
+2026-12-02T19:30:40.560Z  INFO 37764 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41193 (http) with context path '/'
+2026-12-02T19:30:40.565Z  INFO 37764 --- [merging-service] [           main] i.s.merging.ProvOEnabledTest             : Started ProvOEnabledTest in 1.387 seconds (process running for 3.597)
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 WARNING: A Java agent has been loaded dynamically (/home/ubuntu/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
-2026-12-02T19:26:06.857Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-12-02T19:26:06.895Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@39451d92
-2026-12-02T19:26:06.896Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.850 s -- in io.smartmastering.merging.[1mProvOEnabledTest[m
+2026-12-02T19:30:40.938Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T19:30:40.958Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@46610fc9
+2026-12-02T19:30:40.958Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.807 s -- in io.smartmastering.merging.[1mProvOEnabledTest[m
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mSurvivorshipSuiteTest[m
-2026-12-02T19:26:07.144Z  INFO 36018 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.SurvivorshipSuiteTest]: SurvivorshipSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-02T19:26:07.148Z  INFO 36018 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.SurvivorshipSuiteTest
+2026-12-02T19:30:41.147Z  INFO 37764 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.SurvivorshipSuiteTest]: SurvivorshipSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T19:30:41.150Z  INFO 37764 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.SurvivorshipSuiteTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -110,48 +110,50 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::               (v3.5.14)
 
-2026-12-02T19:26:07.172Z  INFO 36018 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : Starting SurvivorshipSuiteTest using Java 25.0.5.1 with PID 36018 (started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/merging-service)
-2026-12-02T19:26:07.172Z  INFO 36018 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : No active profile set, falling back to 1 default profile: "default"
-2026-12-02T19:26:07.291Z  INFO 36018 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
-2026-12-02T19:26:07.292Z  INFO 36018 --- [merging-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-02T19:26:07.292Z  INFO 36018 --- [merging-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
-2026-12-02T19:26:07.300Z  INFO 36018 --- [merging-service] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
-2026-12-02T19:26:07.301Z  INFO 36018 --- [merging-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 127 ms
-2026-12-02T19:26:07.354Z  INFO 36018 --- [merging-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32809/test?loggerLevel=OFF (PostgreSQL 16.16)
-2026-12-02T19:26:07.365Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.004s)
-2026-12-02T19:26:07.380Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
-2026-12-02T19:26:07.380Z  INFO 36018 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
-2026-12-02T19:26:07.451Z  INFO 36018 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 42435 (http) with context path '/'
-2026-12-02T19:26:07.453Z  INFO 36018 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : Started SurvivorshipSuiteTest in 0.3 seconds (process running for 6.817)
-2026-12-02T19:26:07.455Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
-2026-12-02T19:26:07.464Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@4f63909f
-2026-12-02T19:26:07.465Z  INFO 36018 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
-[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.359 s -- in io.smartmastering.merging.[1mSurvivorshipSuiteTest[m
+2026-12-02T19:30:41.163Z  INFO 37764 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : Starting SurvivorshipSuiteTest using Java 25.0.5.1 with PID 37764 (started by ubuntu in /home/ubuntu/repos/marklogic-smart-mastering-core/migration/merging-service)
+2026-12-02T19:30:41.163Z  INFO 37764 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-02T19:30:41.256Z  INFO 37764 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-02T19:30:41.256Z  INFO 37764 --- [merging-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T19:30:41.257Z  INFO 37764 --- [merging-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.54]
+2026-12-02T19:30:41.263Z  INFO 37764 --- [merging-service] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-12-02T19:30:41.263Z  INFO 37764 --- [merging-service] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 99 ms
+2026-12-02T19:30:41.308Z  INFO 37764 --- [merging-service] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32811/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-02T19:30:41.318Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.005s)
+2026-12-02T19:30:41.339Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 1
+2026-12-02T19:30:41.340Z  INFO 37764 --- [merging-service] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-02T19:30:41.400Z  INFO 37764 --- [merging-service] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 36585 (http) with context path '/'
+2026-12-02T19:30:41.401Z  INFO 37764 --- [merging-service] [           main] i.s.merging.SurvivorshipSuiteTest        : Started SurvivorshipSuiteTest in 0.25 seconds (process running for 4.433)
+2026-12-02T19:30:41.403Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-02T19:30:41.410Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@54da736e
+2026-12-02T19:30:41.410Z  INFO 37764 --- [merging-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.293 s -- in io.smartmastering.merging.[1mSurvivorshipSuiteTest[m
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mInlineOptionsLimitTest[m
-[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s -- in io.smartmastering.merging.[1mInlineOptionsLimitTest[m
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.386 s -- in io.smartmastering.merging.[1mInlineOptionsLimitTest[m
+[[1;34mINFO[m] Running io.smartmastering.merging.[1mConstructTypeTest[m
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in io.smartmastering.merging.[1mConstructTypeTest[m
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mMergingXmlSuiteTest[m
-2026-12-02T19:26:08.051Z  INFO 36018 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.MergingXmlSuiteTest]: MergingXmlSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-02T19:26:08.055Z  INFO 36018 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.MergingXmlSuiteTest
-2026-12-02T19:26:08.196Z  INFO 36018 --- [merging-service] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-02T19:26:08.196Z  INFO 36018 --- [merging-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-12-02T19:26:08.197Z  INFO 36018 --- [merging-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-[[1;33mWARNING[m] [1;33mTests [0;1mrun: [0;1m18[m, Failures: 0, Errors: 0, [1;33mSkipped: [0;1;33m2[m, Time elapsed: 0.877 s -- in io.smartmastering.merging.[1mMergingXmlSuiteTest[m
+2026-12-02T19:30:41.833Z  INFO 37764 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.MergingXmlSuiteTest]: MergingXmlSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T19:30:41.838Z  INFO 37764 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.MergingXmlSuiteTest
+2026-12-02T19:30:41.947Z  INFO 37764 --- [merging-service] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T19:30:41.947Z  INFO 37764 --- [merging-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T19:30:41.948Z  INFO 37764 --- [merging-service] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[[1;33mWARNING[m] [1;33mTests [0;1mrun: [0;1m18[m, Failures: 0, Errors: 0, [1;33mSkipped: [0;1;33m2[m, Time elapsed: 0.728 s -- in io.smartmastering.merging.[1mMergingXmlSuiteTest[m
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mAuditingSuiteTest[m
-2026-12-02T19:26:08.928Z  INFO 36018 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.AuditingSuiteTest]: AuditingSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-02T19:26:08.930Z  INFO 36018 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.AuditingSuiteTest
-[[1;34mINFO[m] [1;32mTests run: [0;1;32m5[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s -- in io.smartmastering.merging.[1mAuditingSuiteTest[m
+2026-12-02T19:30:42.561Z  INFO 37764 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.AuditingSuiteTest]: AuditingSuiteTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T19:30:42.563Z  INFO 37764 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.AuditingSuiteTest
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m5[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.178 s -- in io.smartmastering.merging.[1mAuditingSuiteTest[m
 [[1;34mINFO[m] Running io.smartmastering.merging.[1mRestServicesTest[m
-2026-12-02T19:26:09.137Z  INFO 36018 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.RestServicesTest]: RestServicesTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-02T19:26:09.140Z  INFO 36018 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.RestServicesTest
-[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.999 s -- in io.smartmastering.merging.[1mRestServicesTest[m
+2026-12-02T19:30:42.739Z  INFO 37764 --- [merging-service] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [io.smartmastering.merging.RestServicesTest]: RestServicesTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-02T19:30:42.742Z  INFO 37764 --- [merging-service] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration io.smartmastering.merging.MergingServiceApplication for test class io.smartmastering.merging.RestServicesTest
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.863 s -- in io.smartmastering.merging.[1mRestServicesTest[m
 [[1;34mINFO[m] 
 [[1;34mINFO[m] Results:
 [[1;34mINFO[m] 
-[[1;34mINFO[m] Tests run: 36, Failures: 0, Errors: 0, Skipped: 2
+[[1;34mINFO[m] Tests run: 37, Failures: 0, Errors: 0, Skipped: 2
 [[1;34mINFO[m] 
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
 [[1;34mINFO[m] [1;32mBUILD SUCCESS[m
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
-[[1;34mINFO[m] Total time:  12.387 s
-[[1;34mINFO[m] Finished at: 2026-12-02T19:26:10Z
+[[1;34mINFO[m] Total time:  9.039 s
+[[1;34mINFO[m] Finished at: 2026-12-02T19:30:43Z
 [[1;34mINFO[m] [1m------------------------------------------------------------------------[m
