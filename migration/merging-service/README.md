@@ -67,6 +67,9 @@ Parameters are accepted with or without the MarkLogic `rs:` prefix.
 | `GET /v1/documents?uri=` | | stored document |
 | `PUT /v1/merge-options?name=` | XML body | stores merge options (stands in for `sm-merge-options`) |
 
+Merge options sent in the body are embedded in the merged document and are limited to 10 MB
+(HTTP 400 above that, for previews too); larger options must be stored and passed by name.
+
 Missing required parameters return HTTP 400 with the same messages as the XQuery
 (`uri parameter is required`, `mergedUri parameter is required`,
 `A valid option parameter or option config in the POST body is required.`).
@@ -114,6 +117,7 @@ and assert the same expected results. The two large expected documents (`rollbac
 | `merging-xml` | `MergingXmlSuiteTest` | 18 | 16 pass, 2 disabled |
 | (new) | `RestServicesTest` | | 2 pass: history and rollback over HTTP, required parameters |
 | (new) | `ProvOEnabledTest` | | 1 pass: PROV-O triples with the flag on |
+| (new) | `InlineOptionsLimitTest` | | 2 pass: size limit of options embedded in a merged document |
 | `merging-json` | not ported | | |
 
 Raw output of the last run: [test-output.txt](test-output.txt).

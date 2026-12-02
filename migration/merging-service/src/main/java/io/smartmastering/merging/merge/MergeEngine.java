@@ -1034,7 +1034,8 @@ public class MergeEngine {
     return s != null && !s.isEmpty() && s.length() % 2 == 0 && s.matches("[0-9a-fA-F]+");
   }
 
-  private static final int MAX_OPTIONS_BYTES = 10 * 1024 * 1024;
+  /** Largest serialized merge options that can be embedded in a merged document. */
+  public static final int MAX_OPTIONS_BYTES = 10 * 1024 * 1024;
 
   /** xdmp:zip-get(binary { $hex }, "merge-options.xml"). */
   public static Element unzipOptions(String hex) {
