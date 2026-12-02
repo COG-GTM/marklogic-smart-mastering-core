@@ -133,6 +133,10 @@ public class MergingService {
       log.debug("Skipping merge because all uris to be merged ({}) were already write-locked", String.join(", ", uris));
       return null;
     }
+    // MarkLogic reads the sources under read locks; lock them here so XML and triples are one revision.
+    for (String uri : new java.util.TreeSet<>(uris)) {
+      documents.lockForUpdate(uri);
+    }
     MergeModel model = engine.buildMergeModelsByUri(ctx, uris, options, id);
     String mergeUri = model.uri();
     storeAudit(model.auditTrace());
@@ -224,7 +228,8 @@ public class MergingService {
     for (Element h : headers) {
       for (Element mo : Xml.children(h, null, "merge-options")) {
         for (Element v : Xml.children(mo, null, "value")) {
-          mergeOptionsRef = Xml.string(v);
+          // the merge's own sm:merge-options is written before any header carried over from a source
+          mergeOptionsRef = mergeOptionsRef == null ? Xml.string(v) : mergeOptionsRef;
         }
       }
       for (Element merges : Xml.children(h, null, "merges")) {
