@@ -108,6 +108,7 @@ class RestServicesTest extends AbstractSuiteTest {
           URI.create(rest.getRootUri() + "/v1/resources/sm-merge?rs:uri=" + URI1 + "&rs:uri=" + URI2 + preview),
           HttpMethod.POST, new org.springframework.http.HttpEntity<>(body, headers), String.class);
       assertEquals(400, r.getStatusCode().value());
+      assertTrue(r.getBody().contains("Inline merge options are larger than"), r.getBody());
     }
     assertEquals(List.of(Ns.CONTENT_COLL), documents.collections(URI1));
     assertEquals(List.of(Ns.CONTENT_COLL), documents.collections(URI2));
