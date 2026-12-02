@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.math.BigDecimal;
-import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -64,8 +64,9 @@ public class EntityController {
   public record SearchResponse(String entity, String q, List<String> filters, long total, int offset, int limit,
                                boolean fullTextHitsCapped, List<Hit> items) {}
 
-  public record RejectRow(String docId, String docUri, String entity, String reasonCode, String field,
-                          String sourcePath, String offendingValue, String detail) {}
+  public record RejectRow(String docId, String docUri, String entity, String reasonCode,
+                          @Schema(nullable = true) String field, @Schema(nullable = true) String sourcePath,
+                          @Schema(nullable = true) String offendingValue, String detail) {}
 
   @GetMapping("/entities")
   @Operation(summary = "List the entities and where to find their contract")
@@ -184,6 +185,9 @@ public class EntityController {
         (rs, i) -> ResponseEntity.ok()
             .contentType("JSON".equals(rs.getString("source_format")) ? MediaType.APPLICATION_JSON : MediaType.APPLICATION_XML)
             .header("X-Content-SHA256", rs.getString("sha256"))
+            // source documents are untrusted: never let a browser render or sniff them on this origin
+            .header("X-Content-Type-Options", "nosniff")
+            .header("Content-Disposition", "attachment")
             .body(rs.getBytes("content")), docId);
     if (found.isEmpty()) {
       throw new ResponseStatusException(HttpStatus.NOT_FOUND, "no document with doc_id " + docId);
@@ -194,14 +198,19 @@ public class EntityController {
   @GetMapping("/rejects")
   @Operation(summary = "Documents that did not fit the decisions, with the reason for each")
   public List<RejectRow> rejects(@RequestParam(required = false) String entity,
-                                 @RequestParam(required = false) String reason) {
+                                 @RequestParam(required = false) String reason,
+                                 @RequestParam(defaultValue = "500") int limit,
+                                 @RequestParam(defaultValue = "0") int offset) {
+    if (limit < 1 || limit > 5000 || offset < 0) {
+      throw bad("limit must be 1..5000 and offset >= 0");
+    }
     return jdbc.query("SELECT r.*, s.doc_uri FROM sd_reject r JOIN sd_source_document s USING (doc_id)"
             + " WHERE (?::text IS NULL OR r.entity = ?) AND (?::text IS NULL OR r.reason_code = ?)"
-            + " ORDER BY s.doc_uri, r.reject_id",
+            + " ORDER BY s.doc_uri, r.reject_id LIMIT ? OFFSET ?",
         (rs, i) -> new RejectRow(rs.getString("doc_id"), rs.getString("doc_uri"), rs.getString("entity"),
             rs.getString("reason_code"), rs.getString("field_name"), rs.getString("source_path"),
             rs.getString("offending_value"), rs.getString("detail")),
-        entity, entity, reason, reason);
+        entity, entity, reason, reason, limit, offset);
   }
 
   /** @return true when OpenSearch had more hits than {@link #FULL_TEXT_HIT_LIMIT} */
@@ -251,7 +260,7 @@ public class EntityController {
       arg = switch (f.type()) {
         case Decisions.INTEGER -> Long.valueOf(value);
         case Decisions.DECIMAL -> new BigDecimal(value);
-        case Decisions.DATE -> Date.valueOf(LocalDate.parse(value));
+        case Decisions.DATE -> LocalDate.parse(value);
         default -> value;
       };
     } catch (RuntimeException ex) {

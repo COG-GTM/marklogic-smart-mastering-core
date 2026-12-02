@@ -429,7 +429,7 @@ public final class Profiler {
           out.add(new Ambiguity(XML_VS_JSON, WARN,
               ONLY_IN + (inJson == 0 ? "XML" : "JSON") + " documents (JSON " + inJson + "/"
                   + jsonRecords + ", XML " + inXml + "/" + xmlRecords + ")",
-              List.of(acc.logicalEvidence.values().iterator().next())));
+              acc.logicalEvidence.values().stream().limit(1).toList()));
         } else if (!jsonTypes.isEmpty() && !xmlTypes.isEmpty() && !jsonTypes.equals(xmlTypes)) {
           out.add(new Ambiguity(XML_VS_JSON, WARN, "JSON carries " + jsonTypes + ", XML carries " + xmlTypes,
               firstPerFormat(acc)));

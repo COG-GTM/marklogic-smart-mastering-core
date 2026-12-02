@@ -85,7 +85,7 @@ public record Decisions(String corpus, List<Entity> entities) {
   public void validate() {
     for (Entity e : entities) {
       requireIdentifier(e.entity());
-      Set<String> names = new java.util.HashSet<>(Set.of("doc_uri", "source_format", "record_root", "variable", "fulltext"));
+      Set<String> names = new java.util.HashSet<>(Set.of("doc_id", "doc_uri", "source_format", "record_root", "variable", "fulltext"));
       for (Field f : e.fields()) {
         requireIdentifier(f.name());
         if (!names.add(f.name())) {

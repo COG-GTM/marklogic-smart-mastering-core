@@ -8,7 +8,6 @@ import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -54,16 +53,26 @@ public final class Loader {
         ps.setString(1, config.corpus());
         ps.executeUpdate();
       }
-      List<EntitySummary> summaries = new ArrayList<>();
+      List<Pending> pending = new ArrayList<>();
       for (Decisions.Entity entity : decisions.entities()) {
         CorpusConfig.Collection collection = config.collections().stream()
             .filter(c -> c.name().equals(entity.collection())).findFirst()
             .orElseThrow(() -> new IllegalArgumentException(
                 "entity " + entity.entity() + " refers to unknown collection " + entity.collection()));
-        summaries.add(loadEntity(config.corpus(), entity, collection, CorpusReader.read(base, collection),
-            connection, openSearch));
+        pending.add(loadEntity(config.corpus(), entity, collection, CorpusReader.read(base, collection), connection));
       }
       connection.commit();
+      // OpenSearch is not transactional: it is only touched once PostgreSQL has committed, and can
+      // always be rebuilt from the fulltext column by loading again
+      List<EntitySummary> summaries = new ArrayList<>();
+      for (Pending p : pending) {
+        openSearch.recreateIndex(p.entity().table(), indexDefinition(p.entity()));
+        if (!p.bulk().isEmpty()) {
+          openSearch.bulk(p.bulk());
+        }
+        summaries.add(new EntitySummary(p.entity().entity(), p.documents(), p.loaded(), p.rejectedDocuments(),
+            p.rejectRows(), p.rejectsByReason(), openSearch.count(p.entity().table())));
+      }
       return new Summary(config.corpus(), summaries);
     } catch (SQLException | RuntimeException e) {
       connection.rollback();
@@ -73,9 +82,11 @@ public final class Loader {
     }
   }
 
-  private static EntitySummary loadEntity(String corpus, Decisions.Entity entity, CorpusConfig.Collection collection,
-                                          List<SourceDoc> docs, Connection connection,
-                                          OpenSearchClient openSearch) throws SQLException {
+  private record Pending(Decisions.Entity entity, int documents, int loaded, int rejectedDocuments, int rejectRows,
+                         Map<String, Integer> rejectsByReason, String bulk) {}
+
+  private static Pending loadEntity(String corpus, Decisions.Entity entity, CorpusConfig.Collection collection,
+                                    List<SourceDoc> docs, Connection connection) throws SQLException {
     List<Decisions.Field> columns = entity.fieldsWithRole(Decisions.COLUMN);
     StringBuilder insert = new StringBuilder("INSERT INTO " + entity.table() + " (doc_id, source_format, record_root");
     columns.forEach(c -> insert.append(", ").append(c.name()));
@@ -142,7 +153,7 @@ public final class Loader {
           } else if (v instanceof BigDecimal d) {
             row.setBigDecimal(i++, d);
           } else if (v instanceof LocalDate d) {
-            row.setDate(i++, Date.valueOf(d));
+            row.setObject(i++, d);
           } else {
             row.setString(i++, (String) v);
           }
@@ -159,12 +170,7 @@ public final class Loader {
       }
     }
 
-    openSearch.recreateIndex(entity.table(), indexDefinition(entity));
-    if (bulk.length() > 0) {
-      openSearch.bulk(bulk.toString());
-    }
-    return new EntitySummary(entity.entity(), docs.size(), loaded, rejectedDocs, rejectRows, byReason,
-        openSearch.count(entity.table()));
+    return new Pending(entity, docs.size(), loaded, rejectedDocs, rejectRows, byReason, bulk.toString());
   }
 
   /** Only the unstructured fields are indexed; structured filtering stays in PostgreSQL. */

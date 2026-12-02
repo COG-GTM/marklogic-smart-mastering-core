@@ -20,9 +20,9 @@ cleanup() {
 trap cleanup EXIT
 cleanup
 
-docker run -d --name sd-demo-postgres -p "$PG_PORT:5432" -e POSTGRES_USER=sd -e POSTGRES_PASSWORD=$PG_PASSWORD \
+docker run -d --name sd-demo-postgres -p "127.0.0.1:$PG_PORT:5432" -e POSTGRES_USER=sd -e POSTGRES_PASSWORD=$PG_PASSWORD \
   -e POSTGRES_DB=sd postgres:16-alpine >/dev/null
-docker run -d --name sd-demo-opensearch -p "$OS_PORT:9200" -e discovery.type=single-node \
+docker run -d --name sd-demo-opensearch -p "127.0.0.1:$OS_PORT:9200" -e discovery.type=single-node \
   -e DISABLE_SECURITY_PLUGIN=true -e DISABLE_INSTALL_DEMO_CONFIG=true \
   -e OPENSEARCH_JAVA_OPTS="-Xms512m -Xmx512m" opensearchproject/opensearch:2.19.1 >/dev/null
 until docker exec sd-demo-postgres pg_isready -U sd >/dev/null 2>&1; do sleep 1; done
@@ -35,16 +35,16 @@ for corpus in repo synthetic; do
   java -jar "$JAR" contract --profile "out/$corpus/profile.json" --decisions "corpora/$corpus/decisions.json" \
     --out "out/$corpus/contract" >/dev/null
   echo "== load $corpus" >&2
-  java -jar "$JAR" load --corpus "corpora/$corpus/corpus.json" --decisions "corpora/$corpus/decisions.json" \
-    --jdbc-url "jdbc:postgresql://localhost:$PG_PORT/sd" --jdbc-user sd --jdbc-password $PG_PASSWORD \
+  SD_JDBC_PASSWORD=$PG_PASSWORD java -jar "$JAR" load --corpus "corpora/$corpus/corpus.json" --decisions "corpora/$corpus/decisions.json" \
+    --jdbc-url "jdbc:postgresql://localhost:$PG_PORT/sd" --jdbc-user sd \
     --opensearch-url "http://localhost:$OS_PORT" > "out/$corpus/load-summary.json"
   java -jar "$JAR" ddl --decisions "corpora/$corpus/decisions.json" > "out/$corpus/schema.sql"
 done
 
 echo "== serve" >&2
-java -jar "$JAR" serve --server.port="$API_PORT" \
+SPRING_DATASOURCE_PASSWORD=$PG_PASSWORD java -jar "$JAR" serve --server.port="$API_PORT" --server.address=127.0.0.1 \
   --spring.datasource.url="jdbc:postgresql://localhost:$PG_PORT/sd" --spring.datasource.username=sd \
-  --spring.datasource.password=$PG_PASSWORD --sd.opensearch-url="http://localhost:$OS_PORT" \
+  --sd.opensearch-url="http://localhost:$OS_PORT" \
   > out/api-server.log 2>&1 &
 API_PID=$!
 until curl -fs "localhost:$API_PORT/api/entities" >/dev/null; do sleep 1; done

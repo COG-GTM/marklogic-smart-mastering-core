@@ -122,11 +122,13 @@ public final class DataDictionary {
       if (fp.container() || isMapped(fp.path(), mapped)) {
         continue;
       }
-      boolean outside = fp.path().startsWith("/");
+      // without record roots the whole document is the record, so nothing is outside it
+      boolean outside = fp.path().startsWith("/") && !profile.recordRoots().isEmpty();
+      String relative = fp.path().startsWith("/") ? fp.path().substring(1) : fp.path();
       List<Note> notes = fp.ambiguities().stream()
           .map(a -> new Note(fp.path(), a.code(), a.severity(), a.detail())).toList();
       rows.add(new Row(
-          outside ? "(original document) " + fp.path() : "variable." + Extractor.UNMAPPED + "." + fp.path(),
+          outside ? "(original document) " + fp.path() : "variable." + Extractor.UNMAPPED + "." + relative,
           outside ? "preserved original only (" + Schema.SOURCE_TABLE + ".content)"
               : "PostgreSQL JSONB " + entity.table() + ".variable",
           "json (as found)", new ArrayList<>(jsonTypes(fp)), false, List.of(fp.path()), fp.documentsPresent(),
@@ -145,7 +147,13 @@ public final class DataDictionary {
       switch (label) {
         case "object", "mixed" -> out.add("object");
         case "null" -> out.add("null");
-        case "empty" -> out.add(format.equals("XML") ? "null" : "string");
+        case "empty" -> {
+          // empty XML element -> null; blank XML attribute or blank JSON string -> the string itself
+          out.add("string");
+          if (format.equals("XML")) {
+            out.add("null");
+          }
+        }
         case "integer" -> out.add("integer");
         case "decimal" -> out.add("number");
         case "boolean" -> out.add("boolean");

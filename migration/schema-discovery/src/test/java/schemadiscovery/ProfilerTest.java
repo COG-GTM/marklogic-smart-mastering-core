@@ -190,6 +190,29 @@ class ProfilerTest {
   }
 
   @Test
+  void pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence() {
+    CollectionProfile p = profile(List.of("/r"),
+        json("1.json", "{\"r\":{\"a\":1,\"tags\":[]}}"),
+        xml("2.xml", "<r><a>2</a></r>"));
+    FieldProfile tags = p.field("tags");
+    assertThat(tags.documentsPresent()).isEqualTo(1);
+    assertThat(tags.occurrences()).isZero();
+    assertThat(tags.ambiguity(Profiler.XML_VS_JSON).evidence()).isEmpty();
+  }
+
+  @Test
+  void withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText() {
+    CollectionProfile p = profile(List.of(),
+        json("1.json", "{\"code\":\"AB-1\",\"active\":true}"),
+        json("2.json", "{\"code\":\"CD-2\",\"active\":false}"));
+    Decisions.Entity draft = DecisionProposer.propose(new ProfileReport("c", false, null, List.of(p))).entity("t");
+    assertThat(draft.field("code").role()).isEqualTo(Decisions.COLUMN);
+    assertThat(draft.field("code").paths()).containsExactly("/code");
+    // there is no boolean column type, and a text column would reject true/false
+    assertThat(draft.field("active").role()).isEqualTo(Decisions.JSONB);
+  }
+
+  @Test
   void caseVariantsAndNeverValuedFields() {
     CollectionProfile p = profile(List.of(),
         json("1.json", "{\"status\":\"open\",\"x\":null}"),

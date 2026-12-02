@@ -26,7 +26,8 @@ public final class DecisionProposer {
       Set<String> names = new LinkedHashSet<>();
       Set<String> covered = new LinkedHashSet<>();
       for (FieldProfile f : c.fields()) {
-        if (f.path().startsWith("/") || f.container() || isBelow(f.path(), covered)) {
+        boolean outsideRecord = f.path().startsWith("/") && !c.recordRoots().isEmpty();
+        if (outsideRecord || f.container() || isBelow(f.path(), covered)) {
           continue;
         }
         String repeated = repeatedAncestor(c, f.path());
@@ -43,7 +44,8 @@ public final class DecisionProposer {
           fields.add(new Decisions.Field(name, List.of(f.path()), Decisions.FULLTEXT, null, null, null,
               "proposed: profiled as unstructured (" + f.types().keySet() + ")"));
           covered.add(f.path());
-        } else if (f.classification().equals(ProfileReport.STRUCTURED) && !warned) {
+        } else if (f.classification().equals(ProfileReport.STRUCTURED) && !warned
+            && !f.types().containsKey(ValueTyper.BOOLEAN)) {
           String type = columnType(f);
           fields.add(new Decisions.Field(name, List.of(f.path()), Decisions.COLUMN, type,
               f.presenceRate() == 1.0 && !f.has(Profiler.NULLABLE) ? Boolean.TRUE : null,

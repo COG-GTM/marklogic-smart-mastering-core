@@ -36,7 +36,7 @@ public final class Main {
                  writes <entity>.schema.json, <entity>.dictionary.json and <entity>.dictionary.md
         ddl      --decisions <decisions.json>
         load     --corpus <corpus.json> --decisions <decisions.json> --jdbc-url <url> --jdbc-user <user>
-                 --jdbc-password <password> --opensearch-url <url>
+                 --opensearch-url <url>   (database password: environment variable SD_JDBC_PASSWORD)
         serve    [Spring Boot arguments]   starts the API
       """;
 
@@ -88,7 +88,13 @@ public final class Main {
     Path corpusFile = Path.of(need(opts, "corpus"));
     CorpusConfig config = CorpusReader.readConfig(corpusFile);
     Decisions decisions = Decisions.read(Path.of(need(opts, "decisions")));
-    try (Connection c = DriverManager.getConnection(need(opts, "jdbc-url"), need(opts, "jdbc-user"), need(opts, "jdbc-password"))) {
+    // the password is read from the environment so that it never shows up in the process list
+    String password = System.getenv("SD_JDBC_PASSWORD");
+    if (password == null) {
+      System.err.println("set the database password in the environment variable SD_JDBC_PASSWORD");
+      System.exit(2);
+    }
+    try (Connection c = DriverManager.getConnection(need(opts, "jdbc-url"), need(opts, "jdbc-user"), password)) {
       Loader.Summary summary = Loader.load(config, CorpusReader.baseDir(corpusFile, config), decisions, c,
           new OpenSearchClient(need(opts, "opensearch-url")));
       System.out.println(PRETTY.writeValueAsString(summary));

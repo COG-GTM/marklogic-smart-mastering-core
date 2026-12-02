@@ -146,6 +146,25 @@ class ExtractorTest {
   }
 
   @Test
+  void nulCharacterIsRejectedInsteadOfFailingTheWholeLoad() {
+    Result r = run(json("1.json", "{\"r\":{\"id\":\"A\",\"story\":\"bad \\u0000 char\"}}"));
+    assertThat(r.rejects()).extracting(Reject::reasonCode).containsExactly(Extractor.UNSUPPORTED_CHARACTER);
+  }
+
+  @Test
+  void fieldsInsideNestedArraysAreResolved() {
+    Decisions.Entity e = entity(new Decisions.Field("vals", List.of("grid/v"), Decisions.JSONB, null, null, null, null));
+    Result r = Extractor.extract(json("1.json", "{\"r\":{\"grid\":[[{\"v\":1}],[{\"v\":2}]]}}"), e, ROOTS);
+    assertThat(r.record().variable().get("vals").toString()).isEqualTo("[1,2]");
+  }
+
+  @Test
+  void reservedFieldNamesAreRefused() {
+    Decisions d = new Decisions("c", List.of(entity(column("doc_id", Decisions.TEXT, false, "id"))));
+    org.assertj.core.api.Assertions.assertThatThrownBy(d::validate).hasMessageContaining("doc_id");
+  }
+
+  @Test
   void everyReasonIsReportedNotJustTheFirst() {
     Result r = run(json("1.json", "{\"r\":{\"n\":\"high\",\"day\":\"03/05/2024\"}}"));
     assertThat(r.loaded()).isFalse();

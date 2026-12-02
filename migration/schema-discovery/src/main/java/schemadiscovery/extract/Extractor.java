@@ -37,6 +37,8 @@ public final class Extractor {
   public static final String AMBIGUOUS_DATE = "AMBIGUOUS_DATE";
   public static final String UNSUPPORTED_DATE_FORMAT = "UNSUPPORTED_DATE_FORMAT";
 
+  public static final String UNSUPPORTED_CHARACTER = "UNSUPPORTED_CHARACTER";
+
   public static final String UNMAPPED = "_unmapped";
 
   private static final JsonNodeFactory JSON = JsonNodeFactory.withExactBigDecimals(true);
@@ -61,6 +63,10 @@ public final class Extractor {
       root = DocParser.parse(doc.bytes(), doc.format());
     } catch (DocParser.DocParseException e) {
       return rejected(doc, new Reject(PARSE_ERROR, null, null, null, e.getMessage()));
+    }
+    if (containsNul(root)) {
+      return rejected(doc, new Reject(UNSUPPORTED_CHARACTER, null, null, null,
+          "contains the character U+0000, which PostgreSQL text and JSONB cannot store"));
     }
     RecordLocator.Located located = RecordLocator.locate(root, recordRoots);
     if (!located.found()) {
@@ -120,6 +126,13 @@ public final class Extractor {
       variable.set(UNMAPPED, unmapped);
     }
     return new Result(doc, new Extracted(located.rootPath(), columns, variable, fulltext), List.of());
+  }
+
+  private static boolean containsNul(DocNode n) {
+    if (n.name.indexOf('\u0000') >= 0 || (n.text != null && n.text.indexOf('\u0000') >= 0)) {
+      return true;
+    }
+    return n.children.stream().anyMatch(Extractor::containsNul);
   }
 
   private static Result rejected(SourceDoc doc, Reject reject) {

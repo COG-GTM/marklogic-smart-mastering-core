@@ -512,9 +512,9 @@ Decisions for the SYNTHETIC corpus ([`corpora/synthetic/decisions.json`](corpora
 ## 3. Extraction: typed columns, JSONB, original preserved, rejects with reasons
 
 ```bash
-java -jar target/schema-discovery-0.1.0.jar load --corpus corpora/synthetic/corpus.json \
+SD_JDBC_PASSWORD=... java -jar target/schema-discovery-0.1.0.jar load --corpus corpora/synthetic/corpus.json \
   --decisions corpora/synthetic/decisions.json --jdbc-url jdbc:postgresql://localhost:5432/sd \
-  --jdbc-user sd --jdbc-password ... --opensearch-url http://localhost:9200
+  --jdbc-user sd --opensearch-url http://localhost:9200
 ```
 
 Where each part of a document goes:
@@ -536,12 +536,13 @@ What "lossless only" means in the extractor:
 - decimal column: a JSON number or a plain decimal string. `"1,200.50"` is rejected.
 - date column: only the formats the decision lists, parsed strictly. A slash date that is valid in both
   day/month orders is rejected as `AMBIGUOUS_DATE`.
-- text column: the string as written; no trimming, no case folding.
+- text column: the string as written, no case folding. JSON strings are not trimmed; XML element text
+  has its surrounding whitespace removed, because indentation in XML is not data.
 - one value expected, several found: rejected as `CARDINALITY`, even when the values are equal.
 
 Reject reasons: `PARSE_ERROR`, `NO_RECORD_ROOT`, `MULTIPLE_RECORD_ROOTS`, `MISSING_REQUIRED`,
 `AMBIGUOUS_SOURCE`, `CARDINALITY`, `SHAPE_MISMATCH`, `TYPE_MISMATCH`, `AMBIGUOUS_DATE`,
-`UNSUPPORTED_DATE_FORMAT`.
+`UNSUPPORTED_DATE_FORMAT`, `UNSUPPORTED_CHARACTER`.
 
 DDL generated from the SYNTHETIC decisions (`java -jar ... ddl --decisions ...`):
 
@@ -854,16 +855,16 @@ Maven's summary from the run ([`out/test-output.txt`](out/test-output.txt) is th
 <!-- BEGIN:maven-summary -->
 ```text
 [INFO] Running schemadiscovery.ExtractorTest
-[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.413 s -- in schemadiscovery.ExtractorTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.307 s -- in schemadiscovery.ExtractorTest
 [INFO] Running schemadiscovery.ProfilerTest
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.402 s -- in schemadiscovery.ProfilerTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in schemadiscovery.ProfilerTest
 [INFO] Running schemadiscovery.ApiTest
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.35 s -- in schemadiscovery.ApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.16 s -- in schemadiscovery.ApiTest
 [INFO] Running schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.450 s -- in schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 44, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.385 s -- in schemadiscovery.ExtractionLoadTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
-[INFO] Total time:  22.064 s
+[INFO] Total time:  17.342 s
 ```
 <!-- END:maven-summary -->
 
@@ -871,55 +872,60 @@ Every test case, from the Surefire XML reports ([`out/test-cases.txt`](out/test-
 
 <!-- BEGIN:test-cases -->
 ```text
-schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=16.346s
-  PASS  combinesStructuredFilterWithFullTextQuery  (0.707s)
-  PASS  singleRecordAndErrors  (0.044s)
-  PASS  combinedSearchWorksOnTheRepositoryCorpus  (0.034s)
-  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.111s)
-  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.052s)
+schemadiscovery.ApiTest: tests=10 failures=0 errors=0 skipped=0 time=13.157s
+  PASS  combinesStructuredFilterWithFullTextQuery  (0.552s)
+  PASS  singleRecordAndErrors  (0.031s)
+  PASS  combinedSearchWorksOnTheRepositoryCorpus  (0.027s)
+  PASS  everyRecordTheApiReturnsValidatesAgainstTheGeneratedJsonSchema  (0.121s)
+  PASS  rejectsAreVisibleToTheConsumerWithReasonAndOriginal  (0.033s)
   PASS  listsEntitiesAndLabelsTheSyntheticOne  (0.006s)
-  PASS  typedFiltersCompareAsTypes  (0.016s)
-  PASS  openApiDocumentDescribesTheEndpoints  (0.204s)
-  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.022s)
-  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.043s)
-schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.45s
-  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.043s)
-  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.093s)
+  PASS  typedFiltersCompareAsTypes  (0.011s)
+  PASS  openApiDocumentDescribesTheEndpoints  (0.218s)
+  PASS  dataDictionaryTellsTheConsumerWhatEachFieldIsAndHowFarToTrustIt  (0.019s)
+  PASS  fullTextFindsWordsInsideXmlMixedContentAndInNotes  (0.027s)
+schemadiscovery.ExtractionLoadTest: tests=8 failures=0 errors=0 skipped=0 time=0.385s
+  PASS  structuredFieldsAreTypedColumnsAndVariablePartsAreJsonb  (0.032s)
+  PASS  everyDocumentIsPreservedByteForByteWhetherLoadedOrRejected  (0.072s)
   PASS  loadSummaryIsWrittenForTheReadme  (0.001s)
-  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.013s)
-  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.012s)
-  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.045s)
-  PASS  loadIsRepeatableWithoutDuplicates  (0.205s)
-  PASS  unstructuredTextIsSearchableInOpenSearch  (0.033s)
-schemadiscovery.ExtractorTest: tests=12 failures=0 errors=0 skipped=0 time=0.413s
-  PASS  structuralMisfitsAreRejectedWithTheReason  (0.211s)
-  PASS  documentLevelMisfits  (0.022s)
-  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.012s)
-  PASS  typedColumnsJsonbFullTextAndUnmappedFromJson  (0.005s)
-  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.01s)
-  PASS  optionalFieldsBecomeNullNotDefaults  (0.001s)
-  PASS  syntheticDocumentsThatFit  (0.067s)
-  PASS  ddlHasTypedColumnsJsonbAndPreservedOriginal  (0.005s)
-  PASS  syntheticDocumentsThatDoNotFit  (0.047s)
-  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.003s)
+  PASS  syntheticRejectsAreExactlyTheDocumentsThatDoNotFitEachWithItsReason  (0.012s)
+  PASS  rejectRowsCarryFieldPathAndOffendingValue  (0.01s)
+  PASS  everyDocumentEndsUpInExactlyOnePlace  (0.048s)
+  PASS  loadIsRepeatableWithoutDuplicates  (0.182s)
+  PASS  unstructuredTextIsSearchableInOpenSearch  (0.023s)
+schemadiscovery.ExtractorTest: tests=15 failures=0 errors=0 skipped=0 time=0.307s
+  PASS  nulCharacterIsRejectedInsteadOfFailingTheWholeLoad  (0.132s)
+  PASS  structuralMisfitsAreRejectedWithTheReason  (0.029s)
+  PASS  documentLevelMisfits  (0.01s)
+  PASS  reservedFieldNamesAreRefused  (0.002s)
+  PASS  fieldsOutsideTheRecordRootUseAbsolutePaths  (0.008s)
+  PASS  typedColumnsJsonbFullTextAndUnmappedFromJson  (0.004s)
+  PASS  datesAreParsedStrictlyAndAmbiguousOnesRejected  (0.008s)
+  PASS  optionalFieldsBecomeNullNotDefaults  (0.0s)
+  PASS  syntheticDocumentsThatFit  (0.052s)
+  PASS  ddlHasTypedColumnsJsonbAndPreservedOriginal  (0.004s)
+  PASS  syntheticDocumentsThatDoNotFit  (0.03s)
+  PASS  sameRecordFromXmlGivesTheSameTypedValues  (0.001s)
   PASS  everyReasonIsReportedNotJustTheFirst  (0.001s)
   PASS  digitsInAStringAreAcceptedOnlyWhenLossless  (0.002s)
-schemadiscovery.ProfilerTest: tests=14 failures=0 errors=0 skipped=0 time=0.402s
-  PASS  rootShapesNamespacesAndRootSpecificFieldsAreReported  (0.033s)
-  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.006s)
-  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.003s)
-  PASS  proposedDecisionsAreConservative  (0.098s)
-  PASS  repositoryCorpusProfile  (0.189s)
-  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.038s)
+  PASS  fieldsInsideNestedArraysAreResolved  (0.001s)
+schemadiscovery.ProfilerTest: tests=16 failures=0 errors=0 skipped=0 time=0.292s
+  PASS  withoutRecordRootsTheDraftCoversEveryFieldAndBooleansAreNotTypedAsText  (0.028s)
+  PASS  rootShapesNamespacesAndRootSpecificFieldsAreReported  (0.007s)
+  PASS  digitsThatCouldBeDatesAndLeadingZerosAreFlagged  (0.005s)
+  PASS  pathThatOnlyEverHoldsEmptyArraysIsProfiledWithoutEvidence  (0.004s)
+  PASS  inconsistentDatesAreCountedByFormatAndDayMonthOrder  (0.002s)
+  PASS  proposedDecisionsAreConservative  (0.058s)
+  PASS  repositoryCorpusProfile  (0.129s)
+  PASS  syntheticCorpusProfileShowsTheDeliberateAmbiguity  (0.032s)
   PASS  cleanSingleTypedFieldIsStructured  (0.001s)
   PASS  caseVariantsAndNeverValuedFields  (0.001s)
-  PASS  valuesRepeatedInOnlySomeRecordsAreFlagged  (0.003s)
-  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.009s)
-  PASS  unparseableDocumentsAreReportedNotDropped  (0.003s)
+  PASS  valuesRepeatedInOnlySomeRecordsAreFlagged  (0.002s)
+  PASS  committedSyntheticCorpusIsExactlyWhatTheGeneratorWrites  (0.008s)
+  PASS  unparseableDocumentsAreReportedNotDropped  (0.002s)
   PASS  xmlAndJsonDifferencesAreExplicit  (0.002s)
-  PASS  freeTextAndMixedContentAreUnstructured  (0.002s)
+  PASS  freeTextAndMixedContentAreUnstructured  (0.001s)
   PASS  reportsTypesPresenceCardinalityAndTypeConflictWithEvidence  (0.002s)
-TOTAL tests=44 failed=0 skipped=0
+TOTAL tests=49 failed=0 skipped=0
 ```
 <!-- END:test-cases -->
 
@@ -941,6 +947,13 @@ TOTAL tests=44 failed=0 skipped=0
   the letter case of `status`, are stored as written.
 - **XML details** that have no JSON equivalent (comments, prefixes, attribute order, the position of
   inline elements inside mixed content) survive only in the preserved original.
+- **Field names containing `/`** are not supported: paths use `/` as the separator, so such a JSON key
+  is profiled as a nested path and cannot be addressed by a decision. Neither corpus has one.
+- **Alternative source paths** in the data dictionary add up the presence of each path. When two
+  alternatives occur in the same record (such records are rejected as `AMBIGUOUS_SOURCE`), the stated
+  presence is too high. Neither corpus has such a record.
+- **Changing decisions after a load** is not migrated: tables are created only if absent, so adding a
+  typed column needs the tables dropped first.
 - **Duplicates.** Byte-identical documents (the profile reports how many) are loaded as separate
   documents and counted separately in presence rates.
 - **No security hardening.** The API has no authentication; OpenSearch runs with its security plugin

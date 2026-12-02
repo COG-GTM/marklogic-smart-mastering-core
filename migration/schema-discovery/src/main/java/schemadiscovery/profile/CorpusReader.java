@@ -35,7 +35,7 @@ public final class CorpusReader {
     List<PathMatcher> exclude = matchers(collection.exclude());
     List<SourceDoc> docs = new ArrayList<>();
     try (Stream<Path> files = Files.walk(base)) {
-      files.filter(Files::isRegularFile)
+      files.filter(p -> Files.isRegularFile(p, java.nio.file.LinkOption.NOFOLLOW_LINKS))
           .map(base::relativize)
           .filter(p -> include.stream().anyMatch(m -> m.matches(p)))
           .filter(p -> exclude.stream().noneMatch(m -> m.matches(p)))
