@@ -93,13 +93,28 @@ public final class ContentDocument {
     return "{" + (ns == null ? "" : ns) + "}" + local;
   }
 
+  /**
+   * Every ancestor keeps a copy of its descendants' text, so a deep document retains depth times its text. The
+   * total is bounded so that one document cannot exhaust the heap.
+   */
+  private static final long MAX_RETAINED_CHARS = 64L * 1024 * 1024;
+  private long retainedChars;
+
+  private void retain(Named n) {
+    retainedChars += n.text().length();
+    if (retainedChars > MAX_RETAINED_CHARS) {
+      throw new IllegalArgumentException("The document is too large or too deeply nested to be matched");
+    }
+    named.add(n);
+  }
+
   private void walkXml(Element e, String parentPath, boolean inInstance, int position, int sameNameSiblings) {
     String ns = e.getNamespaceURI();
     String step = pathPrefix(ns) + e.getLocalName() + (sameNameSiblings > 1 ? "[" + position + "]" : "");
     String path = parentPath + "/" + step;
     String name = clark(ns, e.getLocalName());
     String text = e.getTextContent();
-    named.add(new Named(name, text));
+    retain(new Named(name, text));
     List<Element> children = new ArrayList<>();
     for (Node n = e.getFirstChild(); n != null; n = n.getNextSibling()) {
       if (n instanceof Element c) children.add(c);
@@ -144,16 +159,16 @@ public final class ContentDocument {
     String name = clark("", key);
     if (v.isNull()) return;
     if (v.isContainerNode()) {
-      named.add(new Named(name, jsonText(v)));
+      retain(new Named(name, jsonText(v)));
       walkJson(v, objectPath, inInstance);
     } else if (v.isNumber()) {
-      named.add(new Named(name, Json.numberText(v)));
+      retain(new Named(name, Json.numberText(v)));
       leaves.add(new Leaf(name, Json.numberText(v), 'n', inInstance, parentPath + "/number-node(\"" + key + "\")" + position));
     } else if (v.isBoolean()) {
-      named.add(new Named(name, v.asText()));
+      retain(new Named(name, v.asText()));
       leaves.add(new Leaf(name, v.asText(), 'b', inInstance, parentPath + "/boolean-node(\"" + key + "\")" + position));
     } else {
-      named.add(new Named(name, v.asText()));
+      retain(new Named(name, v.asText()));
       if (!normalizeSpace(v.asText()).isEmpty()) {
         leaves.add(new Leaf(name, v.asText(), 's', inInstance, parentPath + "/text(\"" + key + "\")" + position));
       }
