@@ -486,7 +486,7 @@ def render_inventory(model, f):
        % (f["n_triggers_src_main"], "root/com.marklogic.smart-mastering/match-and-merge-trigger.xqy"))
   if cfg["trigger_definitions_elsewhere"]:
     o.append("Trigger definitions elsewhere in the checkout that point at a module of this repo (%d, examples only):\n" % f["n_triggers_examples"])
-    o.append(table(["File", "Module", "Event", "When"], [["`%s`" % t["file"], "`%s`" % t["module"], t["update_kind"], t["when"]] for t in cfg["trigger_definitions_elsewhere"]]))
+    o.append(table(["File", "Module", "Collection scope", "Event", "When"], [["`%s`" % t["file"], "`%s`" % t["module"], "`%s`" % t["collection_scope"] if t["collection_scope"] else "not found", t["update_kind"], t["when"]] for t in cfg["trigger_definitions_elsewhere"]]))
   o.append("")
   return "\n".join(o)
 

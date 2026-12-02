@@ -529,9 +529,11 @@ def parse_config():
       if m and "smart-mastering" in m.group(1):
         ev = re.search(r'"update-kind"\s*:\s*"([^"]+)"', raw)
         when = re.search(r'"when"\s*:\s*"([^"]+)"', raw)
+        scope = re.search(r'"collection-scope"\s*:\s*\{\s*"uri"\s*:\s*"([^"]+)"', raw)
         cfg["trigger_definitions_elsewhere"].append(
           {"file": path, "module": m.group(1), "update_kind": ev.group(1) if ev else None,
-           "when": when.group(1) if when else None})
+           "when": when.group(1) if when else None,
+           "collection_scope": scope.group(1) if scope else None})
   return cfg
 
 

@@ -1373,6 +1373,6 @@ Trigger definitions under `src/main/ml-config`: 0. The trigger main module `root
 
 Trigger definitions elsewhere in the checkout that point at a module of this repo (1, examples only):
 
-| File | Module | Event | When |
-|---|---|---|---|
-| `examples/triggers/src/main/hub-internal-config/databases/data-hub-final-TRIGGERS/triggers/smart-mastering-merge-create.json` | `com.marklogic.smart-mastering/match-and-merge-trigger.xqy` | create | post-commit |
+| File | Module | Collection scope | Event | When |
+|---|---|---|---|---|
+| `examples/triggers/src/main/hub-internal-config/databases/data-hub-final-TRIGGERS/triggers/smart-mastering-merge-create.json` | `com.marklogic.smart-mastering/match-and-merge-trigger.xqy` | `mdm-content` | create | post-commit |
