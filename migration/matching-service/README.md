@@ -206,7 +206,7 @@ against a running MarkLogic server.
    simplify the options. Enumerating the combinations is exponential, as in the XQuery; options that need more
    than 1,000,000 enumeration steps, that yield more than 10,000 combinations, or that have more than
    1,000 rules below the lowest threshold, are rejected with 400, as is a match whose query would hold more than
-   200,000 values.
+   200,000 values or 16 million characters of values.
 5. **Value query text matching.** `cts:element-value-query` / `cts:json-property-value-query` with
    `"case-insensitive"` are reproduced as: equal after lower-casing and collapsing whitespace. MarkLogic
    additionally tokenizes the value and, depending on the text and database settings, can ignore diacritics and

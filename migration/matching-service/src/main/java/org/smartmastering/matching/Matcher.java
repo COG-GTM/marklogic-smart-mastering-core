@@ -113,6 +113,7 @@ public class Matcher {
 
     Set<Query> combinationQueries = new LinkedHashSet<>();
     long terms = 0;
+    long chars = 0;
     for (List<QueryMap> combination : compiled.minimumThresholdCombinations()) {
       List<Query> queries = new ArrayList<>();
       for (QueryMap qm : combination) queries.addAll(queryMapToQuery(qm, valuesByName, cachedQueries, compiled));
@@ -120,14 +121,15 @@ public class Matcher {
       if (!combinationQueries.add(queries.size() > 1 ? new Query.And(queries) : queries.get(0))) continue;
       for (Query q : queries) {
         for (Query leaf : Query.leaves(q)) {
-          terms += leaf instanceof Query.Value v
-              ? v.texts().size()
-              : (long) ((Query.Range) leaf).values().size() * ((Query.Range) leaf).references().size();
+          List<String> texts = leaf instanceof Query.Value v ? v.texts() : ((Query.Range) leaf).values();
+          int copies = leaf instanceof Query.Range r ? r.references().size() : 1;
+          terms += (long) texts.size() * copies;
+          for (String text : texts) chars += (long) text.length() * copies;
         }
       }
-      if (terms > MAX_MATCH_QUERY_TERMS) {
+      if (terms > MAX_MATCH_QUERY_TERMS || chars > MAX_MATCH_QUERY_CHARS) {
         throw new IllegalArgumentException("The match query for this document and these options has more than "
-            + MAX_MATCH_QUERY_TERMS + " terms");
+            + MAX_MATCH_QUERY_TERMS + " values or " + MAX_MATCH_QUERY_CHARS + " characters of values");
       }
     }
 
@@ -337,6 +339,8 @@ public class Matcher {
 
   /** Values repeat in every combination that uses their rule, so the match query is bounded as a whole. */
   static final int MAX_MATCH_QUERY_TERMS = 200_000;
+
+  static final long MAX_MATCH_QUERY_CHARS = 16L * 1024 * 1024;
 
   private static double weightOf(Weighted q) {
     return Double.isNaN(q.weight()) ? 1 : q.weight();
