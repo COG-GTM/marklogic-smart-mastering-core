@@ -105,6 +105,31 @@ class RestServicesTest extends AbstractSuiteTest {
     assertEquals("merge", docHistory.get("activities").get(1).get("type").asText());
   }
 
+  @Autowired
+  private org.springframework.transaction.PlatformTransactionManager txManager;
+
+  @Autowired
+  private io.smartmastering.merging.store.UsageMetrics usageMetrics;
+
+  @Test
+  void telemetryDoesNotConflictBetweenConcurrentMerges() throws Exception {
+    org.springframework.transaction.support.TransactionTemplate tx =
+        new org.springframework.transaction.support.TransactionTemplate(txManager);
+    tx.setIsolationLevel(org.springframework.transaction.TransactionDefinition.ISOLATION_REPEATABLE_READ);
+    long before = usageMetrics.usageCount();
+    tx.executeWithoutResult(status -> {
+      usageMetrics.usageCount(); // takes the snapshot of this merge transaction
+      try {
+        // another merge increments the counter and commits meanwhile
+        java.util.concurrent.CompletableFuture.runAsync(usageMetrics::increment).get();
+      } catch (Exception e) {
+        throw new IllegalStateException(e);
+      }
+      usageMetrics.increment();
+    });
+    assertEquals(before + 2, usageMetrics.usageCount());
+  }
+
   @Test
   void oversizedInlineOptionsAreRejected() {
     String open = "<options xmlns=\"" + Ns.MERGING + "\"><x>";
