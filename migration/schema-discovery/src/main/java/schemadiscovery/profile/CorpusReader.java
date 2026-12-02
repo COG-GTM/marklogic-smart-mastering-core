@@ -44,8 +44,11 @@ public final class CorpusReader {
             try {
               // read the path that was walked and matched, never one rebuilt from the uri
               String uri = uri(p);
-              docs.add(new SourceDoc(uri, collection.name(), SourceFormat.ofFileName(uri),
-                  Files.readAllBytes(base.resolve(p))));
+              // NOFOLLOW_LINKS again at open time: the file may have been swapped for a link since the walk
+              try (java.io.InputStream in =
+                       Files.newInputStream(base.resolve(p), java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                docs.add(new SourceDoc(uri, collection.name(), SourceFormat.ofFileName(uri), in.readAllBytes()));
+              }
             } catch (IOException e) {
               throw new UncheckedIOException(e);
             }
