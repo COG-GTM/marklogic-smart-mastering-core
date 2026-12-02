@@ -33,18 +33,18 @@ NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDi
 [INFO] -------------------------------------------------------
 NOTE: Picked up JDK_JAVA_OPTIONS: -XX:+IgnoreUnrecognizedVMOptions -XX:+UnlockDiagnosticVMOptions -XX:-UseBASE64Intrinsics
 [INFO] Running schemadiscovery.ExtractorTest
-[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.307 s -- in schemadiscovery.ExtractorTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.345 s -- in schemadiscovery.ExtractorTest
 [INFO] Running schemadiscovery.ProfilerTest
-[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.292 s -- in schemadiscovery.ProfilerTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in schemadiscovery.ProfilerTest
 [INFO] Running schemadiscovery.ApiTest
 OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
-[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.16 s -- in schemadiscovery.ApiTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.50 s -- in schemadiscovery.ApiTest
 [INFO] Running schemadiscovery.ExtractionLoadTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.385 s -- in schemadiscovery.ExtractionLoadTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.360 s -- in schemadiscovery.ExtractionLoadTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ schema-discovery ---
@@ -56,6 +56,6 @@ OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader clas
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  17.342 s
-[INFO] Finished at: 2026-12-02T18:50:05Z
+[INFO] Total time:  18.332 s
+[INFO] Finished at: 2026-12-02T19:02:45Z
 [INFO] ------------------------------------------------------------------------

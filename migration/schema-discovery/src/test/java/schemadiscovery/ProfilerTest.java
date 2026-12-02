@@ -213,6 +213,19 @@ class ProfilerTest {
   }
 
   @Test
+  void fileNameWithBackslashesIsReadAsItselfNotAsAPathOutsideTheCorpus(@org.junit.jupiter.api.io.TempDir Path tmp)
+      throws Exception {
+    org.junit.jupiter.api.Assumptions.assumeTrue(java.io.File.separatorChar == '/');
+    Path base = Files.createDirectory(tmp.resolve("corpus"));
+    Files.writeString(tmp.resolve("outside.json"), "{\"outside\":true}");
+    Files.writeString(base.resolve("..\\outside.json"), "{\"inside\":true}");
+    List<schemadiscovery.profile.SourceDoc> docs =
+        CorpusReader.read(base, new CorpusConfig.Collection("c", List.of("*.json"), null, null));
+    assertThat(docs).hasSize(1);
+    assertThat(new String(docs.get(0).bytes())).isEqualTo("{\"inside\":true}");
+  }
+
+  @Test
   void caseVariantsAndNeverValuedFields() {
     CollectionProfile p = profile(List.of(),
         json("1.json", "{\"status\":\"open\",\"x\":null}"),

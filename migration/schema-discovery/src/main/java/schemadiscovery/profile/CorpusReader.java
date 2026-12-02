@@ -39,12 +39,13 @@ public final class CorpusReader {
           .map(base::relativize)
           .filter(p -> include.stream().anyMatch(m -> m.matches(p)))
           .filter(p -> exclude.stream().noneMatch(m -> m.matches(p)))
-          .map(p -> p.toString().replace('\\', '/'))
-          .sorted()
-          .forEach(uri -> {
+          .sorted(java.util.Comparator.comparing(CorpusReader::uri))
+          .forEach(p -> {
             try {
+              // read the path that was walked and matched, never one rebuilt from the uri
+              String uri = uri(p);
               docs.add(new SourceDoc(uri, collection.name(), SourceFormat.ofFileName(uri),
-                  Files.readAllBytes(base.resolve(uri))));
+                  Files.readAllBytes(base.resolve(p))));
             } catch (IOException e) {
               throw new UncheckedIOException(e);
             }
@@ -53,6 +54,13 @@ public final class CorpusReader {
       throw new UncheckedIOException(e);
     }
     return docs;
+  }
+
+  /** Relative path with '/' between its name elements on every platform. */
+  private static String uri(Path relative) {
+    List<String> names = new ArrayList<>();
+    relative.forEach(n -> names.add(n.toString()));
+    return String.join("/", names);
   }
 
   private static List<PathMatcher> matchers(List<String> globs) {
